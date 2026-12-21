@@ -42,7 +42,7 @@ export default async function ContactPage({
           {actions.callNumber}
         </ButtonLink>
       </PageHeader>
-      <div className="mx-auto grid max-w-272 items-start gap-4 px-5 pb-24 lg:grid-cols-[1fr_1.5fr] lg:px-8 lg:pb-32">
+      <div className="mx-auto grid max-w-272 items-start gap-4 px-5 pt-10 pb-24 sm:pt-12 lg:grid-cols-[1fr_1.5fr] lg:px-8 lg:pt-16 lg:pb-32">
         <aside className="flex flex-col gap-4">
           <section
             aria-labelledby="details-title"

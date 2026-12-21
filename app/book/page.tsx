@@ -1,10 +1,11 @@
 import { IconCalendarOff, IconPhone } from "@tabler/icons-react"
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { bookPage as page } from "@/app/book/content"
+import { BookTabs } from "@/components/forms/book-tabs"
 import { BookingForm } from "@/components/forms/booking-form"
 import { UrgentForm } from "@/components/forms/urgent-form"
+import { Swap } from "@/components/motion/swap"
 import { PageHeader } from "@/components/sections/page-header"
 import { ButtonLink } from "@/components/site/button-link"
 import {
@@ -17,7 +18,6 @@ import {
   visit,
 } from "@/content"
 import { getLiveBooking } from "@/lib/live-booking"
-import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = page.meta
 
@@ -58,42 +58,22 @@ export default async function BookPage({
         )}
       </PageHeader>
 
-      <div className="mx-auto grid max-w-272 items-start gap-4 px-5 pb-24 lg:grid-cols-[1.6fr_1fr] lg:px-8 lg:pb-32">
+      <div className="mx-auto grid max-w-272 items-start gap-4 px-5 pt-10 pb-24 sm:pt-12 lg:grid-cols-[1.6fr_1fr] lg:px-8 lg:pt-16 lg:pb-32">
         <div className="flex flex-col gap-4">
-          {live.isOpen && (
-            <nav
-              aria-label={page.tabs.label}
-              className="grid grid-cols-2 gap-1 self-start rounded-full border bg-muted p-1"
-            >
-              {tabs.map((tab) => (
-                <Link
-                  key={tab.href}
-                  href={tab.href}
-                  scroll={false}
-                  aria-current={tab.isCurrent ? "page" : undefined}
-                  className={cn(
-                    "rounded-full px-5 py-2.5 text-center text-sm font-medium transition-colors",
-                    tab.isCurrent
-                      ? "bg-background shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {tab.label}
-                </Link>
-              ))}
-            </nav>
-          )}
-          {isUrgent ? (
-            <UrgentForm city={city} />
-          ) : (
-            <BookingForm
-              areas={live.areas}
-              blocked={live.blocked}
-              city={city}
-              date={param(query.date)}
-              service={param(query.service)}
-            />
-          )}
+          {live.isOpen && <BookTabs label={page.tabs.label} tabs={tabs} />}
+          <Swap swapKey={isUrgent ? "urgent" : "visit"}>
+            {isUrgent ? (
+              <UrgentForm city={city} />
+            ) : (
+              <BookingForm
+                areas={live.areas}
+                blocked={live.blocked}
+                city={city}
+                date={param(query.date)}
+                service={param(query.service)}
+              />
+            )}
+          </Swap>
           {serviceAreas.isSample && !isUrgent && (
             <p className="text-sm text-muted-foreground">
               {serviceAreas.sampleNote}

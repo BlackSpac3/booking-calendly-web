@@ -52,9 +52,13 @@ function Ridges({ stroke }: { stroke: string }) {
   )
 }
 
+const scanLineClass =
+  "absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_28px_5px_var(--primary)]"
+
 /**
  * The hero image: a fingerprint that is also the way to an open, lit door.
- * On load a scan passes down the print once and the door lights up.
+ * On load a scan passes down the print and the door lights up. Then a fainter
+ * scan passes every few seconds, so the reader looks live.
  */
 export function OpenDoor({ className }: { className?: string }) {
   const id = useId()
@@ -127,10 +131,19 @@ export function OpenDoor({ className }: { className?: string }) {
         </defs>
         <Ridges stroke={url("lit")} />
       </svg>
+      {/* The tracks move, not the line, so the scan runs on transforms only. */}
       <span
         aria-hidden
-        className="absolute inset-x-0 h-px bg-linear-to-r from-transparent via-primary to-transparent opacity-0 shadow-[0_0_28px_5px_var(--primary)] motion-safe:animate-scan-line"
-      />
+        className="pointer-events-none absolute inset-0 opacity-0 motion-safe:animate-scan-line"
+      >
+        <span className={scanLineClass} />
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 motion-safe:animate-scan-idle"
+      >
+        <span className={scanLineClass} />
+      </span>
     </div>
   )
 }

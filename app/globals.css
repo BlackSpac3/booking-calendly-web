@@ -53,6 +53,7 @@
   --glow-b: oklch(0.9 0.07 86);
   --grid-line: oklch(0.2 0.01 90 / 0.055);
   --grid-tile: oklch(0.2 0.01 90 / 0.035);
+  --field-line: oklch(0.55 0.1 82 / 0.2);
   --radius: 0.625rem;
 }
 
@@ -100,13 +101,25 @@
   --glow-b: oklch(0.41 0.066 82);
   --grid-line: oklch(1 0 0 / 0.05);
   --grid-tile: oklch(1 0 0 / 0.055);
+  --field-line: oklch(0.8 0.1 86 / 0.13);
 }
 
 @theme inline {
+  /* Motion: strong ease-out to enter, ease-in-out to move on screen. */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-scan-reveal: scan-reveal 1.5s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both;
   --animate-scan-line: scan-line 1.5s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both;
+  --animate-scan-idle: scan-idle 9s 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   --animate-door-light: door-light 0.9s 1.3s ease-out both;
-  --animate-chip: chip 0.5s 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-chip:
+    chip 0.5s 1.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+    float 6s 2s ease-in-out infinite;
+  --animate-breathe: breathe 7s ease-in-out infinite alternate;
+  --animate-tile: tile 9s ease-in-out infinite;
+  --animate-live: live 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-marquee: marquee 55s linear infinite;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --color-brand: var(--brand);
@@ -236,7 +249,18 @@
     );
 }
 
-/* Hero, once on load: the scan passes, the door lights, the labels arrive. */
+/* Above the fold, on load: CSS, so it plays before the page hydrates. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/*
+ * Hero: the scan passes once, the door lights, the labels arrive. After that a
+ * faint scan passes now and then and the labels drift, so the image stays live.
+ */
 @keyframes scan-reveal {
   from {
     clip-path: inset(0 0 100%);
@@ -247,14 +271,29 @@
 }
 @keyframes scan-line {
   from {
-    top: 0;
+    translate: 0 0;
     opacity: 1;
   }
   85% {
     opacity: 1;
   }
   to {
-    top: 100%;
+    translate: 0 100%;
+    opacity: 0;
+  }
+}
+@keyframes scan-idle {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+  4%,
+  24% {
+    opacity: 0.5;
+  }
+  28%,
+  to {
+    translate: 0 100%;
     opacity: 0;
   }
 }
@@ -267,6 +306,39 @@
   from {
     opacity: 0;
     transform: translateY(0.75rem);
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -0.3rem;
+  }
+}
+
+/* Ambient life: a slow glow, grid tiles that come and go, the live dot. */
+@keyframes breathe {
+  from {
+    opacity: 0.7;
+  }
+}
+@keyframes tile {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes live {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    translate: -50% 0;
   }
 }
 

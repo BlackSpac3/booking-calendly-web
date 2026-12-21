@@ -38,14 +38,14 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <IconPlus
+        {/* Plus turns into minus: both share one cell and cross-fade as they rotate. */}
+        <span
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-        />
-        <IconMinus
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
-        />
+          className="pointer-events-none grid shrink-0 *:col-start-1 *:row-start-1 *:size-full *:transition-[rotate,opacity] *:duration-200 *:ease-enter"
+        >
+          <IconPlus className="group-aria-expanded/accordion-trigger:rotate-90 group-aria-expanded/accordion-trigger:opacity-0" />
+          <IconMinus className="-rotate-90 opacity-0 group-aria-expanded/accordion-trigger:rotate-0 group-aria-expanded/accordion-trigger:opacity-100" />
+        </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

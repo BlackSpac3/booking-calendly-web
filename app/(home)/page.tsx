@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/hero"
 import { ServiceAreas } from "@/components/home/service-areas"
 import { Services } from "@/components/home/services"
 import { TrustStrip } from "@/components/home/trust-strip"
+import { UsesMarquee } from "@/components/home/uses-marquee"
 import { WhyDoorzy } from "@/components/home/why-doorzy"
 import { ClosingCta } from "@/components/sections/closing-cta"
 import { FaqList } from "@/components/sections/faq-list"
@@ -13,6 +14,7 @@ export default function Page() {
   return (
     <main>
       <Hero />
+      <UsesMarquee />
       <ServiceAreas />
       <Services />
       <HowItWorks />

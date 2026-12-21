@@ -3,6 +3,7 @@
 import { IconArrowRight, IconMapPin } from "@tabler/icons-react"
 import { useId, useState } from "react"
 
+import { Swap } from "@/components/motion/swap"
 import { ButtonLink } from "@/components/site/button-link"
 import { SiteLink } from "@/components/site/site-link"
 import {
@@ -99,7 +100,7 @@ export function SchedulePicker({
       </fieldset>
 
       <div aria-live="polite" className="flex flex-col gap-6 p-6 sm:p-8">
-        <div className="flex flex-col gap-2">
+        <Swap swapKey={area.city} className="flex flex-col gap-2">
           <p className="flex items-center gap-2 text-2xl font-medium tracking-tight">
             <IconMapPin aria-hidden className="size-5 text-brand" />
             {area.city}
@@ -110,7 +111,7 @@ export function SchedulePicker({
             {!area.isFixed && copy.rotatingSuffix}
             {hours && `, ${hours}`}
           </p>
-        </div>
+        </Swap>
 
         <ol aria-label={copy.daysLabel} className="grid grid-cols-7 gap-1.5">
           {WEEKDAYS.map(({ day, name, short }) => {
@@ -119,7 +120,7 @@ export function SchedulePicker({
               <li
                 key={day}
                 className={cn(
-                  "rounded-xl py-2 text-center text-xs font-medium",
+                  "rounded-xl py-2 text-center text-xs font-medium transition-[color,background-color,box-shadow] duration-300 ease-enter",
                   isOn
                     ? "bg-tint text-brand ring-1 ring-tint-border"
                     : "bg-muted text-muted-foreground/70"
@@ -138,7 +139,10 @@ export function SchedulePicker({
           <legend className="mb-3 text-sm text-muted-foreground">
             {copy.datesLabel}
           </legend>
-          <div className="flex flex-wrap gap-2">
+          <Swap
+            swapKey={today ? area.city : "loading"}
+            className="flex flex-wrap gap-2"
+          >
             {options.length === 0 && today && (
               <p className="text-sm text-muted-foreground">{copy.noDates}</p>
             )}
@@ -155,7 +159,7 @@ export function SchedulePicker({
                 {option.label}
               </label>
             ))}
-          </div>
+          </Swap>
         </fieldset>
 
         <div className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">

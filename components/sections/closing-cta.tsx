@@ -1,6 +1,7 @@
 import { IconPhone } from "@tabler/icons-react"
 
 import { GridBackdrop } from "@/components/brand/grid-backdrop"
+import { Reveal } from "@/components/motion/reveal"
 import { ButtonLink } from "@/components/site/button-link"
 import { actions, contact, routes } from "@/content"
 
@@ -28,8 +29,11 @@ export function ClosingCta({
       aria-labelledby="closing-title"
       className="mx-auto max-w-6xl px-5 pb-24 lg:px-8 lg:pb-32"
     >
-      <div className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-3xl panel-gold px-6 py-16 text-center sm:py-24">
-        <GridBackdrop tiles={tiles} className="-z-10" />
+      <Reveal
+        variant="scale"
+        className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-3xl panel-gold px-6 py-16 text-center sm:py-24"
+      >
+        <GridBackdrop tiles={tiles} isLive className="-z-10" />
         <h2
           id="closing-title"
           className="max-w-xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl"
@@ -58,7 +62,7 @@ export function ClosingCta({
             {actions.callNumber}
           </ButtonLink>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

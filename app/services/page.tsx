@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { servicesPage as page } from "@/app/services/content"
 import { ClosingCta } from "@/components/sections/closing-cta"
 import { FaqList } from "@/components/sections/faq-list"
+import { Reveal } from "@/components/motion/reveal"
 import { PageHeader } from "@/components/sections/page-header"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { ButtonLink } from "@/components/site/button-link"
@@ -37,7 +38,8 @@ export default function ServicesPage() {
 
       <div className="mx-auto flex max-w-272 flex-col gap-4 px-5 lg:px-8">
         {services.map((service, index) => (
-          <section
+          <Reveal
+            as="section"
             key={service.id}
             id={service.id}
             aria-labelledby={`${service.id}-title`}
@@ -101,10 +103,12 @@ export default function ServicesPage() {
                 ))}
               </ul>
             </div>
-          </section>
+          </Reveal>
         ))}
 
-        <section
+        <Reveal
+          as="section"
+          variant="scale"
           aria-labelledby="groups-title"
           className="flex flex-col items-start gap-6 rounded-3xl panel-gold p-7 sm:p-10 md:flex-row md:items-end md:justify-between"
         >
@@ -137,7 +141,7 @@ export default function ServicesPage() {
           >
             {page.groupDays.action}
           </ButtonLink>
-        </section>
+        </Reveal>
       </div>
 
       <section
@@ -148,40 +152,42 @@ export default function ServicesPage() {
         <SectionHeading id="prices-title" description={page.prices.description}>
           {page.prices.title}
         </SectionHeading>
-        <table className="mt-12 w-full overflow-hidden rounded-3xl surface text-left">
-          <thead className="sr-only">
-            <tr>
-              <th scope="col">{page.prices.serviceColumn}</th>
-              <th scope="col">{page.prices.priceColumn}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {services.map((service) => (
-              <tr key={service.id} className="border-b">
+        <Reveal className="mt-12">
+          <table className="w-full overflow-hidden rounded-3xl surface text-left">
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">{page.prices.serviceColumn}</th>
+                <th scope="col">{page.prices.priceColumn}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {services.map((service) => (
+                <tr key={service.id} className="border-b">
+                  <th scope="row" className="px-6 py-5 font-medium sm:px-8">
+                    {service.name}
+                  </th>
+                  <td className="px-6 py-5 text-right sm:px-8">
+                    {service.price}
+                  </td>
+                </tr>
+              ))}
+              <tr className="border-b">
                 <th scope="row" className="px-6 py-5 font-medium sm:px-8">
-                  {service.name}
+                  {page.prices.travelLabel}
                 </th>
                 <td className="px-6 py-5 text-right sm:px-8">
-                  {service.price}
+                  {pricing.travelFee}
                 </td>
               </tr>
-            ))}
-            <tr className="border-b">
-              <th scope="row" className="px-6 py-5 font-medium sm:px-8">
-                {page.prices.travelLabel}
-              </th>
-              <td className="px-6 py-5 text-right sm:px-8">
-                {pricing.travelFee}
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" className="px-6 py-5 font-medium sm:px-8">
-                {page.prices.taxLabel}
-              </th>
-              <td className="px-6 py-5 text-right sm:px-8">{pricing.tax}</td>
-            </tr>
-          </tbody>
-        </table>
+              <tr>
+                <th scope="row" className="px-6 py-5 font-medium sm:px-8">
+                  {page.prices.taxLabel}
+                </th>
+                <td className="px-6 py-5 text-right sm:px-8">{pricing.tax}</td>
+              </tr>
+            </tbody>
+          </table>
+        </Reveal>
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {pricing.rcmpFee}
         </p>

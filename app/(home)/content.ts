@@ -10,6 +10,9 @@ export const home = {
       mobile: "We come to you",
     },
   },
+  uses: {
+    label: "What we're booked for",
+  },
   areas: {
     title: "When are we in your city?",
     description:

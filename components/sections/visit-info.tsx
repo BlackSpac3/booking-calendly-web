@@ -1,5 +1,6 @@
 import { IconClock, IconId } from "@tabler/icons-react"
 
+import { RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { visit } from "@/content"
 
@@ -10,8 +11,8 @@ export function VisitInfo() {
       className="mx-auto max-w-6xl px-5 pt-24 lg:px-8 lg:pt-32"
     >
       <SectionHeading id="visit-title">{visit.title}</SectionHeading>
-      <div className="mt-12 grid gap-3 sm:gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="flex flex-col gap-5 rounded-3xl surface p-7 sm:p-9">
+      <RevealGroup className="mt-12 grid gap-3 sm:gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <RevealItem className="flex flex-col gap-5 rounded-3xl surface p-7 sm:p-9">
           <h3 className="flex items-center gap-3 text-xl font-medium tracking-tight">
             <IconId aria-hidden stroke={1.5} className="size-8 text-brand" />
             {visit.bring.title}
@@ -27,8 +28,8 @@ export function VisitInfo() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="flex flex-col gap-5 rounded-3xl surface p-7 sm:p-9">
+        </RevealItem>
+        <RevealItem className="flex flex-col gap-5 rounded-3xl surface p-7 sm:p-9">
           <h3 className="flex items-center gap-3 text-xl font-medium tracking-tight">
             <IconClock aria-hidden stroke={1.5} className="size-8 text-brand" />
             {visit.length.title}
@@ -36,8 +37,8 @@ export function VisitInfo() {
           <p className="leading-relaxed text-muted-foreground">
             {visit.length.body}
           </p>
-        </div>
-      </div>
+        </RevealItem>
+      </RevealGroup>
     </section>
   )
 }

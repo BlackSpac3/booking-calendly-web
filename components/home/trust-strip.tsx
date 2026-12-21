@@ -1,5 +1,6 @@
 import { IconClock, IconRosetteDiscountCheck } from "@tabler/icons-react"
 
+import { RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { credentials, credentialsCopy as copy } from "@/content"
 
 /**
@@ -12,9 +13,13 @@ export function TrustStrip() {
   if (items.length === 0) return null
   return (
     <section aria-label={copy.label} className="border-b">
-      <ul className="mx-auto flex max-w-6xl flex-col gap-x-10 gap-y-4 px-5 py-8 md:flex-row md:justify-between lg:px-8">
+      <RevealGroup
+        as="ul"
+        className="mx-auto flex max-w-6xl flex-col gap-x-10 gap-y-4 px-5 py-8 md:flex-row md:justify-between lg:px-8"
+      >
         {items.map((item) => (
-          <li
+          <RevealItem
+            as="li"
             key={item.label}
             className="flex items-center gap-3 data-pending:text-muted-foreground"
             data-pending={item.isVerified ? undefined : ""}
@@ -39,9 +44,9 @@ export function TrustStrip() {
                 {copy.verify}
               </a>
             )}
-          </li>
+          </RevealItem>
         ))}
-      </ul>
+      </RevealGroup>
     </section>
   )
 }

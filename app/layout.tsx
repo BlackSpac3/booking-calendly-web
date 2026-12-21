@@ -5,6 +5,7 @@ import "./globals.css"
 import { MobileCta } from "@/components/site/mobile-cta"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
+import { MotionProvider } from "@/components/motion/motion-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/content"
 import { cn } from "@/lib/utils"
@@ -39,10 +40,12 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-          <MobileCta />
+          <MotionProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+            <MobileCta />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

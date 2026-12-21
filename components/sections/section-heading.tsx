@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/reveal"
+
 export function SectionHeading({
   id,
   children,
@@ -8,7 +10,7 @@ export function SectionHeading({
   description?: string
 }) {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
+    <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
       <h2
         id={id}
         className="text-3xl leading-tight font-medium tracking-[-0.022em] text-balance sm:text-4xl"
@@ -20,6 +22,6 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </div>
+    </Reveal>
   )
 }

@@ -2,6 +2,12 @@ import { IconArrowRight } from "@tabler/icons-react"
 
 import { home } from "@/app/(home)/content"
 import { PrintDoor } from "@/components/brand/print-door"
+import {
+  Reveal,
+  RevealGroup,
+  RevealItem,
+  ScanReveal,
+} from "@/components/motion/reveal"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { ButtonLink } from "@/components/site/button-link"
 import { SiteLink } from "@/components/site/site-link"
@@ -16,7 +22,7 @@ export function Services() {
     >
       <div
         aria-hidden
-        className="glow absolute inset-x-0 -top-48 -z-10 mx-auto h-96 max-w-5xl"
+        className="glow absolute inset-x-0 -top-48 -z-10 mx-auto h-96 max-w-5xl motion-safe:animate-breathe"
       />
       <SectionHeading
         id="services-title"
@@ -24,8 +30,12 @@ export function Services() {
       >
         {home.services.title}
       </SectionHeading>
-      <div className="mx-auto mt-12 grid max-w-272 gap-3 sm:gap-4 lg:grid-cols-6">
-        <article className="relative isolate flex flex-col items-start gap-8 overflow-hidden rounded-3xl panel-gold p-7 sm:p-10 lg:col-span-4 lg:min-h-112">
+      <RevealGroup className="mx-auto mt-12 grid max-w-272 gap-3 sm:gap-4 lg:grid-cols-6">
+        <RevealItem
+          as="article"
+          variant="scale"
+          className="relative isolate flex flex-col items-start gap-8 overflow-hidden rounded-3xl panel-gold p-7 sm:p-10 lg:col-span-4 lg:min-h-112"
+        >
           <ul className="flex flex-wrap gap-2">
             {featured.details.uses.slice(0, 6).map((use) => (
               <li
@@ -52,13 +62,19 @@ export function Services() {
           >
             {featured.action}
           </ButtonLink>
-        </article>
-        <div className="relative isolate min-h-72 overflow-hidden rounded-3xl surface lg:col-span-2">
-          {/* Close-up, so it doesn't repeat the hero image. */}
-          <PrintDoor className="absolute top-8 left-8 w-[46rem] max-w-none" />
-        </div>
+        </RevealItem>
+        <RevealItem
+          variant="scale"
+          className="relative isolate min-h-72 overflow-hidden rounded-3xl surface lg:col-span-2"
+        >
+          {/* Close-up, so it doesn't repeat the hero image. Scanned in, like the hero. */}
+          <ScanReveal className="absolute inset-0">
+            <PrintDoor className="absolute top-8 left-8 w-[46rem] max-w-none" />
+          </ScanReveal>
+        </RevealItem>
         {others.map((service) => (
-          <article
+          <RevealItem
+            as="article"
             key={service.id}
             className="flex flex-col items-start gap-3 rounded-3xl surface p-7 sm:p-8 lg:col-span-2"
           >
@@ -77,15 +93,15 @@ export function Services() {
             >
               {service.action}
             </SiteLink>
-          </article>
+          </RevealItem>
         ))}
-      </div>
-      <div className="mt-10 flex justify-center">
+      </RevealGroup>
+      <Reveal className="mt-10 flex justify-center">
         <ButtonLink href={routes.services} variant="outline" size="lg">
           {home.services.moreLink}
           <IconArrowRight data-icon="inline-end" className="size-4" />
         </ButtonLink>
-      </div>
+      </Reveal>
     </section>
   )
 }

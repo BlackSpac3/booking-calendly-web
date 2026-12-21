@@ -1,4 +1,5 @@
 import { home } from "@/app/(home)/content"
+import { Reveal } from "@/components/motion/reveal"
 import { SchedulePicker } from "@/components/sections/schedule-picker"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { serviceAreas } from "@/content"
@@ -15,14 +16,14 @@ export async function ServiceAreas() {
       <SectionHeading id="areas-title" description={home.areas.description}>
         {home.areas.title}
       </SectionHeading>
-      <div className="mx-auto mt-12 max-w-272">
+      <Reveal variant="scale" delay={0.08} className="mx-auto mt-12 max-w-272">
         <SchedulePicker areas={live.areas} blocked={live.blocked} />
         {serviceAreas.isSample && (
           <p className="mt-4 text-center text-sm text-muted-foreground">
             {serviceAreas.sampleNote}
           </p>
         )}
-      </div>
+      </Reveal>
     </section>
   )
 }

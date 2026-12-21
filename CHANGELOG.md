@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- Motion on the public pages (F-001): scroll reveals, a live hero scanner, a scrolling strip of what people book for, city and form cross-fades, a sliding tab on the book page, and press feedback on buttons. Reduced motion is respected.
+
+### Changed
+
+- Hero background is now a field of faint gold ridges spreading out from the fingerprint, in place of the dot grid.
+- Inner page headers use evenly spaced doorway arches in place of the dot grid.
+- More space between the page header and the content on About, Book and Contact.
+
 ## [0.1.0] - 2026-12-21
 
 First working version of the Doorzy BC booking site.
