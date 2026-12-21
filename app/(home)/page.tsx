@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 import { home } from "@/app/(home)/content"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { Hero } from "@/components/home/hero"
@@ -9,6 +11,13 @@ import { WhyDoorzy } from "@/components/home/why-doorzy"
 import { ClosingCta } from "@/components/sections/closing-cta"
 import { FaqList } from "@/components/sections/faq-list"
 import { VisitInfo } from "@/components/sections/visit-info"
+import { routes } from "@/content"
+import { pageMetadata } from "@/lib/metadata"
+
+export const metadata: Metadata = pageMetadata({
+  ...home.meta,
+  path: routes.home,
+})
 
 export default function Page() {
   return (

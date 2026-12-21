@@ -3,7 +3,7 @@ export const bookPage = {
   meta: {
     title: "Book a visit",
     description:
-      "Request a mobile fingerprinting or ID verification visit in Langley and the Fraser Valley. Pick your city and day, and we confirm.",
+      "Request a mobile fingerprinting or ID verification visit in Langley and the Fraser Valley. Pick your city and day, and we confirm the time and price.",
   },
   header: {
     title: "Book a visit",

@@ -120,6 +120,9 @@
   --animate-tile: tile 9s ease-in-out infinite;
   --animate-live: live 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animate-marquee: marquee 55s linear infinite;
+  --animate-print-pulse:
+    rise 0.6s 0.3s var(--ease-enter) both,
+    print-pulse 1.4s 0.9s var(--ease-move) infinite alternate;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --color-brand: var(--brand);
@@ -311,6 +314,14 @@
 @keyframes float {
   50% {
     translate: 0 -0.3rem;
+  }
+}
+
+/* Loading: the mark breathes while a page is on its way. */
+@keyframes print-pulse {
+  to {
+    opacity: 0.35;
+    transform: scale(0.94);
   }
 }
 

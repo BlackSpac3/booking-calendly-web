@@ -3,7 +3,7 @@ export const servicesPage = {
   meta: {
     title: "Services and prices",
     description:
-      "Mobile fingerprinting, ID verification, affidavits and security guards across Langley and the Fraser Valley.",
+      "Mobile fingerprinting, ID verification, affidavits and security guards, done at your door in Langley, Surrey, Abbotsford and across the Fraser Valley.",
   },
   header: {
     title: "Everything you need verified, in one visit",

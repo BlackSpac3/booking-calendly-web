@@ -37,6 +37,19 @@ const arch = Array.from({ length: 25 }, (_, index) => {
 const doorLeaf = `M${swing(0, FLOOR_Y)}L${arch.join("L")}L${swing(1, FLOOR_Y)}Z`
 const [knobX, knobY] = swing(0.84, 470).split(" ")
 
+/** The drawing as plain shapes, for places that can't use CSS variables (the share image). */
+export const doorArt = {
+  viewBox: VIEW_BOX,
+  centerX: CENTER_X,
+  floorY: FLOOR_Y,
+  left: LEFT,
+  right: RIGHT,
+  ridges,
+  doorway,
+  doorLeaf,
+  knob: { x: knobX, y: knobY },
+}
+
 function Ridges({ stroke }: { stroke: string }) {
   return (
     <g fill="none" stroke={stroke} strokeWidth="7.5">

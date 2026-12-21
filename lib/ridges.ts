@@ -65,6 +65,8 @@ export function buildRidges({
     return {
       d: `M${centerX - radius} ${legEnd}V${archY}A${radius} ${radius} 0 0 1 ${centerX + radius} ${archY}V${legEnd}`,
       dashArray: toDashArray(breaks),
+      /** Drawn length, for renderers that ignore `pathLength`. */
+      length: 2 * (Number(legEnd) - archY) + Math.PI * radius,
     }
   })
 }

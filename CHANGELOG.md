@@ -4,6 +4,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- SEO and sharing (F-002): canonical links, Open Graph and Twitter tags on every public page, and a branded 1200×630 share image (the lit doorway print, "Verified. At your door." and the logo).
+- Business details as JSON-LD (`ProfessionalService`) for search results, built from the content files. Values still in brackets are left out.
+- `robots.txt` (keeps `/admin` out) and `sitemap.xml` with the five public pages.
+- Branded 404 page with links to home, services and booking.
+- Loading state (the mark fades in and breathes) and an error page with a retry button.
+- Apple touch icon on a dark tile.
+
+### Changed
+
+- Favicon is now the gold mark alone, without the black square. It uses a deeper gold on light browser themes.
+- Page descriptions rewritten to name the services and cities.
+- `metadataBase` comes from `site.url`, falling back to `NEXT_PUBLIC_SITE_URL`, then `http://localhost:3000`, until the live domain is known.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

@@ -6,8 +6,12 @@ import { ContactForm } from "@/components/forms/contact-form"
 import { PageHeader } from "@/components/sections/page-header"
 import { ButtonLink } from "@/components/site/button-link"
 import { actions, cityList, contact, isPlaceholder, routes } from "@/content"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = page.meta
+export const metadata: Metadata = pageMetadata({
+  ...page.meta,
+  path: routes.contact,
+})
 
 export default async function ContactPage({
   searchParams,

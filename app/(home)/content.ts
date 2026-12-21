@@ -2,6 +2,9 @@ import { contact, site } from "@/content"
 
 /** Copy used only on the home page. Shared copy comes from `@/content`. */
 export const home = {
+  meta: {
+    description: site.description,
+  },
   hero: {
     titleLines: ["Verified.", "At your door."],
     description: `Mobile fingerprinting, ID verification and document services across ${site.baseCity} and the ${site.region}. Pick your city, pick your day, and we'll confirm.`,

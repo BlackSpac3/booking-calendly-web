@@ -7,9 +7,13 @@ import { ClosingCta } from "@/components/sections/closing-cta"
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { PageHeader } from "@/components/sections/page-header"
 import { SectionHeading } from "@/components/sections/section-heading"
-import { cityList, contact, site } from "@/content"
+import { cityList, contact, routes, site } from "@/content"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = page.meta
+export const metadata: Metadata = pageMetadata({
+  ...page.meta,
+  path: routes.about,
+})
 
 export default function AboutPage() {
   const facts = [

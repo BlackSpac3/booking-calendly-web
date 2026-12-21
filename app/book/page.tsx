@@ -18,8 +18,12 @@ import {
   visit,
 } from "@/content"
 import { getLiveBooking } from "@/lib/live-booking"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = page.meta
+export const metadata: Metadata = pageMetadata({
+  ...page.meta,
+  path: routes.book,
+})
 
 const param = (value: string | string[] | undefined) =>
   typeof value === "string" ? value : undefined

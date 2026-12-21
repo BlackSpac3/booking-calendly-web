@@ -7,10 +7,20 @@ import { Reveal } from "@/components/motion/reveal"
 import { PageHeader } from "@/components/sections/page-header"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { ButtonLink } from "@/components/site/button-link"
-import { contactAbout, pricing, serviceAction, services } from "@/content"
+import {
+  contactAbout,
+  pricing,
+  routes,
+  serviceAction,
+  services,
+} from "@/content"
+import { pageMetadata } from "@/lib/metadata"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = page.meta
+export const metadata: Metadata = pageMetadata({
+  ...page.meta,
+  path: routes.services,
+})
 
 export default function ServicesPage() {
   return (

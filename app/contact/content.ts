@@ -5,7 +5,7 @@ export const contactPage = {
   meta: {
     title: "Contact us",
     description:
-      "Call, email or send a message to Doorzy BC. Mobile and by appointment across Langley and the Fraser Valley.",
+      "Call, email or message Doorzy BC about mobile fingerprinting and ID verification. We come to you by appointment across Langley and the Fraser Valley.",
   },
   header: {
     title: "Talk to us",
