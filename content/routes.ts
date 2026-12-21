@@ -1,0 +1,31 @@
+/** Every route and in-page target. Change a path here and every link follows. */
+export const routes = {
+  home: "/",
+  services: "/services",
+  about: "/about",
+  contact: "/contact",
+  book: "/book",
+  admin: "/admin",
+}
+
+/** The Book page with a service already chosen. */
+export const bookService = (serviceId: string) =>
+  `${routes.book}?service=${serviceId}`
+
+/** The Book page opened on the urgent form. */
+export const bookUrgent = `${routes.book}?request=urgent`
+
+/** A service's section on the Services page. */
+export const serviceSection = (serviceId: string) =>
+  `${routes.services}#${serviceId}`
+
+export const mainNav = [
+  { label: "Home", href: routes.home },
+  { label: "Services", href: routes.services },
+  { label: "About us", href: routes.about },
+  { label: "Contact us", href: routes.contact },
+]
+
+/** The Contact page with a topic already chosen. */
+export const contactAbout = (topicId: string) =>
+  `${routes.contact}?topic=${topicId}`

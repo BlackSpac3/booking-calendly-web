@@ -1,21 +1,97 @@
-# Next.js template
+# Doorzy BC — booking website
 
-This is a Next.js template with shadcn/ui.
+Doorzy BC ("BC" stands for **Booking Calendly**) is the booking website for a mobile service business based in Langley, British Columbia. Instead of customers travelling to a storefront, Doorzy comes to their home, office or job site. Each city in the Fraser Valley is served on set days of the week.
 
-## Adding components
+This repo is the web client: the public site customers use to learn about the services and request a visit, plus an admin page for running the schedule.
 
-To add components to your app, run the following command:
+## The product
+
+**Services**
+
+| Service | What it covers |
+|---|---|
+| Fingerprinting | Criminal record checks, vulnerable sector, immigration, US waivers, FBI, ink cards |
+| ID verification | Identity checks done as agent for lawyers, notaries and realtors |
+| Affidavits and declarations | Commissioning of affidavits and statutory declarations |
+| Security guards | Guard services on request |
+
+**How booking works** (Calendly-style, confirmed by hand)
+
+1. The customer picks a service and their city. Each city shows only the days Doorzy visits it. Langley has fixed days and the other cities rotate.
+2. They send a request with their name, phone, email and city, and get an email saying it was received.
+3. Doorzy confirms or declines each request by hand, and the customer gets a follow-up email.
+4. An **urgent** request goes in a separate queue, and the reply promises a quick call.
+5. The owner can switch **Book now** off with a custom message, or close bookings between two dates.
+
+**Pages**
+
+| Route | Page |
+|---|---|
+| `/` | Home: hero, services, how it works, service areas, FAQ |
+| `/services` | Every service in detail |
+| `/about` | About Doorzy |
+| `/contact` | Contact form, with a topic chosen from the link |
+| `/book` | Booking form; `?service=<id>` picks a service, `?request=urgent` opens the urgent form |
+| `/admin` | Booking switch, closed dates, city days and hours, request inbox, email outbox (development only, see below) |
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router, React Server Components, Server Actions, Turbopack dev server) |
+| UI library | React 19 |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS 4, configured in CSS (`app/globals.css` `@theme`, no `tailwind.config.js`), `tw-animate-css` |
+| Components | [shadcn/ui](https://ui.shadcn.com) (style `base-sera`) on [Base UI](https://base-ui.com) primitives, `class-variance-authority` for variants |
+| Icons | Tabler Icons (`@tabler/icons-react`) |
+| Theming | `next-themes`, light and dark mode in OKLCH colors (black and gold brand) |
+| Code quality | ESLint 10 (`eslint-config-next`), Prettier 3 with the Tailwind plugin |
+| Data | Mock store in a local JSON file for now (see below) |
+
+## Getting started
+
+Requires Node.js 20.9 or later.
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-This will place the ui components in the `components` directory.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check, no output |
+| `npm run format` | Prettier on all `.ts` and `.tsx` files |
 
-## Using components
+## Project structure
 
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
 ```
+app/                  routes; each has page.tsx, content.ts (its copy) and actions.ts (its server actions)
+  (home)/             home page
+  about/ book/ contact/ services/ admin/
+components/
+  ui/                 shadcn/ui primitives
+  site/               header, footer, navigation, theme toggle
+  home/               home page sections
+  sections/           sections shared across pages (FAQ, availability, schedule picker…)
+  forms/              booking, urgent and contact forms
+  brand/              logo and brand graphics
+content/              all shared copy and data: services, cities, routes, FAQ, emails
+lib/                  logic: schedule rules, form handling, mock database, live booking state
+```
+
+**Copy lives in content files, never in components.** Shared text is in `content/*.ts` and page-only text in `app/<route>/content.ts`. Text the client hasn't supplied yet is written in square brackets, for example `"[Email]"`. See [content/README.md](content/README.md).
+
+## Data and the admin page
+
+There's no backend yet. Requests, settings and "sent" emails are stored by `lib/mock-db.ts` in `.mock-data/db.json` (git-ignored). No email is really sent: emails show up in the outbox on `/admin`.
+
+- `/admin` is hidden in production builds. Build with `ENABLE_MOCK_ADMIN=true` to show it.
+- To go live, replace the functions in `lib/mock-db.ts` with a real database and email service, and put `/admin` behind a sign-in. Nothing else has to change.
+
+## Versioning
+
+[Semantic Versioning](https://semver.org): before 1.0.0, a batch of fixes bumps the patch number (0.1.0 → 0.1.1) and a finished feature bumps the minor number (0.1.1 → 0.2.0). Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`…).

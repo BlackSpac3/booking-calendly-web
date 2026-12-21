@@ -1,0 +1,12 @@
+/** Shared content. Page-only copy lives in each route's `content.ts`. */
+export * from "@/content/booking"
+export * from "@/content/credentials"
+export * from "@/content/emails"
+export * from "@/content/faq"
+export * from "@/content/forms"
+export * from "@/content/placeholder"
+export * from "@/content/routes"
+export * from "@/content/service-areas"
+export * from "@/content/services"
+export * from "@/content/site"
+export * from "@/content/visit"

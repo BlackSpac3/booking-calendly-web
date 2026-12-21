@@ -1,17 +1,29 @@
-import { Geist, Geist_Mono, Nunito_Sans, Manrope } from "next/font/google"
+import type { Metadata } from "next"
+import { Inter, Montserrat } from "next/font/google"
 
 import "./globals.css"
+import { MobileCta } from "@/components/site/mobile-cta"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { site } from "@/content"
+import { cn } from "@/lib/utils"
 
-const manropeHeading = Manrope({subsets:['latin'],variable:'--font-heading'});
-
-const nunitoSans = Nunito_Sans({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-heading",
 })
+
+const inter = Inter({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-sans",
+})
+
+export const metadata: Metadata = {
+  title: { default: site.title(), template: site.title("%s") },
+  description: site.description,
+}
 
 export default function RootLayout({
   children,
@@ -20,12 +32,18 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-CA"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", nunitoSans.variable, manropeHeading.variable)}
+      className={cn("antialiased", inter.variable, montserrat.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <MobileCta />
+        </ThemeProvider>
       </body>
     </html>
   )
