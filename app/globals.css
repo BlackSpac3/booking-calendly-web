@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Doorzy BC tokens. Lightness and chroma follow the reference in
+ * Doorzy tokens. Lightness and chroma follow the reference in
  * design/references/general/IMG_7148.JPG, moved to the Doorzy gold hue.
  * Gold is flat on controls and a quiet two-stop gradient on large panels.
  */
@@ -32,6 +32,7 @@
   --ring: oklch(0.55 0.1 82);
 
   --brand: oklch(0.5 0.095 80); /* gold that is readable as text */
+  --outline-hover: oklch(0.93 0.008 90); /* solid, so it holds on gold panels */
   --tint: oklch(0.95 0.035 88);
   --tint-border: oklch(0.55 0.1 82 / 0.28);
   --panel-from: oklch(0.87 0.088 89);
@@ -80,6 +81,7 @@
   --ring: oklch(0.765 0.125 84);
 
   --brand: oklch(0.8 0.115 86);
+  --outline-hover: oklch(0.3 0.008 84);
   --tint: oklch(0.212 0.03 84);
   --tint-border: oklch(0.765 0.125 84 / 0.2);
   --panel-from: oklch(0.5 0.098 85);

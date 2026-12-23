@@ -1,14 +1,23 @@
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { forms } from "@/content"
-import { controlClass } from "@/components/forms/text-field"
+import { useId } from "react"
 
-/** A labelled native select. Native, so phones show their own picker. */
+import { controlClass } from "@/components/forms/text-field"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { forms } from "@/content"
+
+/** A labelled select with its error. It submits "" when nothing is chosen. */
 export function SelectField({
   name,
   label,
   options,
   placeholder,
+  emptyLabel,
   defaultValue,
   error,
   isOptional,
@@ -16,12 +25,19 @@ export function SelectField({
   name: string
   label: string
   options: { value: string; label: string }[]
+  /** Shown until something is chosen. */
   placeholder?: string
+  /** Adds a first row that means "no choice", so a choice can be undone. */
+  emptyLabel?: string
   defaultValue?: string
   error?: string
   isOptional?: boolean
 }) {
-  const id = `field-${name}`
+  // Unique per form: the booking modal can open over the contact form.
+  const id = `${useId()}-${name}`
+  const items = emptyLabel
+    ? [{ value: null, label: emptyLabel }, ...options]
+    : options
   return (
     <Field>
       <FieldLabel htmlFor={id}>
@@ -32,23 +48,23 @@ export function SelectField({
           </span>
         )}
       </FieldLabel>
-      <NativeSelect
-        id={id}
-        name={name}
-        defaultValue={defaultValue ?? ""}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        className={controlClass}
-      >
-        {placeholder !== undefined && (
-          <NativeSelectOption value="">{placeholder}</NativeSelectOption>
-        )}
-        {options.map((option) => (
-          <NativeSelectOption key={option.value} value={option.value}>
-            {option.label}
-          </NativeSelectOption>
-        ))}
-      </NativeSelect>
+      <Select name={name} items={items} defaultValue={defaultValue || null}>
+        <SelectTrigger
+          id={id}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={controlClass}
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {items.map((item) => (
+            <SelectItem key={item.value ?? ""} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </Field>
   )

@@ -7,7 +7,6 @@ import { absoluteUrl } from "@/lib/site-url"
 const pages = [
   { path: routes.home, priority: 1 },
   { path: routes.services, priority: 0.9 },
-  { path: routes.book, priority: 0.9 },
   { path: routes.about, priority: 0.6 },
   { path: routes.contact, priority: 0.6 },
 ]

@@ -1,11 +1,15 @@
+import { IconArrowUpRight } from "@tabler/icons-react"
+
 import { Logo } from "@/components/brand/logo"
 import { SiteLink } from "@/components/site/site-link"
 import {
+  actions,
   cities,
   contact,
   footer,
   isPlaceholder,
   mainNav,
+  otherServices,
   routes,
 } from "@/content"
 
@@ -62,6 +66,16 @@ export function SiteFooter() {
                 </li>
               )
             )}
+            <li>
+              <SiteLink
+                href={otherServices.href}
+                className="inline-flex items-center gap-1 py-1 underline-offset-4 hover:text-foreground hover:underline"
+              >
+                {otherServices.label}
+                <IconArrowUpRight aria-hidden className="size-3.5" />
+                <span className="sr-only">{actions.newTab}</span>
+              </SiteLink>
+            </li>
           </ul>
         </nav>
       </div>

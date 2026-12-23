@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Inter, Montserrat } from "next/font/google"
 
 import "./globals.css"
+import { BookingProvider } from "@/components/booking/booking-provider"
 import { MobileCta } from "@/components/site/mobile-cta"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
@@ -55,10 +56,12 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <MotionProvider>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-            <MobileCta />
+            <BookingProvider>
+              <SiteHeader />
+              {children}
+              <SiteFooter />
+              <MobileCta />
+            </BookingProvider>
           </MotionProvider>
         </ThemeProvider>
       </body>

@@ -1,4 +1,4 @@
-/** Copy for the admin page (Nadia's view). */
+/** Copy for the admin page (the client's view). */
 export const adminPage = {
   meta: { title: "Admin" },
   title: "Admin",
@@ -31,7 +31,7 @@ export const adminPage = {
   },
   requests: {
     title: "Requests",
-    empty: "No requests yet. Send one from the Book or Contact page.",
+    empty: "No requests yet. Send one with Book now or from the Contact page.",
     kinds: { visit: "Booking", urgent: "Urgent", message: "Message" },
     statuses: {
       pending: "Pending",

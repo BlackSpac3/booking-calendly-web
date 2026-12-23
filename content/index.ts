@@ -1,5 +1,6 @@
 /** Shared content. Page-only copy lives in each route's `content.ts`. */
 export * from "@/content/booking"
+export * from "@/content/booking-modal"
 export * from "@/content/credentials"
 export * from "@/content/emails"
 export * from "@/content/faq"

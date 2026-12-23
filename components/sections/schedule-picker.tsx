@@ -6,46 +6,30 @@ import { useId, useState } from "react"
 import { Swap } from "@/components/motion/swap"
 import { ButtonLink } from "@/components/site/button-link"
 import { SiteLink } from "@/components/site/site-link"
-import {
-  booking,
-  routes,
-  schedulePicker as copy,
-  type ServiceArea,
-} from "@/content"
+import { booking, routes, schedulePicker as copy } from "@/content"
 import {
   WEEKDAYS,
   areaHours,
   findArea,
   formatDate,
   listDays,
-  nextDates,
-  toIsoDate,
   weekOverview,
-  type Blocked,
+  type CityAvailability,
 } from "@/lib/schedule"
-import { useToday } from "@/lib/use-today"
 import { cn } from "@/lib/utils"
 
 export const pillClass =
   "cursor-pointer rounded-full border px-4 py-2.5 text-sm font-medium transition-colors has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground hover:border-foreground/30 has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
 
-/** Pick a city, see its days and next dates, then go to booking with both filled in. */
-export function SchedulePicker({
-  areas,
-  blocked,
-}: {
-  areas: ServiceArea[]
-  blocked?: Blocked
-}) {
+/** Pick a city, see its days and next dates, then open booking with both filled in. */
+export function SchedulePicker({ cities }: { cities: CityAvailability[] }) {
   const id = useId()
-  const [city, setCity] = useState(areas[0].city)
+  const [city, setCity] = useState(cities[0].city)
   const [pickedDate, setPickedDate] = useState<string | null>(null)
-  const today = useToday()
-  const area = findArea(city, areas) ?? areas[0]
-  const dates = today ? nextDates(today, area.weekdays, 4, blocked) : []
+  const area = findArea(city, cities) ?? cities[0]
   const hours = areaHours(area)
-  const options = dates.map((date) => ({
-    value: toIsoDate(date),
+  const options = area.days.slice(0, 4).map(({ date }) => ({
+    value: date,
     label: formatDate(date),
   }))
   const chosen =
@@ -62,7 +46,7 @@ export function SchedulePicker({
           {copy.cityLabel}
         </legend>
         <div className="clear-left flex flex-wrap gap-2">
-          {areas.map((item) => (
+          {cities.map((item) => (
             <label key={item.city} className={pillClass}>
               <input
                 type="radio"
@@ -81,7 +65,7 @@ export function SchedulePicker({
             {copy.weekTitle}
           </h3>
           <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[6rem_1fr]">
-            {weekOverview(areas).map((entry) => (
+            {weekOverview(cities).map((entry) => (
               <div key={entry.name} className="contents">
                 <dt className="font-medium">{entry.name}</dt>
                 <dd className="mb-2 text-muted-foreground sm:mb-0">
@@ -109,7 +93,7 @@ export function SchedulePicker({
             {area.isFixed ? copy.fixedDays : copy.rotatingDays}{" "}
             {listDays(area.weekdays)}
             {!area.isFixed && copy.rotatingSuffix}
-            {hours && `, ${hours}`}
+            {`, ${hours}`}
           </p>
         </Swap>
 
@@ -139,11 +123,8 @@ export function SchedulePicker({
           <legend className="mb-3 text-sm text-muted-foreground">
             {copy.datesLabel}
           </legend>
-          <Swap
-            swapKey={today ? area.city : "loading"}
-            className="flex flex-wrap gap-2"
-          >
-            {options.length === 0 && today && (
+          <Swap swapKey={area.city} className="flex flex-wrap gap-2">
+            {options.length === 0 && (
               <p className="text-sm text-muted-foreground">{copy.noDates}</p>
             )}
             {options.map((option) => (

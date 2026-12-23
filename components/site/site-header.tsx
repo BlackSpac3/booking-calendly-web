@@ -1,4 +1,4 @@
-import { IconCalendarEvent } from "@tabler/icons-react"
+import { IconArrowUpRight, IconCalendarEvent } from "@tabler/icons-react"
 
 import { Logo } from "@/components/brand/logo"
 import { ButtonLink } from "@/components/site/button-link"
@@ -6,7 +6,7 @@ import { MobileNav } from "@/components/site/mobile-nav"
 import { NavLink } from "@/components/site/nav-link"
 import { SiteLink } from "@/components/site/site-link"
 import { ThemeToggle } from "@/components/site/theme-toggle"
-import { actions, mainNav, routes } from "@/content"
+import { actions, mainNav, otherServices, routes } from "@/content"
 
 export function SiteHeader() {
   return (
@@ -25,6 +25,14 @@ export function SiteHeader() {
               {item.label}
             </NavLink>
           ))}
+          <SiteLink
+            href={otherServices.href}
+            className="flex items-center gap-1 py-2 text-sm text-foreground/75 transition-colors hover:text-foreground"
+          >
+            {otherServices.label}
+            <IconArrowUpRight aria-hidden className="size-3.5" />
+            <span className="sr-only">{actions.newTab}</span>
+          </SiteLink>
         </nav>
         <div className="flex items-center gap-2 lg:gap-3">
           <ThemeToggle />

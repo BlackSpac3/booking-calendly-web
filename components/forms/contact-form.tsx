@@ -93,7 +93,7 @@ function ContactFormRound({
         <SelectField
           name="city"
           label={fields.city}
-          placeholder=""
+          emptyLabel={fields.cityPlaceholder}
           isOptional
           options={cities.map((city) => ({ value: city, label: city }))}
         />

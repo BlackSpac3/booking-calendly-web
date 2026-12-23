@@ -4,10 +4,13 @@ export type ServiceArea = {
   weekdays: number[]
   /** Same days every week (Langley's locked calendar). */
   isFixed: boolean
-  /** Time window as HH:MM, 24-hour. Empty until the client sets it. */
+  /** Time window as HH:MM, 24-hour. Blank means `sampleHours`. */
   start: string
   end: string
 }
+
+/** TODO(client): the real hours in each city. */
+export const sampleHours = { start: "09:00", end: "17:00" }
 
 /**
  * Where we go and on which weekdays (0 is Sunday). Cities with `isFixed` keep
@@ -16,23 +19,26 @@ export type ServiceArea = {
  */
 export const serviceAreas = {
   isSample: true,
-  sampleNote: "Sample schedule. Real days are coming soon.",
+  sampleNote: "Sample schedule. Real days and times are coming soon.",
   /** Days we never visit, as MM-DD. TODO(client): add your other days off. */
   closedDays: ["12-25", "01-01"],
+  /** Minutes kept for each visit. TODO(client): the real visit length. */
+  slotMinutes: 60,
+  /** How far ahead people can book, in days. */
+  bookingWindowDays: 90,
   /** Starting values. The admin page edits a live copy. */
   areas: [
-    { city: "Langley", weekdays: [1, 3], isFixed: true, start: "", end: "" },
-    { city: "Aldergrove", weekdays: [3], isFixed: false, start: "", end: "" },
+    { city: "Langley", weekdays: [1, 3], isFixed: true, ...sampleHours },
+    { city: "Aldergrove", weekdays: [3], isFixed: false, ...sampleHours },
     {
       city: "Surrey and Cloverdale",
       weekdays: [2],
       isFixed: false,
-      start: "",
-      end: "",
+      ...sampleHours,
     },
-    { city: "Abbotsford", weekdays: [4], isFixed: false, start: "", end: "" },
-    { city: "Maple Ridge", weekdays: [5], isFixed: false, start: "", end: "" },
-    { city: "Chilliwack", weekdays: [4], isFixed: false, start: "", end: "" },
+    { city: "Abbotsford", weekdays: [4], isFixed: false, ...sampleHours },
+    { city: "Maple Ridge", weekdays: [5], isFixed: false, ...sampleHours },
+    { city: "Chilliwack", weekdays: [4], isFixed: false, ...sampleHours },
   ] satisfies ServiceArea[] as ServiceArea[],
 }
 
@@ -41,7 +47,7 @@ export const cities = serviceAreas.areas.map((area) => area.city)
 /** "Langley, Aldergrove and Chilliwack" */
 export const cityList = `${cities.slice(0, -1).join(", ")} and ${cities.at(-1)}`
 
-/** Labels in the city and day picker, on the home and Book pages. */
+/** Labels in the home page's city and day picker. */
 export const schedulePicker = {
   cityLabel: "Your city",
   daysLabel: "Days we visit",

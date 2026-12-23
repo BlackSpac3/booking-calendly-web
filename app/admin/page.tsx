@@ -9,12 +9,12 @@ import {
   updateSchedule,
 } from "@/app/admin/actions"
 import { adminPage as page } from "@/app/admin/content"
+import { SelectField } from "@/components/forms/select-field"
 import { controlClass } from "@/components/forms/text-field"
 import { ButtonLink } from "@/components/site/button-link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
 import { contactTopics, findService, forms, routes } from "@/content"
 import { getLiveBooking } from "@/lib/live-booking"
@@ -323,22 +323,18 @@ export default async function AdminPage() {
                 </dl>
                 <form action={updateRequest} className="flex items-end gap-3">
                   <input type="hidden" name="id" value={request.id} />
-                  <div className="flex flex-col gap-1">
-                    <Label htmlFor={`status-${request.id}`} className="text-xs">
-                      {page.requests.statusLabel}
-                    </Label>
-                    <NativeSelect
-                      id={`status-${request.id}`}
+                  <div className="w-40">
+                    <SelectField
+                      // Starts again from the saved status after each update.
+                      key={request.status}
                       name="status"
+                      label={page.requests.statusLabel}
                       defaultValue={request.status}
-                      className="h-9"
-                    >
-                      {statuses.map((status) => (
-                        <NativeSelectOption key={status} value={status}>
-                          {page.requests.statuses[status]}
-                        </NativeSelectOption>
-                      ))}
-                    </NativeSelect>
+                      options={statuses.map((status) => ({
+                        value: status,
+                        label: page.requests.statuses[status],
+                      }))}
+                    />
                   </div>
                   <Button type="submit" variant="outline">
                     {page.requests.update}

@@ -1,9 +1,15 @@
+/** Always written with its ™. In copy, use `site.name` rather than typing it. */
+const name = "Doorzy™"
+
 /** The business itself. Used in metadata, the header, footer and About page. */
 export const site = {
-  /** "BC" is short for Booking Calendly (not British Columbia). No ™ for now. */
-  name: "Doorzy BC",
-  parentCompany: "Doorzy",
-  baseCity: "Langley",
+  name,
+  /** The parent company, whose site lists services beyond this one. */
+  parentCompany: { name: `${name} Corp`, url: "https://www.doorzycorp.com/" },
+  /** Where we're based, as shown to customers. */
+  base: "BC",
+  /** The city we name first when saying where we go. */
+  mainCity: "Langley",
   region: "Fraser Valley",
   province: "British Columbia",
   foundedYear: "[Year founded]",
@@ -13,16 +19,16 @@ export const site = {
   /** Builds the browser tab title for a page. */
   title: (page?: string) =>
     page
-      ? `${page} | Doorzy BC`
-      : "Doorzy BC | Mobile fingerprinting and ID verification in Langley",
+      ? `${page} | ${name}`
+      : `${name} | Mobile fingerprinting and ID verification in Langley`,
 }
 
-/** How to reach Doorzy. Shown in the header, footer and on the Contact and Book pages. */
+/** How to reach Doorzy. Shown in the header, footer and on the Contact page. */
 export const contact = {
   person: {
-    name: "Nadia R.",
+    name: "[Contact Person]",
     role: "Operations & Business Development",
-    photo: "[Photo of Nadia]",
+    photo: "[Photo of Contact Person]",
   },
   phone: {
     display: "1 (672) 472-5666",
@@ -32,7 +38,7 @@ export const contact = {
   hours: "[Hours]",
   languages: "[Languages spoken]",
   /** No street address: every visit is at the customer's door. */
-  location: "Mobile and by appointment, based in Langley, British Columbia.",
+  location: "Mobile and by appointment, based in BC.",
 }
 
 /** Labels for actions that repeat across the site. */
@@ -45,6 +51,8 @@ export const actions = {
   mainNav: "Main",
   close: "Close",
   homeLink: `${site.name} home`,
+  /** Screen readers hear this after a link to another site. */
+  newTab: "(opens in a new tab)",
   theme: "Switch between light and dark",
 }
 
@@ -53,5 +61,5 @@ export const footer = {
   areasTitle: "Where we go",
   pagesTitle: "Pages",
   bookLink: "Book a visit",
-  copyright: `© ${new Date().getFullYear()} ${site.name}, a ${site.parentCompany} company`,
+  copyright: `© ${new Date().getFullYear()} ${site.name}`,
 }

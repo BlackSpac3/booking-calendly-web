@@ -1,6 +1,6 @@
-# Doorzy BC — booking website
+# Doorzy™ — booking website
 
-Doorzy BC ("BC" stands for **Booking Calendly**) is the booking website for a mobile service business based in Langley, British Columbia. Instead of customers travelling to a storefront, Doorzy comes to their home, office or job site. Each city in the Fraser Valley is served on set days of the week.
+Doorzy™ is the booking website for a mobile service business based in British Columbia. It is separate from the parent company's site, [doorzycorp.com](https://www.doorzycorp.com/), which it links to as "Other services". Instead of customers travelling to a storefront, Doorzy comes to their home, office or job site. Each city in the Fraser Valley is served on set days of the week.
 
 This repo is the web client: the public site customers use to learn about the services and request a visit, plus an admin page for running the schedule.
 
@@ -17,8 +17,8 @@ This repo is the web client: the public site customers use to learn about the se
 
 **How booking works** (Calendly-style, confirmed by hand)
 
-1. The customer picks a service and their city. Each city shows only the days Doorzy visits it. Langley has fixed days and the other cities rotate.
-2. They send a request with their name, phone, email and city, and get an email saying it was received.
+1. **Book now** opens a modal on any page: a dialog on wide screens, a drawer from the bottom on phones. The customer picks their city, then a day and time from a calendar of that city's open days. Langley has fixed days and the other cities rotate.
+2. They send a request with their name, phone and email, and get an email saying it was received. A time stops being offered once a booking for it is confirmed.
 3. Doorzy confirms or declines each request by hand, and the customer gets a follow-up email.
 4. An **urgent** request goes in a separate queue, and the reply promises a quick call.
 5. The owner can switch **Book now** off with a custom message, or close bookings between two dates.
@@ -31,7 +31,7 @@ This repo is the web client: the public site customers use to learn about the se
 | `/services` | Every service in detail |
 | `/about` | About Doorzy |
 | `/contact` | Contact form, with a topic chosen from the link |
-| `/book` | Booking form; `?service=<id>` picks a service, `?request=urgent` opens the urgent form |
+| `/book` | Redirects to the home page with the booking modal open. Takes `?city=`, `?date=`, `?service=<id>` and `?request=urgent` |
 | `/admin` | Booking switch, closed dates, city days and hours, request inbox, email outbox (development only, see below) |
 
 ## Tech stack
@@ -71,13 +71,16 @@ npm run dev        # http://localhost:3000
 ```
 app/                  routes; each has page.tsx, content.ts (its copy) and actions.ts (its server actions)
   (home)/             home page
-  about/ book/ contact/ services/ admin/
+  about/ contact/ services/ admin/
+  actions/booking.ts  server actions for the booking modal
+  api/availability/   booking status and open times, read when the modal opens
 components/
   ui/                 shadcn/ui primitives
   site/               header, footer, navigation, theme toggle
   home/               home page sections
   sections/           sections shared across pages (FAQ, availability, schedule picker…)
-  forms/              booking, urgent and contact forms
+  booking/            booking modal: steps, calendar, urgent form
+  forms/              shared form fields and the contact form
   brand/              logo and brand graphics
 content/              all shared copy and data: services, cities, routes, FAQ, emails
 lib/                  logic: schedule rules, form handling, mock database, live booking state

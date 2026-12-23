@@ -22,7 +22,7 @@ export function Services() {
     >
       <div
         aria-hidden
-        className="glow absolute inset-x-0 -top-48 -z-10 mx-auto h-96 max-w-5xl motion-safe:animate-breathe"
+        className="glow absolute inset-x-0 top-0 -z-10 mx-auto h-96 max-w-5xl motion-safe:animate-breathe"
       />
       <SectionHeading
         id="services-title"

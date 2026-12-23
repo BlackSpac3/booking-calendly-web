@@ -1,4 +1,4 @@
-/** What to know before a visit. Shown on the home and Book pages. */
+/** What to know before a visit. Shown on the home page and once a booking request is in. */
 export const visit = {
   title: "Before your visit",
   bring: {

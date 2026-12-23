@@ -2,10 +2,10 @@
 
 Every word on the site lives in one of two places, so copy changes in one spot and shows everywhere it is used.
 
-| Where | What goes there |
-|---|---|
-| `content/*.ts` | Shared across pages: business details, contact, routes and navigation, services, cities and days, booking status, FAQ, button labels. |
-| `app/<route>/content.ts` | Copy used only on that page: headings, intros, section text. |
+| Where                    | What goes there                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/*.ts`           | Shared across pages: business details, contact, routes and navigation, services, cities and days, booking status, FAQ, button labels. |
+| `app/<route>/content.ts` | Copy used only on that page: headings, intros, section text.                                                                          |
 
 Components never hold copy. They import it from these files.
 

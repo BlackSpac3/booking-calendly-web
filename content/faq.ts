@@ -8,7 +8,7 @@ export const faq: Question[] = [
     id: "appointment",
     question: "Do I need an appointment?",
     answer:
-      "Yes. We're mobile, so there's nowhere to walk in. Pick your city and day, and we'll confirm a time with you.",
+      "Yes. We're mobile, so there's nowhere to walk in. Pick your city, a day and a time, and we'll confirm it with you.",
   },
   {
     id: "where",

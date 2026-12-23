@@ -1,6 +1,6 @@
 "use client"
 
-import { IconMenu2, IconX } from "@tabler/icons-react"
+import { IconArrowUpRight, IconMenu2, IconX } from "@tabler/icons-react"
 import { useState } from "react"
 
 import { Logo } from "@/components/brand/logo"
@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { actions, mainNav, routes } from "@/content"
+import { actions, mainNav, otherServices, routes } from "@/content"
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false)
@@ -51,6 +51,16 @@ export function MobileNav() {
               {item.label}
             </ButtonLink>
           ))}
+          <ButtonLink
+            href={otherServices.href}
+            variant="ghost"
+            onClick={close}
+            className="h-16 justify-start rounded-none border-b-border px-0 text-lg"
+          >
+            {otherServices.label}
+            <IconArrowUpRight aria-hidden className="size-4.5" />
+            <span className="sr-only">{actions.newTab}</span>
+          </ButtonLink>
         </nav>
         <div className="flex justify-center px-5 py-8">
           <ButtonLink

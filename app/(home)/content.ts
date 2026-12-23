@@ -6,11 +6,13 @@ export const home = {
     description: site.description,
   },
   hero: {
-    titleLines: ["Verified.", "At your door."],
-    description: `Mobile fingerprinting, ID verification and document services across ${site.baseCity} and the ${site.region}. Pick your city, pick your day, and we'll confirm.`,
+    titleLines: ["Knock, knock.", "You're verified."],
+    description: `Mobile fingerprinting, ID verification and document services across ${site.mainCity} and the ${site.region}. Pick your city, day and time, and we'll confirm.`,
     badges: {
       verified: "Identity verified",
-      mobile: "We come to you",
+      booked: "Appointment confirmed",
+      prints: "Fingerprints taken",
+      mobile: "At your doorstep",
     },
   },
   uses: {
@@ -33,12 +35,12 @@ export const home = {
       {
         title: "Request",
         description:
-          "Pick your city and one of its days, then leave your name, phone and email.",
+          "Pick your city, a day and a time, then leave your name, phone and email.",
       },
       {
         title: "We confirm",
         description:
-          "A person checks your request and contacts you to set the time, price and travel fee.",
+          "A person checks your request and contacts you to confirm the visit, price and travel fee.",
       },
       {
         title: "We arrive",
@@ -48,17 +50,17 @@ export const home = {
     ],
   },
   reasons: {
-    title: "Why book with Doorzy",
+    title: `Why book with ${site.name}`,
     items: [
       {
-        title: "We come to you",
+        title: "We travel to your address",
         description:
           "Home, office, care home or job site. No line-up, and no drive to Surrey.",
       },
       {
-        title: "Based in Langley",
+        title: "Based in BC",
         description:
-          "Langley has its own fixed days every week. Nearby cities have theirs.",
+          "Every city we serve has its own set days, so you know when we're nearby.",
       },
       {
         title: "One visit, several needs",
@@ -88,7 +90,7 @@ export const home = {
     ],
   },
   closing: {
-    title: "Tell us your city and we'll set your day",
+    title: "Pick a time and we'll meet you there",
     description: `Send a request and ${contact.person.name} confirms it personally. If you have a deadline, say it's urgent.`,
   },
 }

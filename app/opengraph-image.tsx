@@ -128,20 +128,11 @@ export default function OpengraphImage() {
               <circle cx="134" cy="103" r="20" />
             </g>
           </svg>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <div style={{ fontSize: 30, letterSpacing: 3, lineHeight: 1 }}>
-              {seo.shareImage.wordmark.name}
+          <div style={{ display: "flex", alignItems: "flex-start", gap: 2 }}>
+            <div style={{ fontSize: 34, letterSpacing: 3, lineHeight: 1 }}>
+              {seo.shareImage.wordmark}
             </div>
-            <div
-              style={{
-                fontSize: 14,
-                letterSpacing: 5,
-                lineHeight: 1,
-                color: color.gold,
-              }}
-            >
-              {seo.shareImage.wordmark.line}
-            </div>
+            <div style={{ fontSize: 16, lineHeight: 1 }}>™</div>
           </div>
         </div>
 
@@ -150,7 +141,7 @@ export default function OpengraphImage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 92,
+              fontSize: 76,
               lineHeight: 1.02,
               letterSpacing: -3,
             }}

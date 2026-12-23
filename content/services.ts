@@ -16,7 +16,7 @@ export type Service = {
   summary: string
   /** Short label for the service's main button. */
   action: string
-  /** Booked through the Book page, or arranged through the Contact page. */
+  /** Booked through the booking modal, or arranged through the Contact page. */
   isBookable: boolean
   /** Services page: what it is, who it's for and what to know. */
   details: {
@@ -96,7 +96,7 @@ export const services: Service[] = [
         "Tell us what the document is and who it's for. We confirm how it can be signed in BC before anything is booked.",
       uses: ["Affidavits", "Statutory declarations"],
       notes: [
-        "[Who signs: Doorzy or a partner notary or lawyer]",
+        "[Who signs: Doorzy™ or a partner notary or lawyer]",
         "We don't certify true copies.",
       ],
     },

@@ -1,0 +1,48 @@
+/** Copy for the booking modal. Booking status and messages are in `@/content/booking`. */
+export const bookingModal = {
+  steps: {
+    city: {
+      title: "Where should we come?",
+      description: "Each city has its own days. Pick yours to see them.",
+    },
+    time: {
+      title: "Pick a day and time",
+      description: (city: string) => `Open visits in ${city}.`,
+    },
+    details: {
+      title: "Your details",
+      description: "We'll contact you to confirm the visit and the price.",
+    },
+  },
+  progress: (step: number, total: number) => `Step ${step} of ${total}`,
+  back: "Back",
+  next: "Continue",
+  change: "Change",
+  submit: "Send request",
+  done: "Done",
+  elsewhere: "Somewhere else? Ask us",
+  goUrgent: "Can't wait? Request urgent",
+  calendar: {
+    label: "Day",
+    previous: "Previous month",
+    next: "Next month",
+  },
+  times: {
+    title: "Available times",
+    pickDay: "Pick a highlighted day to see its times.",
+  },
+  noDays: "No days are open here right now. Call us and we'll find one.",
+  urgent: {
+    title: "Urgent request",
+    intro:
+      "For deadlines that can't wait for your city's next day. Tell us when you need it by, and we'll call you.",
+    submit: "Send urgent request",
+  },
+  paused: { title: "Bookings are paused" },
+  loading: { title: "Book a visit", label: "Loading open days" },
+  failed: {
+    title: "We couldn't load the calendar",
+    description: "Check your connection and try again, or call us to book.",
+    retry: "Try again",
+  },
+}

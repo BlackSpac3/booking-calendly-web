@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   const facts = [
-    { label: page.facts.baseLabel, value: `${site.baseCity}, BC` },
+    { label: page.facts.baseLabel, value: site.base },
     { label: page.facts.areaLabel, value: cityList },
     { label: page.facts.foundedLabel, value: site.foundedYear },
     { label: page.person.languagesLabel, value: contact.languages },

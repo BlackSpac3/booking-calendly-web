@@ -1,5 +1,3 @@
-import { contact } from "@/content/site"
-
 /**
  * The on/off switch for bookings, and every message the booking flow shows.
  * Later `isOpen` and `pausedMessage` come from the admin.
@@ -11,7 +9,7 @@ export const booking = {
     "Bookings are paused from [Start date] to [End date]. Urgent requests are still answered.",
   closedError:
     "Bookings are paused right now. Send an urgent request or call us instead.",
-  dateError: "That day isn't open any more. Pick another.",
+  timeError: "That time was just taken. Go back and pick another.",
   /** Shown beside every form. TODO(client): confirm once the privacy policy is written. */
   privacyNote:
     "We use your details only to arrange this visit. [How long we keep them, and who sees them].",
@@ -27,5 +25,4 @@ export const booking = {
   },
   cancellationPolicy: "[Cancellation and rescheduling terms]",
   payment: "[Payment methods]. Nothing is charged online.",
-  callInstead: `Prefer to talk? Call ${contact.person.name} on ${contact.phone.display}.`,
 }

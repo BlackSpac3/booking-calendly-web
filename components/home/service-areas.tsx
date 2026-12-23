@@ -17,7 +17,7 @@ export async function ServiceAreas() {
         {home.areas.title}
       </SectionHeading>
       <Reveal variant="scale" delay={0.08} className="mx-auto mt-12 max-w-272">
-        <SchedulePicker areas={live.areas} blocked={live.blocked} />
+        <SchedulePicker cities={live.cities} />
         {serviceAreas.isSample && (
           <p className="mt-4 text-center text-sm text-muted-foreground">
             {serviceAreas.sampleNote}

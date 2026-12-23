@@ -1,4 +1,10 @@
-import { IconBolt, IconCheck, IconMapPin } from "@tabler/icons-react"
+import {
+  IconBolt,
+  IconCalendarCheck,
+  IconCheck,
+  IconFingerprint,
+  IconMapPin,
+} from "@tabler/icons-react"
 
 import { home } from "@/app/(home)/content"
 import { RidgeField } from "@/components/brand/ridge-field"
@@ -8,9 +14,36 @@ import { ButtonLink } from "@/components/site/button-link"
 import { actions, bookUrgent, routes } from "@/content"
 
 const chipClass =
-  "absolute flex items-center gap-3 rounded-full border bg-background/85 py-2 pr-5 pl-2 text-sm font-medium whitespace-nowrap shadow-2xl shadow-black/20 backdrop-blur-md"
+  "absolute flex items-center gap-2 rounded-full border bg-background/85 py-1.5 pr-4 pl-1.5 text-xs sm:gap-3 sm:py-2 sm:pr-5 sm:pl-2 sm:text-sm font-medium whitespace-nowrap shadow-2xl shadow-black/20 backdrop-blur-md motion-safe:animate-chip"
 const chipIconClass =
-  "panel-gold grid size-9 shrink-0 place-items-center rounded-full"
+  "panel-gold grid size-7 shrink-0 sm:size-9 place-items-center rounded-full"
+
+/** Tags around the door. Placed to keep the doorway itself clear. */
+const chips = [
+  {
+    badge: "verified",
+    Icon: IconCheck,
+    className: "top-[3%] left-0 lg:top-[10%] lg:-left-6",
+  },
+  {
+    badge: "booked",
+    Icon: IconCalendarCheck,
+    className:
+      "top-[20%] right-0 lg:top-[25%] motion-safe:[animation-delay:1.25s,3.5s] lg:-right-4",
+  },
+  {
+    badge: "prints",
+    Icon: IconFingerprint,
+    className:
+      "bottom-[2%] left-0 motion-safe:[animation-delay:1.5s,4.25s] lg:bottom-[20%] lg:-left-6 xl:bottom-[32%] xl:-left-10",
+  },
+  {
+    badge: "mobile",
+    Icon: IconMapPin,
+    className:
+      "right-0 bottom-[12%] lg:bottom-[15%] motion-safe:[animation-delay:1.75s,5s]",
+  },
+] as const
 
 export function Hero() {
   const { hero } = home
@@ -22,7 +55,7 @@ export function Hero() {
           <div className="motion-safe:animate-rise">
             <Availability />
           </div>
-          <h1 className="mt-7 text-fade text-[clamp(3rem,7vw,5.75rem)] leading-[1.02] font-medium tracking-[-0.03em] motion-safe:animate-rise motion-safe:[animation-delay:70ms]">
+          <h1 className="mt-7 text-fade text-[clamp(3rem,6vw,5rem)] leading-[1.02] font-medium tracking-[-0.03em] motion-safe:animate-rise motion-safe:[animation-delay:70ms]">
             {hero.titleLines.map((line, index) => (
               <span key={line}>
                 {index > 0 && <br />}
@@ -51,22 +84,14 @@ export function Hero() {
             className="glow absolute -inset-[18%] -z-10 motion-safe:animate-breathe"
           />
           <OpenDoor />
-          <p
-            className={`${chipClass} top-[16%] left-0 motion-safe:animate-chip lg:-left-6`}
-          >
-            <span className={chipIconClass}>
-              <IconCheck aria-hidden className="size-5" />
-            </span>
-            {hero.badges.verified}
-          </p>
-          <p
-            className={`${chipClass} right-0 bottom-[17%] motion-safe:animate-chip motion-safe:[animation-delay:1.75s,5s]`}
-          >
-            <span className={chipIconClass}>
-              <IconMapPin aria-hidden className="size-5" />
-            </span>
-            {hero.badges.mobile}
-          </p>
+          {chips.map(({ badge, Icon, className }) => (
+            <p key={badge} className={`${chipClass} ${className}`}>
+              <span className={chipIconClass}>
+                <Icon aria-hidden className="size-4 sm:size-5" />
+              </span>
+              {home.hero.badges[badge]}
+            </p>
+          ))}
         </div>
       </div>
     </section>

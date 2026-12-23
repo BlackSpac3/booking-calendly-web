@@ -16,12 +16,12 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <LogoMark className="h-9 w-auto" />
-      <span className="flex flex-col gap-1 font-heading leading-none">
-        <span className="text-lg leading-none font-extrabold tracking-wide">
+      <span className="flex items-start gap-0.5 font-heading leading-none">
+        <span className="text-xl leading-none font-extrabold tracking-wide">
           DOORZY
         </span>
-        <span className="text-[0.625rem] leading-none font-semibold tracking-[0.22em] text-brand">
-          BOOKING BC
+        <span className="-mt-0.5 text-[0.625rem] leading-none font-semibold">
+          ™
         </span>
       </span>
     </span>

@@ -4,15 +4,15 @@ import { contact, site } from "@/content"
 export const aboutPage = {
   meta: {
     title: "About us",
-    description: `${site.name} is a mobile fingerprinting and ID verification team based in ${site.baseCity}, BC, visiting homes, offices and job sites across the ${site.region}.`,
+    description: `${site.name} is a mobile fingerprinting and ID verification team based in ${site.base}, visiting homes, offices and job sites across the ${site.region}.`,
   },
   header: {
-    title: "Langley's mobile verification team",
+    title: `${site.base}'s mobile verification team`,
     description:
       "We bring fingerprinting, ID checks and document help to your door, so nobody has to take a day off to get verified.",
   },
   story: {
-    title: "Why we come to you",
+    title: "Why we work on location",
     paragraphs: [
       "Getting fingerprinted usually means a trip to a storefront or a police office, and police offices often take prints on weekdays only. That's hard for seniors, busy families, shift workers and anyone who can't easily leave home.",
       "So we built the service around the doorstep. Each city gets set days, we confirm every request personally, and you know the full price before we arrive.",
@@ -35,7 +35,7 @@ export const aboutPage = {
       {
         title: "On time",
         description:
-          "We confirm a time window and keep to it. If anything changes, we call you first.",
+          "We confirm your time and keep to it. If anything changes, we call you first.",
       },
       {
         title: "By the rules",
@@ -61,6 +61,6 @@ export const aboutPage = {
   closing: {
     title: "Book a visit with us",
     description:
-      "Tell us your city and the day that suits you. We'll confirm personally.",
+      "Pick your city and the time that suits you. We'll confirm personally.",
   },
 }

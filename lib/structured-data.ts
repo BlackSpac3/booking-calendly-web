@@ -21,15 +21,14 @@ export function businessJsonLd() {
     ...(!isPlaceholder(contact.email) && { email: contact.email }),
     address: {
       "@type": "PostalAddress",
-      addressLocality: site.baseCity,
-      addressRegion: "BC",
+      addressRegion: site.base,
       addressCountry: "CA",
     },
     // "Surrey and Cloverdale" is two places.
     areaServed: cities
       .flatMap((city) => city.split(" and "))
       .map((city) => ({ "@type": "City", name: city })),
-    parentOrganization: { "@type": "Organization", name: site.parentCompany },
+    parentOrganization: { "@type": "Organization", ...site.parentCompany },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services",

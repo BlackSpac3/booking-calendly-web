@@ -1,3 +1,5 @@
+import { useId } from "react"
+
 import {
   Field,
   FieldDescription,
@@ -30,7 +32,8 @@ export function TextField({
   isOptional?: boolean
   isMultiline?: boolean
 } & React.ComponentProps<"input">) {
-  const id = `field-${name}`
+  // Unique per form: the booking modal can open over the contact form.
+  const id = `${useId()}-${name}`
   const describedBy =
     [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") ||
     undefined

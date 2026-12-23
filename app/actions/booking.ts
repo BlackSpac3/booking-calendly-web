@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache"
 
-import { booking, emails, forms, routes } from "@/content"
+import { booking, emails, routes } from "@/content"
 import { isSpam, validate, type FormState } from "@/lib/forms"
 import { getLiveBooking } from "@/lib/live-booking"
 import { ALERT_INBOX, addRequest, sendEmail } from "@/lib/mock-db"
-import { findArea, nextDates, todayInLangley } from "@/lib/schedule"
+import { findArea, formatVisit } from "@/lib/schedule"
 
 /** Every submitted value as text, without the spam trap. */
-const toFields = (data: FormData) =>
+const toFields = (data: FormData): Record<string, string> =>
   Object.fromEntries(
     [...data.entries()]
       .filter(([key]) => key !== "website")
@@ -35,20 +35,20 @@ export async function requestVisit(
     phone: ["required", "phone"],
     email: ["required", "email"],
   })
-  const area = findArea(String(data.get("city") ?? ""), live.areas)
+  const area = findArea(String(data.get("city") ?? ""), live.cities)
   const date = String(data.get("date") ?? "")
-  if (!area) errors.city = forms.errors.city
-  else if (!date) errors.date = forms.errors.date
-  else {
-    // The day must still be open: the admin may have changed the schedule.
-    const open = nextDates(todayInLangley(), area.weekdays, 60, live.blocked)
-    if (!open.some((day) => day.toISOString().startsWith(date))) {
-      errors.date = booking.dateError
-    }
+  const time = String(data.get("time") ?? "")
+  // The time must still be free: someone else may have been confirmed for it,
+  // or the admin may have changed the schedule.
+  const day = area?.days.find((item) => item.date === date)
+  if (!day?.times.includes(time)) {
+    errors.time = booking.timeError
+    errors.form = booking.timeError
   }
   if (Object.keys(errors).length > 0) return { status: "error", errors }
 
   const fields = toFields(data)
+  fields.dateLabel = formatVisit(date, time)
   await addRequest("visit", fields)
   await sendEmail(fields.email, emails.visitReceived(fields))
   await sendEmail(

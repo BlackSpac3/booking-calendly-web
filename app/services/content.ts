@@ -1,3 +1,5 @@
+import { site } from "@/content"
+
 /** Copy used only on the Services page. Services themselves are in `@/content/services`. */
 export const servicesPage = {
   meta: {
@@ -20,6 +22,10 @@ export const servicesPage = {
     audiences: ["Employers", "Care homes", "Schools", "Security firms"],
     action: "Plan a group day",
   },
+  other: {
+    title: "Looking for something else?",
+    description: `${site.parentCompany.name} also handles cleaning, property management, technology and more.`,
+  },
   prices: {
     title: "Prices",
     description:
@@ -36,6 +42,6 @@ export const servicesPage = {
   closing: {
     title: "Ready when you are",
     description:
-      "Pick your city and day, and we'll confirm your visit. Have a deadline? Tell us it's urgent.",
+      "Pick your city, day and time, and we'll confirm your visit. Have a deadline? Tell us it's urgent.",
   },
 }
