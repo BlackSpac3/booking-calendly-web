@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - "Other services" link to doorzycorp.com in the header, mobile menu, footer and Services page. Opens in a new tab.
@@ -13,10 +15,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 ### Changed
 
 - Every dropdown, in the customer forms and admin, now uses the site's own styled select instead of the browser's.
-
 - Every booking button opens the modal. Urgent requests and the paused message are in it too.
 - Request emails and the admin inbox show the time as well as the day, and the copy says customers pick a time.
-
 - The site's name is now "Doorzy™" (was "Doorzy BC"), with the ™ in the logo, page titles, share image, emails and copy.
 - New hero headline: "Knock, knock. You're verified."
 - Hero image: two more tags, "Appointment confirmed" and "Fingerprints taken". "We come to you" now reads "At your doorstep", and the headings that used it on the home and About pages are reworded.
