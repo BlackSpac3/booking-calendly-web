@@ -1,5 +1,6 @@
 import {
   IconCertificate,
+  IconFileSearch,
   IconFingerprint,
   IconId,
   IconShieldCheck,
@@ -9,7 +10,10 @@ import {
 import { bookService, contactAbout } from "@/content/routes"
 
 export type Service = {
+  /** Used in booking and contact links, and saved with requests. Don't change it. */
   id: string
+  /** The service's page address, under /services/. */
+  slug: string
   name: string
   icon: Icon
   /** One or two sentences, for cards. */
@@ -27,10 +31,11 @@ export type Service = {
   price: string
 }
 
-/** The four services. Order here is the order everywhere. */
+/** The services. Order here is the order everywhere. */
 export const services: Service[] = [
   {
     id: "fingerprinting",
+    slug: "mobile-fingerprinting",
     name: "Fingerprinting",
     icon: IconFingerprint,
     summary:
@@ -43,11 +48,9 @@ export const services: Service[] = [
       uses: [
         "Immigration, PR and citizenship",
         "US waivers and FBI checks",
-        "Vulnerable sector checks",
         "Security licence applications",
         "Record suspensions (pardons)",
         "Name changes",
-        "Employment and volunteering",
       ],
       notes: [
         "[Digital, ink and roll, or both]",
@@ -59,8 +62,38 @@ export const services: Service[] = [
     price: "[Price]",
   },
   {
+    // TODO(client): confirm which checks are offered and who submits them.
+    // Never claim RCMP accreditation for Doorzy unless it is on the RCMP list.
+    id: "background-checks",
+    slug: "background-checks",
+    name: "Background checks and clearances",
+    icon: IconFileSearch,
+    summary:
+      "Criminal record checks and police certificates for work, immigration and licensing. We help you work out which one you need.",
+    action: "Book a background check",
+    isBookable: true,
+    details: {
+      intro:
+        "Employers, immigration offices and licensing bodies often ask for a criminal record check or a police certificate. Tell us who's asking. We'll confirm the right check, and take your fingerprints at your door if it needs them.",
+      uses: [
+        "Employment and volunteering",
+        "Vulnerable sector checks",
+        "Police certificates for immigration",
+        "Professional licences",
+        "Checks for other countries",
+      ],
+      notes: [
+        "[Which checks we submit, and through which accredited partner]",
+        "Vulnerable sector checks are completed by police. We take the fingerprints when they're needed.",
+        "Certified checks carry a $25 RCMP fee, waived for some applicants.",
+      ],
+    },
+    price: "[Price]",
+  },
+  {
     id: "id-verification",
-    name: "ID verification",
+    slug: "identity-verification",
+    name: "Identity verification",
     icon: IconId,
     summary:
       "In-person checks of government photo ID for lawyers, notaries and realtors, wherever your client is.",
@@ -85,6 +118,7 @@ export const services: Service[] = [
     // TODO(client): wording depends on the legal review. Do not offer
     // commissioning to the public until that is settled.
     id: "documents",
+    slug: "affidavits",
     name: "Affidavits and declarations",
     icon: IconCertificate,
     summary:
@@ -105,7 +139,8 @@ export const services: Service[] = [
   {
     // TODO(client): needs a BC security business licence. Remove if there is none.
     id: "security",
-    name: "Security guards",
+    slug: "security-guards",
+    name: "Security guard services",
     icon: IconShieldCheck,
     summary:
       "Guards for events, job sites and retail. Send us the dates, hours and location for a quote.",

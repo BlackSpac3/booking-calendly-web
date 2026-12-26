@@ -10,10 +10,11 @@ This repo is the web client: the public site customers use to learn about the se
 
 | Service | What it covers |
 |---|---|
-| Fingerprinting | Criminal record checks, vulnerable sector, immigration, US waivers, FBI, ink cards |
-| ID verification | Identity checks done as agent for lawyers, notaries and realtors |
+| Fingerprinting | Immigration, US waivers, FBI, security licences, record suspensions, ink cards |
+| Background checks and clearances | Criminal record checks and police certificates for work, immigration and licensing |
+| Identity verification | Identity checks done as agent for lawyers, notaries and realtors |
 | Affidavits and declarations | Commissioning of affidavits and statutory declarations |
-| Security guards | Guard services on request |
+| Security guard services | Guard services on request |
 
 **How booking works** (Calendly-style, confirmed by hand)
 
