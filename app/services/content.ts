@@ -33,6 +33,6 @@ export const servicesPage = {
   closing: {
     title: "Ready when you are",
     description:
-      "Pick your city, day and time, and we'll confirm your visit. Have a deadline? Tell us it's urgent.",
+      "Pick a service, city and time, and we'll confirm your visit. Have a deadline? Tell us it's urgent.",
   },
 }

@@ -20,7 +20,7 @@ export const site = {
   title: (page?: string) =>
     page
       ? `${page} | ${name}`
-      : `${name} | Mobile fingerprinting and ID verification in Langley`,
+      : `${name} | Mobile fingerprinting and background checks in Langley`,
 }
 
 /** How to reach Doorzy. Shown in the header, footer and on the Contact page. */
