@@ -60,7 +60,6 @@ export const aboutPage = {
   },
   closing: {
     title: "Book a visit with us",
-    description:
-      "Pick a service, city and time. We'll confirm personally.",
+    description: "Pick a service, city and time. We'll confirm personally.",
   },
 }

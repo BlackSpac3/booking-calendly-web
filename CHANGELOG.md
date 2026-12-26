@@ -7,7 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 ### Added
 
 - New service: background checks and clearances, bookable online and in the contact form's topics (F-004).
-- A page for each service at `/services/<name>`, plus one for corporate and group appointments, all in the sitemap and structured data.
+- A page for each service at `/services/<name>`, plus one for corporate and group appointments, all in the sitemap. The structured data links each service to its page.
 - "Contact us" section at the end of the home page with phone, email, hours and cities.
 - First test script: `npm test`.
 
