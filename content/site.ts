@@ -44,6 +44,7 @@ export const contact = {
 /** Labels for actions that repeat across the site. */
 export const actions = {
   book: "Book now",
+  bookAppointment: "Book an appointment",
   urgent: "Request urgent",
   call: "Call",
   callNumber: `Call ${contact.phone.display}`,

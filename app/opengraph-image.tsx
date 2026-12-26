@@ -8,11 +8,11 @@ export const alt = seo.shareImage.alt
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-/** The dark theme's colours, as hex: the image can't read CSS variables. */
+/** The light theme's colours, as hex: the image can't read CSS variables. */
 const color = {
-  background: "#0B0C0F",
-  text: "#F4F1EA",
-  muted: "#A19C92",
+  background: "#FAF8F3",
+  text: "#171717",
+  muted: "#5F5A50",
   gold: "#D1A24A",
   ridgeNear: "#EED38A",
   ridgeFar: "#54421C",
@@ -140,20 +140,13 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              fontSize: 76,
-              lineHeight: 1.02,
-              letterSpacing: -3,
+              fontSize: 60,
+              lineHeight: 1.08,
+              letterSpacing: -2,
+              maxWidth: 560,
             }}
           >
-            {home.hero.titleLines.map((line, index) => (
-              <div
-                key={line}
-                style={{ color: index === 0 ? color.text : color.gold }}
-              >
-                {line}
-              </div>
-            ))}
+            {home.hero.title}
           </div>
           <div
             style={{

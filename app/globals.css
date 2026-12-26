@@ -5,34 +5,34 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Doorzy tokens. Lightness and chroma follow the reference in
- * design/references/general/IMG_7148.JPG, moved to the Doorzy gold hue.
- * Gold is flat on controls and a quiet two-stop gradient on large panels.
+ * Doorzy tokens. Light is the default and uses the client's palette: off-white,
+ * black, gold and light beige. Gold is flat on controls and a quiet two-stop
+ * gradient on large panels. It's too faint for text on off-white, so gold text
+ * uses the darker `--brand`.
  */
 :root {
-  --background: oklch(0.985 0.003 90);
-  --foreground: oklch(0.2 0.005 264);
-  --card: oklch(1 0 0);
-  --card-end: oklch(0.965 0.005 90);
-  --card-lit: oklch(0.955 0.022 88);
-  --card-foreground: oklch(0.2 0.005 264);
-  --popover: oklch(0.985 0.003 90);
-  --popover-foreground: oklch(0.2 0.005 264);
-  --primary: oklch(0.79 0.125 85);
-  --primary-foreground: oklch(0.18 0.02 85);
-  --secondary: oklch(0.95 0.005 90);
-  --secondary-foreground: oklch(0.2 0.005 264);
-  --muted: oklch(0.955 0.005 90);
-  --muted-foreground: oklch(0.47 0.008 90);
-  --accent: oklch(0.95 0.005 90);
-  --accent-foreground: oklch(0.2 0.005 264);
+  --background: #faf8f3;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-end: #ffffff;
+  --card-foreground: #171717;
+  --popover: #faf8f3;
+  --popover-foreground: #171717;
+  --primary: #b89138;
+  --primary-foreground: #171717;
+  --secondary: #ede7db;
+  --secondary-foreground: #171717;
+  --muted: #ede7db;
+  --muted-foreground: #5f5a50;
+  --accent: #ede7db;
+  --accent-foreground: #171717;
   --destructive: oklch(0.53 0.19 27);
   --border: oklch(0.2 0.01 90 / 0.1);
   --input: oklch(0.2 0.01 90 / 0.22);
   --ring: oklch(0.55 0.1 82);
 
-  --brand: oklch(0.5 0.095 80); /* gold that is readable as text */
-  --outline-hover: oklch(0.93 0.008 90); /* solid, so it holds on gold panels */
+  --brand: #7a5c1c; /* gold that is readable as text */
+  --outline-hover: #ede7db; /* solid, so it holds on gold panels */
   --tint: oklch(0.95 0.035 88);
   --tint-border: oklch(0.55 0.1 82 / 0.28);
   --panel-from: oklch(0.87 0.088 89);
@@ -42,19 +42,17 @@
   --panel-line: oklch(1 0 0 / 0.28);
   --panel-tile: oklch(1 0 0 / 0.2);
   --art-end: oklch(0.58 0.108 82);
-  --ridge-dim: oklch(0.2 0.01 90 / 0.09);
   --ridge-near: oklch(0.6 0.115 82);
   --ridge-far: oklch(0.86 0.08 88);
   --door-light: oklch(0.95 0.06 94);
   --door-from: oklch(0.36 0.06 80);
   --door-to: oklch(0.25 0.03 80);
-  --fade-from: oklch(0.2 0.005 264);
-  --fade-to: oklch(0.5 0.005 264);
-  --glow-a: oklch(0.91 0.065 92);
-  --glow-b: oklch(0.9 0.07 86);
+  --fade-from: #171717; /* headings are solid black in light */
+  --fade-to: #171717;
+  --glow-a: #f1ead9;
+  --glow-b: #f1e8d3;
   --grid-line: oklch(0.2 0.01 90 / 0.055);
   --grid-tile: oklch(0.2 0.01 90 / 0.035);
-  --field-line: oklch(0.55 0.1 82 / 0.2);
   --radius: 0.625rem;
 }
 
@@ -63,7 +61,6 @@
   --foreground: oklch(0.97 0.002 264);
   --card: oklch(0.243 0.004 264);
   --card-end: oklch(0.2 0.004 264);
-  --card-lit: oklch(0.3 0.016 85);
   --card-foreground: oklch(0.97 0.002 264);
   --popover: oklch(0.16 0.005 262);
   --popover-foreground: oklch(0.97 0.002 264);
@@ -91,7 +88,6 @@
   --panel-line: oklch(1 0 0 / 0.07);
   --panel-tile: oklch(1 0 0 / 0.06);
   --art-end: oklch(0.5 0.098 85);
-  --ridge-dim: oklch(1 0 0 / 0.08);
   --ridge-near: oklch(0.88 0.105 89);
   --ridge-far: oklch(0.36 0.06 82);
   --door-light: oklch(0.97 0.05 95);
@@ -103,7 +99,6 @@
   --glow-b: oklch(0.41 0.066 82);
   --grid-line: oklch(1 0 0 / 0.05);
   --grid-tile: oklch(1 0 0 / 0.055);
-  --field-line: oklch(0.8 0.1 86 / 0.13);
 }
 
 @theme inline {
@@ -111,17 +106,6 @@
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
   --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-scan-reveal: scan-reveal 1.5s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both;
-  --animate-scan-line: scan-line 1.5s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both;
-  --animate-scan-idle: scan-idle 9s 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  --animate-door-light: door-light 0.9s 1.3s ease-out both;
-  --animate-chip:
-    chip 0.5s 1.5s cubic-bezier(0.22, 1, 0.36, 1) both,
-    float 6s 2s ease-in-out infinite;
-  --animate-breathe: breathe 7s ease-in-out infinite alternate;
-  --animate-tile: tile 9s ease-in-out infinite;
-  --animate-live: live 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-marquee: marquee 55s linear infinite;
   --animate-print-pulse:
     rise 0.6s 0.3s var(--ease-enter) both,
     print-pulse 1.4s 0.9s var(--ease-move) infinite alternate;
@@ -130,7 +114,6 @@
   --color-brand: var(--brand);
   --color-tint: var(--tint);
   --color-tint-border: var(--tint-border);
-  --color-card-lit: var(--card-lit);
   --color-panel-foreground: var(--panel-foreground);
   --color-panel-chip: var(--panel-chip);
   --color-ring: var(--ring);
@@ -262,96 +245,11 @@
   }
 }
 
-/*
- * Hero: the scan passes once, the door lights, the labels arrive. After that a
- * faint scan passes now and then and the labels drift, so the image stays live.
- */
-@keyframes scan-reveal {
-  from {
-    clip-path: inset(0 0 100%);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@keyframes scan-line {
-  from {
-    translate: 0 0;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  to {
-    translate: 0 100%;
-    opacity: 0;
-  }
-}
-@keyframes scan-idle {
-  from {
-    translate: 0 0;
-    opacity: 0;
-  }
-  4%,
-  24% {
-    opacity: 0.5;
-  }
-  28%,
-  to {
-    translate: 0 100%;
-    opacity: 0;
-  }
-}
-@keyframes door-light {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes chip {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-@keyframes float {
-  50% {
-    translate: 0 -0.3rem;
-  }
-}
-
 /* Loading: the mark breathes while a page is on its way. */
 @keyframes print-pulse {
   to {
     opacity: 0.35;
     transform: scale(0.94);
-  }
-}
-
-/* Ambient life: a slow glow, grid tiles that come and go, the live dot. */
-@keyframes breathe {
-  from {
-    opacity: 0.7;
-  }
-}
-@keyframes tile {
-  50% {
-    opacity: 0.15;
-  }
-}
-@keyframes live {
-  from {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  70%,
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-@keyframes marquee {
-  to {
-    translate: -50% 0;
   }
 }
 

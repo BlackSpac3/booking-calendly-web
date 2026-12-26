@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
 
-/** Dark is the brand default. Visitors can switch to light from the header. */
+/** Light by default. Visitors can switch to dark from the header, and it's remembered. */
 export function ThemeProvider({
   children,
   ...props
@@ -11,7 +11,7 @@ export function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       disableTransitionOnChange
       {...props}

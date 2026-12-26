@@ -1,14 +1,13 @@
 import type { Metadata } from "next"
 
 import { home } from "@/app/(home)/content"
-import { HowItWorks } from "@/components/home/how-it-works"
+import { ContactInfo } from "@/components/home/contact-info"
 import { Hero } from "@/components/home/hero"
+import { HowItWorks } from "@/components/home/how-it-works"
 import { ServiceAreas } from "@/components/home/service-areas"
 import { Services } from "@/components/home/services"
 import { TrustStrip } from "@/components/home/trust-strip"
-import { UsesMarquee } from "@/components/home/uses-marquee"
 import { WhyDoorzy } from "@/components/home/why-doorzy"
-import { ClosingCta } from "@/components/sections/closing-cta"
 import { FaqList } from "@/components/sections/faq-list"
 import { VisitInfo } from "@/components/sections/visit-info"
 import { routes } from "@/content"
@@ -19,22 +18,19 @@ export const metadata: Metadata = pageMetadata({
   path: routes.home,
 })
 
+/** The order the client asked for. Reviews go after `TrustStrip` once there are real ones. */
 export default function Page() {
   return (
     <main>
       <Hero />
-      <UsesMarquee />
-      <ServiceAreas />
       <Services />
       <HowItWorks />
+      <ServiceAreas />
       <WhyDoorzy />
       <TrustStrip />
       <VisitInfo />
       <FaqList title={home.questions.title} ids={home.questions.ids} />
-      <ClosingCta
-        title={home.closing.title}
-        description={home.closing.description}
-      />
+      <ContactInfo />
     </main>
   )
 }
