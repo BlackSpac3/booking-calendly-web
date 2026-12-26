@@ -4,6 +4,7 @@ import {
   IconFingerprint,
   IconId,
   IconShieldCheck,
+  IconUsersGroup,
   type Icon,
 } from "@tabler/icons-react"
 
@@ -28,6 +29,12 @@ export type Service = {
     uses: string[]
     notes: string[]
   }
+  /** The service's own page. Questions are FAQ ids. */
+  page: {
+    title: string
+    metaDescription: string
+    questionIds: string[]
+  }
   price: string
 }
 
@@ -38,6 +45,12 @@ export const services: Service[] = [
     slug: "mobile-fingerprinting",
     name: "Fingerprinting",
     icon: IconFingerprint,
+    page: {
+      title: "Mobile fingerprinting",
+      metaDescription:
+        "Fingerprints taken at your home, office or job site in Langley, Surrey and the Fraser Valley, for immigration, US waivers, FBI checks and security licences.",
+      questionIds: ["rcmp-fee", "results", "id"],
+    },
     summary:
       "Prints taken at your home, office or job site. Tell us who asked for them and we'll confirm what your request needs.",
     action: "Book fingerprinting",
@@ -68,6 +81,12 @@ export const services: Service[] = [
     slug: "background-checks",
     name: "Background checks and clearances",
     icon: IconFileSearch,
+    page: {
+      title: "Background checks and clearances",
+      metaDescription:
+        "Help with criminal record checks and police certificates for work, immigration and licensing. We come to you in Langley, Surrey and the Fraser Valley.",
+      questionIds: ["not-sure", "results", "rcmp-fee", "id"],
+    },
     summary:
       "Criminal record checks and police certificates for work, immigration and licensing. We help you work out which one you need.",
     action: "Book a background check",
@@ -95,6 +114,12 @@ export const services: Service[] = [
     slug: "identity-verification",
     name: "Identity verification",
     icon: IconId,
+    page: {
+      title: "Identity verification",
+      metaDescription:
+        "In-person checks of government photo ID for lawyers, notaries and realtors, done wherever your client is in Langley, Surrey and the Fraser Valley.",
+      questionIds: ["id", "where", "payment"],
+    },
     summary:
       "In-person checks of government photo ID for lawyers, notaries and realtors, wherever your client is.",
     action: "Book an ID check",
@@ -121,6 +146,12 @@ export const services: Service[] = [
     slug: "affidavits",
     name: "Affidavits and declarations",
     icon: IconCertificate,
+    page: {
+      title: "Affidavits and declarations",
+      metaDescription:
+        "Need an affidavit or statutory declaration signed in Langley, Surrey or the Fraser Valley? Tell us what it is and we confirm how it can be done in BC.",
+      questionIds: ["affidavit", "id"],
+    },
     summary:
       "Tell us what you need signed. We confirm how it can be done in BC before we book anything.",
     action: "Ask about a document",
@@ -142,6 +173,12 @@ export const services: Service[] = [
     slug: "security-guards",
     name: "Security guard services",
     icon: IconShieldCheck,
+    page: {
+      title: "Security guard services",
+      metaDescription:
+        "Security guards for events, construction sites, retail and residential buildings in Langley, Surrey and the Fraser Valley. Send your dates for a quote.",
+      questionIds: ["payment", "where"],
+    },
     summary:
       "Guards for events, job sites and retail. Send us the dates, hours and location for a quote.",
     action: "Request a quote",
@@ -155,6 +192,46 @@ export const services: Service[] = [
     price: "Quoted per job",
   },
 ]
+
+/**
+ * Group days have a page and a card like a service, but aren't booked or priced
+ * as one, so they stay out of `services`.
+ */
+export const groupAppointments: Service = {
+  id: "group-day",
+  slug: "group-appointments",
+  name: "Corporate and group appointments",
+  icon: IconUsersGroup,
+  page: {
+    title: "Corporate and group appointments",
+    metaDescription:
+      "On-site fingerprinting and ID checks for whole teams in Langley, Surrey and the Fraser Valley. For employers, care homes, schools and security firms.",
+    questionIds: ["groups", "travel-fee", "id"],
+  },
+  summary:
+    "Need a whole team fingerprinted or checked? We set up on site for a day, so nobody has to travel.",
+  action: "Plan a group day",
+  isBookable: false,
+  details: {
+    intro:
+      "Need a whole team fingerprinted or checked? We set up on site for a day, so nobody has to travel. Tell us how many people and where, and we'll plan the day with you.",
+    uses: ["Employers", "Care homes", "Schools", "Security firms"],
+    notes: [
+      "Everyone needs two pieces of government ID, at least one with a photo.",
+      "People can need different things, such as fingerprints for some and ID checks for others.",
+    ],
+  },
+  price: "[Group price]",
+}
+
+/** Everything with its own page under /services/. */
+export const servicePages: Service[] = [...services, groupAppointments]
+
+/** Labels on a service's card. */
+export const serviceCard = {
+  view: "View service",
+  quote: "Request a quote",
+}
 
 /** Where a service's main button goes. */
 export const serviceAction = (service: Service) =>

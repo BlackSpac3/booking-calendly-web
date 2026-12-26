@@ -10,18 +10,9 @@ export const servicesPage = {
   header: {
     title: "Everything you need verified, in one visit",
     description:
-      "Five services, all done at your home, office or job site. Pick one to see who it's for, what it costs and how to book.",
+      "All done at your home, office or job site. Pick one to see who it's for, what it costs and how to book.",
   },
-  jumpLabel: "Jump to a service",
-  usesTitle: "Used for",
-  priceLabel: "Price",
-  groupDays: {
-    title: "Group days",
-    description:
-      "Need a whole team fingerprinted or checked? We set up on site for a day, so nobody has to travel.",
-    audiences: ["Employers", "Care homes", "Schools", "Security firms"],
-    action: "Plan a group day",
-  },
+  listTitle: "Our services",
   other: {
     title: "Looking for something else?",
     description: `${site.parentCompany.name} also handles cleaning, property management, technology and more.`,
