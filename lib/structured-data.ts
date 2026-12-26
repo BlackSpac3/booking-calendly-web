@@ -1,4 +1,11 @@
-import { cities, contact, isPlaceholder, services, site } from "@/content"
+import {
+  cities,
+  contact,
+  isPlaceholder,
+  servicePage,
+  services,
+  site,
+} from "@/content"
 import { absoluteUrl, siteUrl } from "@/lib/site-url"
 
 /**
@@ -38,6 +45,7 @@ export function businessJsonLd() {
           "@type": "Service",
           name: service.name,
           description: service.summary,
+          url: absoluteUrl(servicePage(service.slug)),
         },
       })),
     },

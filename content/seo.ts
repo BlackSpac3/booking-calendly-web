@@ -5,8 +5,8 @@ export const seo = {
   locale: "en_CA",
   /** The share card shown when a link is posted. */
   shareImage: {
-    alt: `${site.name}: knock, knock, you're verified. Mobile fingerprinting and ID verification in ${site.mainCity} and the ${site.region}.`,
-    tagline: `Mobile fingerprinting and ID verification in ${site.mainCity} and the ${site.region}`,
+    alt: `${site.name}: professional mobile fingerprinting and verification services in ${site.mainCity}, Surrey and the ${site.region}.`,
+    tagline: `We come to you in ${site.mainCity}, Surrey and the ${site.region}`,
     /** As drawn in the header logo. */
     wordmark: "DOORZY",
   },

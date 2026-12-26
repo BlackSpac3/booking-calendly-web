@@ -107,7 +107,7 @@ export function SchedulePicker({ cities }: { cities: CityAvailability[] }) {
                   "rounded-xl py-2 text-center text-xs font-medium transition-[color,background-color,box-shadow] duration-300 ease-enter",
                   isOn
                     ? "bg-tint text-brand ring-1 ring-tint-border"
-                    : "bg-muted text-muted-foreground/70"
+                    : "bg-muted text-muted-foreground"
                 )}
               >
                 <span aria-hidden>{short}</span>

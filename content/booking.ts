@@ -17,7 +17,7 @@ export const booking = {
   /** Sent once a request is in. */
   received: {
     title: "Request received",
-    body: "We've received your booking request. We'll contact you to confirm.",
+    body: "We've received your booking request. We'll contact you to confirm. It isn't booked until then.",
   },
   urgentReceived: {
     title: "Urgent request received",

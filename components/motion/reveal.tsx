@@ -9,7 +9,6 @@ import { motion, type HTMLMotionProps, type Variants } from "motion/react"
  */
 
 export const EASE_ENTER = [0.22, 1, 0.36, 1] as const
-export const EASE_MOVE = [0.65, 0, 0.35, 1] as const
 
 const viewport = { once: true, margin: "0px 0px -10% 0px" }
 
@@ -120,30 +119,5 @@ export function RevealLine({ className }: { className?: string }) {
         },
       }}
     />
-  )
-}
-
-/** Uncovers its content top to bottom, like the hero's scan, as its item arrives. */
-export function ScanReveal({
-  className,
-  children,
-}: {
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <motion.div
-      data-reveal=""
-      className={className}
-      variants={{
-        hidden: { clipPath: "inset(0 0 100% 0)" },
-        shown: {
-          clipPath: "inset(0 0 0% 0)",
-          transition: { duration: 1.1, ease: EASE_MOVE, delay: 0.15 },
-        },
-      }}
-    >
-      {children}
-    </motion.div>
   )
 }

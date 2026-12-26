@@ -3,21 +3,15 @@ import { useId } from "react"
 import { cn } from "@/lib/utils"
 
 /*
- * Units: the field is 2000 across with the arches' centre at 0,0, and lines
- * end at `floor`. Two looks from the same idea, fingerprint ridges as arches:
- *
- * - print: the hero. Placed at four times the width of the hero image, the
- *   print's outer ridge sits at about 240, so the field starts just outside it.
- *   Ridges spread wider apart outward, like a ripple, with fingerprint breaks.
- * - doorway: inner page headers. Evenly spaced, unbroken arches rising from
- *   the glow at the bottom of the header, every other one fainter.
+ * Units: the field is 2000 across with the arches' centre at 0,0, and lines end
+ * at FLOOR. Placed at four times the width of the hero image, the print's outer
+ * ridge sits at about 240, so the field starts just outside it. Ridges spread
+ * wider apart outward, like a ripple, with fingerprint breaks.
  */
-const variants = {
-  print: { first: 262, step: 21, spread: 0.9, floor: 330, hasBreaks: true },
-  doorway: { first: 150, step: 44, spread: 0, floor: 1000, hasBreaks: false },
-}
-
-type Variant = keyof typeof variants
+const FIRST = 262
+const STEP = 21
+const SPREAD = 0.9
+const FLOOR = 330
 
 /** One or two short breaks per ridge, placed by a fixed hash so renders match. */
 function breaksFor(index: number) {
@@ -37,39 +31,26 @@ function breaksFor(index: number) {
   return pattern.map((value) => value.toFixed(3)).join(" ")
 }
 
-function buildField(variant: Variant) {
-  const { first, step, spread, floor, hasBreaks } = variants[variant]
-  const list: { d: string; dashArray?: string; isFaint: boolean }[] = []
+function buildField() {
+  const list: { d: string; dashArray: string }[] = []
   for (let index = 0; ; index++) {
-    const radius = first + index * step + index ** 2 * spread
-    if (radius > 1000) break
+    const radius = FIRST + index * STEP + index ** 2 * SPREAD
+    if (radius > 1000) return list
     list.push({
-      d: `M${-radius} ${floor}V0A${radius} ${radius} 0 0 1 ${radius} 0V${floor}`,
-      dashArray: hasBreaks ? breaksFor(index) : undefined,
-      isFaint: !hasBreaks && index % 2 === 1,
+      d: `M${-radius} ${FLOOR}V0A${radius} ${radius} 0 0 1 ${radius} 0V${FLOOR}`,
+      dashArray: breaksFor(index),
     })
   }
-  return list
 }
 
-const fields = {
-  print: buildField("print"),
-  doorway: buildField("doorway"),
-}
+const field = buildField()
 
 /**
- * Faint gold arches behind a section, fading out from their centre. Position
- * it with `top`/`left` (and a width) at the point the arches grow from.
+ * Faint gold arches behind the hero image, fading out from their centre.
+ * Position it with `top`/`left` (and a width) at the point they grow from.
  */
-export function RidgeField({
-  variant = "print",
-  className,
-}: {
-  variant?: Variant
-  className?: string
-}) {
+export function RidgeField({ className }: { className?: string }) {
   const id = useId()
-  const { floor } = variants[variant]
   return (
     <svg
       aria-hidden
@@ -87,7 +68,7 @@ export function RidgeField({
           x1="0"
           y1="-1000"
           x2="0"
-          y2={floor}
+          y2={FLOOR}
         >
           <stop offset="0" stopColor="var(--field-line)" />
           <stop offset="0.78" stopColor="var(--field-line)" />
@@ -95,13 +76,12 @@ export function RidgeField({
         </linearGradient>
       </defs>
       <g fill="none" stroke={`url(#${id})`} strokeWidth="1.6">
-        {fields[variant].map((ridge) => (
+        {field.map((ridge) => (
           <path
             key={ridge.d}
             d={ridge.d}
             pathLength={1}
             strokeDasharray={ridge.dashArray}
-            opacity={ridge.isFaint ? 0.5 : undefined}
           />
         ))}
       </g>

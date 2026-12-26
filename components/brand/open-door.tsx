@@ -66,12 +66,12 @@ function Ridges({ stroke }: { stroke: string }) {
 }
 
 const scanLineClass =
-  "absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_28px_5px_var(--primary)]"
+  "absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_18px_2px_color-mix(in_oklab,var(--primary)_70%,transparent)]"
 
 /**
  * The hero image: a fingerprint that is also the way to an open, lit door.
- * On load a scan passes down the print and the door lights up. Then a fainter
- * scan passes every few seconds, so the reader looks live.
+ * On load a scan passes down the print and the door lights up. Then a much
+ * fainter scan passes now and then. Still for people who prefer less motion.
  */
 export function OpenDoor({ className }: { className?: string }) {
   const id = useId()

@@ -8,7 +8,6 @@ export const forms = {
     city: "City",
     cityPlaceholder: "Choose a city",
     service: "Service",
-    servicePlaceholder: "Not sure yet",
     partySize: "Number of people",
     address: "Address or area",
     date: "Day and time",
@@ -39,7 +38,8 @@ export const forms = {
 export const contactTopics = [
   { id: "general", label: "A general question" },
   { id: "fingerprinting", label: "Fingerprinting" },
-  { id: "id-verification", label: "ID verification for a firm" },
+  { id: "background-checks", label: "Background checks and clearances" },
+  { id: "id-verification", label: "Identity verification for a firm" },
   { id: "documents", label: "Affidavits and declarations" },
   { id: "security", label: "Security guard quote" },
   { id: "group-day", label: "A group day" },

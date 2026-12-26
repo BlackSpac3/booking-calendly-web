@@ -18,9 +18,8 @@ export const bookService = (serviceId: string) =>
 /** Booking opened on the urgent form. */
 export const bookUrgent = `${routes.book}?request=urgent`
 
-/** A service's section on the Services page. */
-export const serviceSection = (serviceId: string) =>
-  `${routes.services}#${serviceId}`
+/** A service's own page. */
+export const servicePage = (slug: string) => `${routes.services}/${slug}`
 
 export const mainNav = [
   { label: "Home", href: routes.home },

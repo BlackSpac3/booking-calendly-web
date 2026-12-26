@@ -1,4 +1,4 @@
-import { contact, site } from "@/content"
+import { site } from "@/content"
 
 /** Copy used only on the home page. Shared copy comes from `@/content`. */
 export const home = {
@@ -6,17 +6,15 @@ export const home = {
     description: site.description,
   },
   hero: {
-    titleLines: ["Knock, knock.", "You're verified."],
-    description: `Mobile fingerprinting, ID verification and document services across ${site.mainCity} and the ${site.region}. Pick your city, day and time, and we'll confirm.`,
+    title: "Professional mobile fingerprinting and verification services",
+    description:
+      "Serving Langley, Surrey and the surrounding communities. We come to your home, office or workplace.",
+    urgent: "On a deadline? Request urgent",
+    /** Labels on the artwork. */
     badges: {
-      verified: "Identity verified",
-      booked: "Appointment confirmed",
-      prints: "Fingerprints taken",
-      mobile: "At your doorstep",
+      verified: "Identity Verified",
+      booked: "Appointment Confirmed",
     },
-  },
-  uses: {
-    label: "What we're booked for",
   },
   areas: {
     title: "When are we in your city?",
@@ -24,28 +22,31 @@ export const home = {
       "We visit each city on set days. Pick yours to see when we're next there.",
   },
   services: {
-    title: "Everything you need verified, in one visit",
-    description:
-      "Prints, ID checks and paperwork, handled at your home, office or job site.",
+    title: "Our services",
+    description: "All done at your home, office or job site.",
     moreLink: "See all services and prices",
   },
   howItWorks: {
-    title: "How it works",
+    title: "How to book",
     steps: [
       {
-        title: "Request",
+        title: "Select your service",
         description:
-          "Pick your city, a day and a time, then leave your name, phone and email.",
+          "Choose what you need. Not sure? Tell us who asked for it.",
       },
       {
-        title: "We confirm",
-        description:
-          "A person checks your request and contacts you to confirm the visit, price and travel fee.",
+        title: "Select your city",
+        description: "Each city has its own days, and we come to your address.",
       },
       {
-        title: "We arrive",
+        title: "Choose a date and time",
         description:
-          "We come to your door. Have your ID and any forms ready, and we do the rest.",
+          "See the open days and times for your city, then pick one.",
+      },
+      {
+        title: "Send your request",
+        description:
+          "Leave your name, phone and email. A person confirms the visit, price and travel fee.",
       },
     ],
   },
@@ -89,8 +90,14 @@ export const home = {
       "travel-fee",
     ],
   },
-  closing: {
-    title: "Pick a time and we'll meet you there",
-    description: `Send a request and ${contact.person.name} confirms it personally. If you have a deadline, say it's urgent.`,
+  contact: {
+    title: "Contact us",
+    description:
+      "Book online, or call or email and we'll help you work out what you need.",
+    phoneLabel: "Phone",
+    emailLabel: "Email",
+    hoursLabel: "Hours",
+    areaLabel: "Where we go",
+    moreLink: "Send us a message",
   },
 }

@@ -4,6 +4,30 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+### Added
+
+- New service: background checks and clearances, bookable online and in the contact form's topics (F-004).
+- A page for each service at `/services/<name>`, plus one for corporate and group appointments, all in the sitemap. The structured data links each service to its page.
+- Service pages list what to have ready and how to book.
+- "Contact us" section at the end of the home page with phone, email, hours and cities.
+- First test script: `npm test`.
+
+### Changed
+
+- Light is now the default look, in off-white, black, gold and beige. Dark is still in the header switch.
+- The home page opens with what Doorzy does and where, a "Book an appointment" button, the phone number and the services. New section order, and "How to book" has four steps.
+- Booking starts with the service, then city, day and time, and details. The last step shows the price, travel fee and visit length once they're filled in, and says that it's a request until we confirm.
+- Services page is now an overview of cards. Old links such as `/services#security` still work.
+- Clearer names: "Identity verification" (was "ID verification") and "Security guard services" (was "Security guards").
+- The hero artwork is smaller, with two labels instead of four, fainter background arches and a slower, softer scan.
+- Greyed-out weekdays in the city picker are easier to read.
+- New share image and page descriptions to match.
+
+### Removed
+
+- The scrolling strip, the pulsing glow behind the hero artwork, the drifting of its labels, and the arches behind inner page headers.
+- "Licensed" from the security guards copy, until the licence number is confirmed.
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

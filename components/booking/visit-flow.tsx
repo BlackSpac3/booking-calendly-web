@@ -2,9 +2,7 @@
 
 import {
   IconArrowRight,
-  IconBolt,
   IconCalendarEvent,
-  IconChevronRight,
   IconPhone,
 } from "@tabler/icons-react"
 import { useId, useState } from "react"
@@ -13,13 +11,15 @@ import { requestVisit } from "@/app/actions/booking"
 import { MonthCalendar } from "@/components/booking/month-calendar"
 import {
   PanelBody,
+  PanelChoice,
   PanelFooter,
   PanelHeader,
+  panelLinkClass,
   Received,
   type ModalParts,
 } from "@/components/booking/panel-parts"
+import { ServiceStep } from "@/components/booking/service-step"
 import { FormNotices } from "@/components/forms/form-notices"
-import { SelectField } from "@/components/forms/select-field"
 import { TextField } from "@/components/forms/text-field"
 import { useFormAction } from "@/components/forms/use-form-action"
 import { Swap } from "@/components/motion/swap"
@@ -33,11 +33,19 @@ import {
   contact,
   findService,
   forms,
+  isPlaceholder,
+  pricing,
   routes,
   serviceAreas,
-  services,
+  visit as visitInfo,
 } from "@/content"
 import type { BookingRequest } from "@/lib/booking-request"
+import {
+  BOOKING_STEPS,
+  firstStep,
+  previousStep,
+  type BookingStep,
+} from "@/lib/booking-steps"
 import { initialFormState } from "@/lib/forms"
 import {
   findArea,
@@ -50,13 +58,24 @@ import {
 } from "@/lib/schedule"
 
 const { fields } = forms
-const STEPS = ["city", "time", "details"] as const
-type Step = (typeof STEPS)[number]
 
-const linkClass =
-  "flex items-center gap-1.5 py-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+/** What the visit costs and how long it takes: the facts we have, then what we'll confirm. */
+function visitFacts(price: string | undefined) {
+  const { travelFee } = pricing
+  const { perPerson } = visitInfo.length
+  const hasPrice = price !== undefined && !isPlaceholder(price)
+  const hasTravelFee = !isPlaceholder(travelFee)
+  return [
+    hasPrice && copy.price(price),
+    hasTravelFee && copy.travelFee(travelFee),
+    !isPlaceholder(perPerson) && copy.duration(perPerson),
+    !hasPrice && !hasTravelFee && copy.costLater,
+    !hasPrice && hasTravelFee && copy.priceLater,
+    hasPrice && !hasTravelFee && copy.travelFeeLater,
+  ].filter((fact) => fact !== false)
+}
 
-/** City, then day and time, then details. Going back keeps what was filled in. */
+/** Service, city, day and time, then details. Going back keeps what was filled in. */
 export function VisitFlow({
   parts,
   cities,
@@ -74,7 +93,15 @@ export function VisitFlow({
 }) {
   const id = useId()
   const [city, setCity] = useState(findArea(request.city, cities)?.city ?? "")
-  const [step, setStep] = useState<Step>(city ? "time" : "city")
+  // null until one is picked, "" for "not sure". A link's service only counts
+  // if it can be booked online.
+  const [service, setService] = useState<string | null>(() => {
+    const linked = findService(request.service)
+    return linked?.isBookable ? linked.id : null
+  })
+  const [step, setStep] = useState<BookingStep>(
+    firstStep({ service: service !== null, city: Boolean(city) })
+  )
   const [pickedDate, setPickedDate] = useState(request.date ?? "")
   const [pickedTime, setPickedTime] = useState("")
   const [sentSlot, setSentSlot] = useState("")
@@ -88,6 +115,13 @@ export function VisitFlow({
   const time = day?.times.includes(pickedTime) ? pickedTime : ""
   const visit = date && time ? formatVisit(date, time) : ""
 
+  const chosen = findService(service ?? undefined)
+  const summary = [chosen?.name, visit, city].filter(Boolean).join(", ")
+
+  const pickService = (next: string) => {
+    setService(next)
+    setStep(firstStep({ service: true, city: Boolean(city) }))
+  }
   const pickCity = (next: string) => {
     if (next !== city) {
       setCity(next)
@@ -100,9 +134,11 @@ export function VisitFlow({
     setPickedDate(next)
     setPickedTime("")
   }
-  const backToTimes = () => {
-    if (errors.time) onReload()
-    setStep("time")
+  const back = previousStep(step)
+  const goBack = () => {
+    // The day may be full by now, so show the latest ones.
+    if (step === "details" && errors.time) onReload()
+    if (back) setStep(back)
   }
 
   if (state.status === "sent") {
@@ -110,13 +146,12 @@ export function VisitFlow({
       <Received
         parts={parts}
         {...booking.received}
-        summary={`${visit}, ${city}`}
+        summary={summary}
         onClose={onClose}
       />
     )
   }
 
-  const position = STEPS.indexOf(step)
   const { title, description } = copy.steps[step]
   // "That time was taken" stops applying once another time is picked.
   const isStaleError = errors.time && sentSlot !== slotKey(date, time)
@@ -129,54 +164,43 @@ export function VisitFlow({
         description={
           typeof description === "function" ? description(city) : description
         }
-        progress={copy.progress(position + 1, STEPS.length)}
-        onBack={
-          step === "city"
-            ? undefined
-            : step === "time"
-              ? () => setStep("city")
-              : backToTimes
-        }
+        progress={copy.progress(
+          BOOKING_STEPS.indexOf(step) + 1,
+          BOOKING_STEPS.length
+        )}
+        onBack={back && goBack}
       />
+
+      {step === "service" && (
+        <ServiceStep
+          value={service}
+          onPick={pickService}
+          onUrgent={onUrgent}
+          onClose={onClose}
+        />
+      )}
 
       {step === "city" && (
         <PanelBody className="flex flex-col gap-5 motion-safe:animate-rise">
           <ul className="grid gap-3 sm:grid-cols-2">
             {cities.map((item) => (
               <li key={item.city}>
-                <button
-                  type="button"
+                <PanelChoice
+                  title={item.city}
+                  detail={listDays(item.weekdays)}
+                  isCurrent={item.city === city}
                   onClick={() => pickCity(item.city)}
-                  aria-current={item.city === city || undefined}
-                  className="group/city flex h-full w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors outline-none hover:border-foreground/30 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-current:border-tint-border aria-current:bg-tint"
-                >
-                  <span className="flex flex-col gap-0.5">
-                    <span className="font-medium">{item.city}</span>
-                    <span className="text-sm text-muted-foreground">
-                      {listDays(item.weekdays)}
-                    </span>
-                  </span>
-                  <IconChevronRight
-                    aria-hidden
-                    className="size-4.5 shrink-0 text-muted-foreground transition-transform group-hover/city:translate-x-0.5"
-                  />
-                </button>
+                />
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-            <button type="button" onClick={onUrgent} className={linkClass}>
-              <IconBolt aria-hidden className="size-4 text-brand" />
-              {copy.goUrgent}
-            </button>
-            <SiteLink
-              href={routes.contact}
-              onClick={onClose}
-              className={linkClass}
-            >
-              {copy.elsewhere}
-            </SiteLink>
-          </div>
+          <SiteLink
+            href={routes.contact}
+            onClick={onClose}
+            className={`${panelLinkClass} self-start`}
+          >
+            {copy.elsewhere}
+          </SiteLink>
         </PanelBody>
       )}
 
@@ -267,37 +291,31 @@ export function VisitFlow({
         }}
         className="motion-safe:animate-rise"
       >
+        <input type="hidden" name="service" value={service ?? ""} />
         <input type="hidden" name="city" value={city} />
         <input type="hidden" name="date" value={date} />
         <input type="hidden" name="time" value={time} />
         <PanelBody className="relative flex flex-col gap-6">
           <div className="flex items-center justify-between gap-4 rounded-2xl bg-tint px-4 py-3 ring-1 ring-tint-border">
-            <p className="flex items-center gap-3 text-sm font-medium">
+            <div className="flex items-center gap-3 text-sm">
               <IconCalendarEvent
                 aria-hidden
                 className="size-5 shrink-0 text-brand"
               />
-              {visit}, {city}
-            </p>
-            <Button
-              variant="link"
-              className="h-auto px-0"
-              onClick={backToTimes}
-            >
+              <div className="flex flex-col gap-0.5">
+                <p className="font-medium">{summary}</p>
+                {visitFacts(chosen?.price).map((fact) => (
+                  <p key={fact} className="text-muted-foreground">
+                    {fact}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <Button variant="link" className="h-auto px-0" onClick={goBack}>
               {copy.change}
             </Button>
           </div>
           <FormNotices state={isStaleError ? initialFormState : state} />
-          <SelectField
-            name="service"
-            label={fields.service}
-            emptyLabel={fields.servicePlaceholder}
-            defaultValue={findService(request.service)?.id}
-            options={services.map((item) => ({
-              value: item.id,
-              label: item.name,
-            }))}
-          />
           <div className="grid gap-6 sm:grid-cols-2">
             <TextField
               name="firstName"

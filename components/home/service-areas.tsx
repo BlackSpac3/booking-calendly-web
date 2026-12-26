@@ -11,7 +11,7 @@ export async function ServiceAreas() {
     <section
       id="areas"
       aria-labelledby="areas-title"
-      className="mx-auto max-w-6xl px-5 pt-10 pb-24 lg:px-8 lg:pt-12 lg:pb-32"
+      className="mx-auto max-w-6xl px-5 pb-24 lg:px-8 lg:pb-32"
     >
       <SectionHeading id="areas-title" description={home.areas.description}>
         {home.areas.title}

@@ -15,12 +15,12 @@ export const site = {
   foundedYear: "[Year founded]",
   url: "[Website address]",
   description:
-    "Mobile fingerprinting, ID verification and document services across Langley and the Fraser Valley. Pick your city and day, and we confirm your visit.",
+    "Mobile fingerprinting, background checks and identity verification across Langley, Surrey and the Fraser Valley. We come to your home, office or workplace.",
   /** Builds the browser tab title for a page. */
   title: (page?: string) =>
     page
       ? `${page} | ${name}`
-      : `${name} | Mobile fingerprinting and ID verification in Langley`,
+      : `${name} | Mobile fingerprinting and background checks in Langley`,
 }
 
 /** How to reach Doorzy. Shown in the header, footer and on the Contact page. */
@@ -44,6 +44,7 @@ export const contact = {
 /** Labels for actions that repeat across the site. */
 export const actions = {
   book: "Book now",
+  bookAppointment: "Book an appointment",
   urgent: "Request urgent",
   call: "Call",
   callNumber: `Call ${contact.phone.display}`,

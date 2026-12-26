@@ -33,7 +33,7 @@ export function ClosingCta({
         variant="scale"
         className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-3xl panel-gold px-6 py-16 text-center sm:py-24"
       >
-        <GridBackdrop tiles={tiles} isLive className="-z-10" />
+        <GridBackdrop tiles={tiles} className="-z-10" />
         <h2
           id="closing-title"
           className="max-w-xl text-4xl leading-tight font-medium tracking-tight text-balance sm:text-5xl"

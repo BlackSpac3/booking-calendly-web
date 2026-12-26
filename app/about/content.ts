@@ -4,7 +4,7 @@ import { contact, site } from "@/content"
 export const aboutPage = {
   meta: {
     title: "About us",
-    description: `${site.name} is a mobile fingerprinting and ID verification team based in ${site.base}, visiting homes, offices and job sites across the ${site.region}.`,
+    description: `${site.name} is a mobile fingerprinting and identity verification team based in ${site.base}, visiting homes, offices and job sites across the ${site.region}.`,
   },
   header: {
     title: `${site.base}'s mobile verification team`,
@@ -60,7 +60,6 @@ export const aboutPage = {
   },
   closing: {
     title: "Book a visit with us",
-    description:
-      "Pick your city and the time that suits you. We'll confirm personally.",
+    description: "Pick a service, city and time. We'll confirm personally.",
   },
 }
