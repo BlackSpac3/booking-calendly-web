@@ -34,8 +34,10 @@ import {
   findService,
   forms,
   isPlaceholder,
+  pricing,
   routes,
   serviceAreas,
+  visit as visitInfo,
 } from "@/content"
 import type { BookingRequest } from "@/lib/booking-request"
 import {
@@ -56,6 +58,22 @@ import {
 } from "@/lib/schedule"
 
 const { fields } = forms
+
+/** What the visit costs and how long it takes: the facts we have, then what we'll confirm. */
+function visitFacts(price: string | undefined) {
+  const { travelFee } = pricing
+  const { perPerson } = visitInfo.length
+  const hasPrice = price !== undefined && !isPlaceholder(price)
+  const hasTravelFee = !isPlaceholder(travelFee)
+  return [
+    hasPrice && copy.price(price),
+    hasTravelFee && copy.travelFee(travelFee),
+    !isPlaceholder(perPerson) && copy.duration(perPerson),
+    !hasPrice && !hasTravelFee && copy.costLater,
+    !hasPrice && hasTravelFee && copy.priceLater,
+    hasPrice && !hasTravelFee && copy.travelFeeLater,
+  ].filter((fact) => fact !== false)
+}
 
 /** Service, city, day and time, then details. Going back keeps what was filled in. */
 export function VisitFlow({
@@ -286,11 +304,11 @@ export function VisitFlow({
               />
               <div className="flex flex-col gap-0.5">
                 <p className="font-medium">{summary}</p>
-                <p className="text-muted-foreground">
-                  {chosen && !isPlaceholder(chosen.price)
-                    ? copy.price(chosen.price)
-                    : copy.priceLater}
-                </p>
+                {visitFacts(chosen?.price).map((fact) => (
+                  <p key={fact} className="text-muted-foreground">
+                    {fact}
+                  </p>
+                ))}
               </div>
             </div>
             <Button variant="link" className="h-auto px-0" onClick={goBack}>

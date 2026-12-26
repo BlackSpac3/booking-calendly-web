@@ -44,7 +44,12 @@ export default async function ServicePage({ params }: Props) {
   const service = await getService(params)
   const lists = [
     { title: copy.usesTitle, items: service.details.uses },
+    { title: copy.prepareTitle, items: service.details.prepare },
     { title: copy.notesTitle, items: service.details.notes },
+    {
+      title: copy.booking.title,
+      items: service.isBookable ? copy.booking.bookable : copy.booking.arranged,
+    },
   ]
   return (
     <main>

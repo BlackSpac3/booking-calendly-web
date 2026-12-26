@@ -15,7 +15,8 @@ export const bookingModal = {
     },
     details: {
       title: "Your details",
-      description: "We'll contact you to confirm the visit and the price.",
+      description:
+        "This is a request. We'll contact you to confirm the visit before it's booked.",
     },
   },
   progress: (step: number, total: number) => `Step ${step} of ${total}`,
@@ -29,8 +30,13 @@ export const bookingModal = {
     detail: "Tell us who asked for it in your notes",
   },
   arranged: "Arranged with you directly",
+  /** The last step shows each of these once it's known, and says what isn't. */
   price: (price: string) => `Price: ${price}`,
+  travelFee: (fee: string) => `Travel fee: ${fee}`,
+  duration: (length: string) => `Takes ${length} per person`,
+  costLater: "We confirm the price and any travel fee before your visit.",
   priceLater: "We confirm the price before your visit.",
+  travelFeeLater: "We confirm any travel fee before your visit.",
   elsewhere: "Somewhere else? Ask us",
   goUrgent: "Can't wait? Request urgent",
   calendar: {
