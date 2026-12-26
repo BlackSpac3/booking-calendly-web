@@ -65,7 +65,14 @@ function Ridges({ stroke }: { stroke: string }) {
   )
 }
 
-/** The hero image: a fingerprint that is also the way to an open, lit door. */
+const scanLineClass =
+  "absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary to-transparent shadow-[0_0_18px_2px_color-mix(in_oklab,var(--primary)_70%,transparent)]"
+
+/**
+ * The hero image: a fingerprint that is also the way to an open, lit door.
+ * On load a scan passes down the print and the door lights up. Then a much
+ * fainter scan passes now and then. Still for people who prefer less motion.
+ */
 export function OpenDoor({ className }: { className?: string }) {
   const id = useId()
   const url = (name: string) => `url(#${id}${name})`
@@ -94,6 +101,35 @@ export function OpenDoor({ className }: { className?: string }) {
             <stop offset="0.5" stopColor="var(--primary)" stopOpacity="0.12" />
             <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
           </radialGradient>
+          <filter id={`${id}soft`} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+        </defs>
+        <Ridges stroke="var(--ridge-dim)" />
+        <path d={doorway} fill="var(--door-to)" />
+        <g className="motion-safe:animate-door-light">
+          <ellipse
+            cx={CENTER_X}
+            cy="450"
+            rx="250"
+            ry="270"
+            fill={url("halo")}
+          />
+          <path
+            d={`M${LEFT} ${FLOOR_Y}H${RIGHT}L${RIGHT + 120} 740H${LEFT - 70}Z`}
+            fill={url("spill")}
+            filter={url("soft")}
+          />
+          <path d={doorway} fill={url("light")} />
+        </g>
+        <path d={doorLeaf} fill={url("leaf")} />
+        <circle cx={knobX} cy={knobY} r="4.5" fill="var(--primary)" />
+      </svg>
+      <svg
+        viewBox={VIEW_BOX}
+        className="absolute inset-0 size-full motion-safe:animate-scan-reveal"
+      >
+        <defs>
           <radialGradient
             id={`${id}lit`}
             gradientUnits="userSpaceOnUse"
@@ -105,21 +141,22 @@ export function OpenDoor({ className }: { className?: string }) {
             <stop offset="0.5" stopColor="var(--primary)" />
             <stop offset="1" stopColor="var(--ridge-far)" />
           </radialGradient>
-          <filter id={`${id}soft`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
         </defs>
         <Ridges stroke={url("lit")} />
-        <ellipse cx={CENTER_X} cy="450" rx="250" ry="270" fill={url("halo")} />
-        <path
-          d={`M${LEFT} ${FLOOR_Y}H${RIGHT}L${RIGHT + 120} 740H${LEFT - 70}Z`}
-          fill={url("spill")}
-          filter={url("soft")}
-        />
-        <path d={doorway} fill={url("light")} />
-        <path d={doorLeaf} fill={url("leaf")} />
-        <circle cx={knobX} cy={knobY} r="4.5" fill="var(--primary)" />
       </svg>
+      {/* The tracks move, not the line, so the scan runs on transforms only. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 motion-safe:animate-scan-line"
+      >
+        <span className={scanLineClass} />
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 motion-safe:animate-scan-idle"
+      >
+        <span className={scanLineClass} />
+      </span>
     </div>
   )
 }

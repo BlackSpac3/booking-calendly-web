@@ -10,6 +10,11 @@ export const home = {
     description:
       "Serving Langley, Surrey and the surrounding communities. We come to your home, office or workplace.",
     urgent: "On a deadline? Request urgent",
+    /** Labels on the artwork. */
+    badges: {
+      verified: "Identity Verified",
+      booked: "Appointment Confirmed",
+    },
   },
   areas: {
     title: "When are we in your city?",
