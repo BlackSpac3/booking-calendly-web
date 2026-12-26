@@ -15,7 +15,7 @@ const color = {
   muted: "#5F5A50",
   gold: "#D1A24A",
   ridgeNear: "#EED38A",
-  ridgeFar: "#54421C",
+  ridgeFar: "#E3D0A2",
   doorLight: "#FBF3D5",
   doorFrom: "#463519",
   doorTo: "#1E1A14",
@@ -64,7 +64,7 @@ export default function OpengraphImage() {
         viewBox={doorArt.viewBox}
         width={560}
         height={648}
-        style={{ position: "absolute", right: 70, top: -40 }}
+        style={{ position: "absolute", right: 0, top: -40 }}
       >
         <defs>
           <radialGradient
@@ -140,7 +140,7 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 60,
+              fontSize: 56,
               lineHeight: 1.08,
               letterSpacing: -2,
               maxWidth: 560,

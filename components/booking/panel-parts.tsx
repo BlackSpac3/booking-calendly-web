@@ -2,7 +2,12 @@
 
 import type { Dialog } from "@base-ui/react/dialog"
 import type { Drawer } from "@base-ui/react/drawer"
-import { IconArrowLeft, IconCircleCheck, IconX } from "@tabler/icons-react"
+import {
+  IconArrowLeft,
+  IconChevronRight,
+  IconCircleCheck,
+  IconX,
+} from "@tabler/icons-react"
 import { useEffect, useRef } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -78,6 +83,40 @@ export function PanelBody({
 }: React.ComponentProps<"div">) {
   return (
     <div className={cn("px-5 pb-6 md:px-8 md:pb-8", className)} {...props} />
+  )
+}
+
+export const panelLinkClass =
+  "flex items-center gap-1.5 py-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+
+/** One answer in a list where picking it moves on to the next screen. */
+export function PanelChoice({
+  title,
+  detail,
+  isCurrent,
+  onClick,
+}: {
+  title: string
+  detail: string
+  isCurrent: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-current={isCurrent || undefined}
+      className="group/choice flex h-full w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors outline-none hover:border-foreground/30 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-current:border-tint-border aria-current:bg-tint"
+    >
+      <span className="flex flex-col gap-0.5">
+        <span className="font-medium">{title}</span>
+        <span className="text-sm text-muted-foreground">{detail}</span>
+      </span>
+      <IconChevronRight
+        aria-hidden
+        className="size-4.5 shrink-0 text-muted-foreground transition-transform group-hover/choice:translate-x-0.5"
+      />
+    </button>
   )
 }
 

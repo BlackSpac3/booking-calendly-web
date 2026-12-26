@@ -8,7 +8,6 @@ export const forms = {
     city: "City",
     cityPlaceholder: "Choose a city",
     service: "Service",
-    servicePlaceholder: "Not sure yet",
     partySize: "Number of people",
     address: "Address or area",
     date: "Day and time",

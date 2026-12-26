@@ -1,6 +1,10 @@
 /** Copy for the booking modal. Booking status and messages are in `@/content/booking`. */
 export const bookingModal = {
   steps: {
+    service: {
+      title: "What do you need?",
+      description: "Pick a service. Not sure? We'll help you work it out.",
+    },
     city: {
       title: "Where should we come?",
       description: "Each city has its own days. Pick yours to see them.",
@@ -20,6 +24,13 @@ export const bookingModal = {
   change: "Change",
   submit: "Send request",
   done: "Done",
+  notSure: {
+    title: "Not sure yet",
+    detail: "Tell us who asked for it in your notes",
+  },
+  arranged: "Arranged with you directly",
+  price: (price: string) => `Price: ${price}`,
+  priceLater: "We confirm the price before your visit.",
   elsewhere: "Somewhere else? Ask us",
   goUrgent: "Can't wait? Request urgent",
   calendar: {
