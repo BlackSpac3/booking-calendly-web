@@ -40,7 +40,6 @@ import {
   previousStep,
   type BookingStep,
 } from "@/lib/booking-steps"
-import { initialFormState } from "@/lib/forms"
 import {
   findArea,
   formatDate,
@@ -306,7 +305,13 @@ export function VisitFlow({
               {copy.change}
             </Button>
           </div>
-          <FormNotices state={isStaleError ? initialFormState : state} />
+          <FormNotices
+            error={
+              state.status === "error" && !isStaleError
+                ? (errors.form ?? forms.errors.summary)
+                : undefined
+            }
+          />
           <div className="grid gap-6 sm:grid-cols-2">
             <TextField
               name="firstName"

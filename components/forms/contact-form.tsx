@@ -3,15 +3,19 @@
 import { useState } from "react"
 
 import { contactPage } from "@/app/contact/content"
-import { sendMessage } from "@/app/contact/actions"
+import { CityField } from "@/components/forms/city-field"
 import { FormNotices, SentPanel } from "@/components/forms/form-notices"
 import { SelectField } from "@/components/forms/select-field"
 import { TextField } from "@/components/forms/text-field"
-import { useFormAction } from "@/components/forms/use-form-action"
 import { Button } from "@/components/ui/button"
-import { booking, cities, contactTopics, forms } from "@/content"
+import { booking, contactTopics, forms } from "@/content"
+import { useEnquiryForm } from "@/hooks/use-enquiry-form"
+import { contactFormSchema } from "@/lib/schemas/enquiry.schema"
 
 const { fields } = forms
+const general = contactTopics[0]
+const findTopic = (id: string | undefined) =>
+  contactTopics.find((topic) => topic.id === id) ?? general
 
 /** Remounts the form after "Send another", so it starts fresh. */
 export function ContactForm({ topic }: { topic?: string }) {
@@ -32,9 +36,18 @@ function ContactFormRound({
   topic?: string
   onReset: () => void
 }) {
-  const { state, onSubmit, isPending } = useFormAction(sendMessage)
-  const errors = state.errors ?? {}
-  if (state.status === "sent") {
+  const { onSubmit, isPending, isSent, errors, formError } = useEnquiryForm(
+    contactFormSchema,
+    ({ topic, phone, city, ...values }) => ({
+      ...values,
+      service: findTopic(topic).label,
+      extras: [
+        [forms.enquiry.phone, phone],
+        [forms.enquiry.city, city],
+      ],
+    })
+  )
+  if (isSent) {
     return <SentPanel {...contactPage.form.sent} onReset={onReset} />
   }
   return (
@@ -50,7 +63,7 @@ function ContactFormRound({
       >
         {contactPage.form.title}
       </h2>
-      <FormNotices state={state} />
+      <FormNotices error={formError} />
       <div className="grid gap-6 sm:grid-cols-2">
         <TextField
           name="firstName"
@@ -82,21 +95,14 @@ function ContactFormRound({
         <SelectField
           name="topic"
           label={fields.topic}
-          defaultValue={
-            contactTopics.some((item) => item.id === topic) ? topic : "general"
-          }
+          defaultValue={findTopic(topic).id}
+          error={errors.topic}
           options={contactTopics.map((item) => ({
             value: item.id,
             label: item.label,
           }))}
         />
-        <SelectField
-          name="city"
-          label={fields.city}
-          emptyLabel={fields.cityPlaceholder}
-          isOptional
-          options={cities.map((city) => ({ value: city, label: city }))}
-        />
+        <CityField isOptional />
       </div>
       <TextField
         name="message"
