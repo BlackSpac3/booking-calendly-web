@@ -9,7 +9,7 @@ import {
   type DetailsInput,
 } from "./schemas/visit-details.schema.ts"
 
-type DetailsField = keyof DetailsInput
+export type DetailsField = keyof DetailsInput
 
 /** What was picked before the details: where, what, who and when. */
 export type Selection = {
@@ -52,6 +52,17 @@ export function toReviewInput(
     start_utc: selection.startUtc,
   }
 }
+
+/** The details form filled in again, from details that were sent. */
+export const toDetailsInput = (details: VisitDetails): DetailsInput => ({
+  legalName: details.legal_name,
+  preferredName: details.preferred_name,
+  phone: details.phone,
+  email: details.email,
+  address: details.service_address,
+  company: details.company ?? "",
+  notes: details.special_requests ?? "",
+})
 
 /** The booking request: what the API cleaned up in the review, unchanged. */
 export const toBookingInput = (review: ReviewData): BookingInput => ({

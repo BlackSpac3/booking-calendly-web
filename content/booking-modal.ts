@@ -27,6 +27,34 @@ export const bookingModal = {
   back: "Back",
   next: "Continue",
   change: "Change",
+  review: {
+    submit: "Review request",
+    checking: "Checking…",
+    /** What each line of the review is. */
+    lines: {
+      services: "Services",
+      when: "When",
+      viewerTime: "Your time",
+      duration: "How long",
+      address: "Address",
+      people: "People",
+    },
+    /** "Mon, Jan 7 at 9:00 a.m., Vancouver time" */
+    time: (time: string, zone: string) => `${time}, ${zone}`,
+    changed: "Something changed. Check it once more before you send.",
+    unsure:
+      "We couldn't tell if your request arrived. Send it again and we'll make sure it's only booked once.",
+    retry: "That didn't work. Try again.",
+    callUs: "We can't take this online. Call us and we'll book it.",
+    sendAgain: "Send again",
+    restart: {
+      ask: "Start a new request",
+      warning: "Your first request may already be booked.",
+      confirm: "Start a new one",
+      cancel: "Keep this one",
+    },
+  },
+  reference: "Your reference",
   submit: "Send request",
   done: "Done",
   notSure: "Not sure which one? Ask us",
@@ -34,10 +62,9 @@ export const bookingModal = {
     "Nothing can be booked online right now. Call or message us and we'll arrange it.",
   contact: "Send us a message",
   arranged: "Arranged with you directly",
-  /** The last step shows each of these once it's known, and says what isn't. */
-  price: (price: string) => `Price: ${price}`,
+  /** The details step shows each of these once it's known, and says what isn't. */
+  price: (service: string, price: string) => `${service}: ${price}`,
   travelFee: (fee: string) => `Travel fee: ${fee}`,
-  duration: (length: string) => `Takes ${length} per person`,
   costLater: "We confirm the price and any travel fee before your visit.",
   priceLater: "We confirm the price before your visit.",
   travelFeeLater: "We confirm any travel fee before your visit.",

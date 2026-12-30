@@ -52,7 +52,7 @@ export const aboutPage = {
   privacy: {
     title: "How we handle your information",
     points: [
-      "We collect only what we need to arrange and carry out your visit: your name, phone, email and city.",
+      "We collect only what we need to arrange and carry out your visit: your name, phone, email, visit address and what you need.",
       "We use it to contact you about this request and nothing else.",
       "[Where records are kept, and for how long]",
       "[Who to contact to see or delete your information]",

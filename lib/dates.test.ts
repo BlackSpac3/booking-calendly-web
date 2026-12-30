@@ -5,6 +5,7 @@ import {
   addDays,
   addMonths,
   formatDate,
+  formatDuration,
   formatFullDate,
   formatMonth,
   formatTime,
@@ -45,4 +46,11 @@ test("lists a month's days and where its first one falls", () => {
   assert.equal(offset, 5)
   assert.equal(days.length, 28)
   assert.equal(days[0], "2030-02-01")
+})
+
+test("says how long a visit takes", () => {
+  assert.equal(formatDuration(1), "1 minute")
+  assert.equal(formatDuration(45), "45 minutes")
+  assert.equal(formatDuration(60), "1 hour")
+  assert.equal(formatDuration(150), "2 hours 30 minutes")
 })

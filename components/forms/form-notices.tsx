@@ -7,17 +7,19 @@ import type { ReactNode } from "react"
 import { EASE_ENTER } from "@/components/motion/reveal"
 import { Button } from "@/components/ui/button"
 import { forms } from "@/content"
+import { bringIntoView } from "@/lib/bring-into-view"
 import { HONEYPOT } from "@/lib/spam"
 
-/** Something went wrong, said out loud by screen readers. */
+/** Something went wrong. Scrolls into view, and screen readers say it. */
 export function ErrorNote({ children }: { children: ReactNode }) {
   return (
     <motion.p
+      ref={bringIntoView}
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: EASE_ENTER }}
       role="alert"
-      className="flex gap-2 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive"
+      className="flex scroll-my-28 gap-2 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive"
     >
       <IconAlertCircle aria-hidden className="size-5 shrink-0" />
       {children}

@@ -2,14 +2,11 @@
 
 import type { Dialog } from "@base-ui/react/dialog"
 import type { Drawer } from "@base-ui/react/drawer"
-import {
-  IconArrowLeft,
-  IconChevronRight,
-  IconCircleCheck,
-  IconX,
-} from "@tabler/icons-react"
+import { IconArrowLeft, IconChevronRight, IconX } from "@tabler/icons-react"
 import { useEffect, useRef } from "react"
 
+import { ErrorNote } from "@/components/forms/form-notices"
+import { PhoneButton } from "@/components/site/live-details"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { actions, booking, bookingModal as copy, visit } from "@/content"
@@ -145,6 +142,19 @@ export function PanelCheck({
   )
 }
 
+/** What went wrong with the last try, and whether calling is the way on. */
+export type Notice = { message: string; canCall?: boolean }
+
+export function FlowNotice({ notice }: { notice?: Notice }) {
+  if (!notice) return null
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <ErrorNote>{notice.message}</ErrorNote>
+      {notice.canCall && <PhoneButton variant="outline" />}
+    </div>
+  )
+}
+
 /** The bar with a screen's main button. Stays in view while the rest scrolls. */
 export function PanelFooter({
   className,
@@ -161,30 +171,26 @@ export function PanelFooter({
   )
 }
 
-/** Shown once a request is in: what was asked for and what to have ready. */
+/** Shown once a request is in, with what to have ready. */
 export function Received({
   parts,
   title,
   body,
-  summary,
+  children,
   onClose,
 }: {
   parts: ModalParts
   title: string
   body: string
-  summary?: string
+  /** About this request, such as its reference. */
+  children?: React.ReactNode
   onClose: () => void
 }) {
   return (
     <>
       <PanelHeader parts={parts} title={title} description={body} />
       <PanelBody className="flex flex-col gap-6">
-        {summary && (
-          <p className="flex items-center gap-3 rounded-2xl bg-tint px-4 py-3.5 font-medium text-brand ring-1 ring-tint-border">
-            <IconCircleCheck aria-hidden className="size-5 shrink-0" />
-            {summary}
-          </p>
-        )}
+        {children}
         <section className="flex flex-col gap-3">
           <h3 className="font-medium">{visit.bring.title}</h3>
           <ul className="flex flex-col gap-2.5 text-sm leading-relaxed text-muted-foreground">

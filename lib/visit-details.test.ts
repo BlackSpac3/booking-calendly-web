@@ -6,6 +6,7 @@ import {
   detailProblems,
   splitFieldErrors,
   toBookingInput,
+  toDetailsInput,
   toReviewInput,
 } from "./visit-details.ts"
 
@@ -140,4 +141,10 @@ test("puts the API's messages beside our fields, and keeps the rest", () => {
       other: ["e"],
     }
   )
+})
+
+test("fills the form again from details that were sent", () => {
+  const full = { ...input, company: "Acme", notes: "Side door" }
+  assert.deepEqual(toDetailsInput(toReviewInput(full, selection)), full)
+  assert.deepEqual(toDetailsInput(toReviewInput(input, selection)), input)
 })

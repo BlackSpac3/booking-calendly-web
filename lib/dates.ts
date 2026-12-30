@@ -74,3 +74,15 @@ export function monthDays(month: string) {
   }
   return { offset: toDate(first).getUTCDay(), days }
 }
+
+/** 150 to "2 hours 30 minutes" */
+export function formatDuration(minutes: number) {
+  const count = (amount: number, unit: string) =>
+    amount > 0 && `${amount} ${unit}${amount === 1 ? "" : "s"}`
+  return [
+    count(Math.floor(minutes / 60), "hour"),
+    count(minutes % 60, "minute"),
+  ]
+    .filter(Boolean)
+    .join(" ")
+}

@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button"
 import { booking, bookingModal as copy } from "@/content"
 import { getFieldErrors } from "@/lib/api/api-error"
 import { nextMove } from "@/lib/api/next-move"
+import { bringIntoView } from "@/lib/bring-into-view"
 import type { Slot } from "@/lib/api/routes/bookings/booking-routes.types"
 import {
   addDays,
@@ -47,15 +48,6 @@ export type TimeChoice = {
 }
 
 export type TimeProblem = "slot-taken" | "timezone-refused"
-
-/** On phones a day's times are below the calendar, so bring them into view. */
-function revealTimes(times: HTMLDivElement | null) {
-  const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches
-  times?.scrollIntoView({
-    block: "nearest",
-    behavior: isCalm ? "auto" : "smooth",
-  })
-}
 
 /** The first and last months people can look at. */
 export function bookingMonths(businessTimezone: string) {
@@ -232,8 +224,9 @@ export function TimeStep({
                     </p>
                   )}
                   {day && (
+                    // On phones these are below the calendar.
                     <div
-                      ref={revealTimes}
+                      ref={bringIntoView}
                       className="grid grid-cols-3 gap-2 md:grid-cols-2"
                     >
                       {day.slots.map((item) => (

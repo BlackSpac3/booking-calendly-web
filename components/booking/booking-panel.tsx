@@ -3,11 +3,13 @@
 import { IconCalendarOff } from "@tabler/icons-react"
 import { useState } from "react"
 
+import { useSend } from "@/components/booking/booking-context"
 import {
   PanelBody,
   PanelHeader,
   type ModalParts,
 } from "@/components/booking/panel-parts"
+import { BookingReceived } from "@/components/booking/booking-received"
 import { UrgentForm } from "@/components/booking/urgent-form"
 import { VisitFlow } from "@/components/booking/visit-flow"
 import { PhoneButton } from "@/components/site/live-details"
@@ -37,8 +39,15 @@ export function BookingPanel({
   if (!config && latest.isFetchedAfterMount && latest.isSuccess) {
     setConfig(latest.data)
   }
+  const send = useSend()
+  const [flow, setFlow] = useState(0)
   const urgentForm = { parts, city: request.city, onClose }
 
+  if (send.receipt) {
+    return (
+      <BookingReceived parts={parts} receipt={send.receipt} onClose={onClose} />
+    )
+  }
   if (isUrgent) {
     return (
       <UrgentForm
@@ -91,7 +100,8 @@ export function BookingPanel({
     )
   }
   const site = readSiteDetails(config)
-  if (site.isPaused || isClosed) {
+  // A request that may already be booked can still be sent again.
+  if (isClosed || (site.isPaused && !send.attempt)) {
     return (
       <UrgentForm
         {...urgentForm}
@@ -113,12 +123,14 @@ export function BookingPanel({
   }
   return (
     <VisitFlow
+      key={flow}
       parts={parts}
       site={site}
       businessTimezone={config.business_timezone}
       request={request}
       onUrgent={() => setIsUrgent(true)}
       onPaused={() => setIsClosed(true)}
+      onRestart={() => setFlow(flow + 1)}
       onClose={onClose}
     />
   )

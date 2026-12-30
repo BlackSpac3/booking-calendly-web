@@ -1,6 +1,11 @@
 /** Labels, hints and messages shared by every form. */
 export const forms = {
   fields: {
+    legalName: "Full legal name",
+    legalNameHint: "As it appears on your ID",
+    preferredName: "Name we should use",
+    visitAddress: "Visit address",
+    visitAddressHint: "Unit, street and city",
     firstName: "First name",
     lastName: "Last name",
     phone: "Phone",
@@ -12,7 +17,7 @@ export const forms = {
     address: "Address or area",
     date: "Day and time",
     notes: "Anything we should know?",
-    notesHint: "Your address, how many people, who asked for the check.",
+    notesHint: "Who asked for the check, parking, or which door to use.",
     deadline: "What's your deadline?",
     need: "What do you need?",
     message: "Message",

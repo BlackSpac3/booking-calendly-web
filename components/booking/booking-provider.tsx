@@ -3,8 +3,12 @@
 import { usePathname, useSearchParams } from "next/navigation"
 import { Suspense, useCallback, useState } from "react"
 
-import { OpenBookingContext } from "@/components/booking/booking-context"
+import {
+  BookingSendContext,
+  OpenBookingContext,
+} from "@/components/booking/booking-context"
 import { BookingModal } from "@/components/booking/booking-modal"
+import { useBookingSend } from "@/hooks/use-booking-send"
 import { toBookingRequest, type BookingRequest } from "@/lib/booking-request"
 
 /** Set by the redirect from the old /book page (see next.config.ts). */
@@ -22,6 +26,8 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
     request: { isUrgent: false },
     isOpen: false,
   })
+  // Kept here, not in the modal, so closing it can't lose a request on its way.
+  const send = useBookingSend()
   const open = useCallback(
     (request: BookingRequest, opener: HTMLElement) =>
       setState({ request, isOpen: true, opener }),
@@ -30,9 +36,15 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   return (
     <OpenBookingContext value={open}>
       {children}
-      <Suspense fallback={null}>
-        <ModalFromState state={state} setState={setState} />
-      </Suspense>
+      <BookingSendContext value={send}>
+        <Suspense fallback={null}>
+          <ModalFromState
+            state={state}
+            setState={setState}
+            onClosed={() => send.receipt && send.clear()}
+          />
+        </Suspense>
+      </BookingSendContext>
     </OpenBookingContext>
   )
 }
@@ -41,9 +53,11 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 function ModalFromState({
   state,
   setState,
+  onClosed,
 }: {
   state: State
   setState: (state: State) => void
+  onClosed: () => void
 }) {
   const pathname = usePathname()
   const params = useSearchParams()
@@ -51,6 +65,7 @@ function ModalFromState({
   const request = isFromUrl ? toBookingRequest(params) : state.request
   const close = () => {
     setState({ ...state, request, isOpen: false })
+    onClosed()
     // Next.js follows replaceState, so this also clears `isFromUrl`.
     if (params.has(URL_FLAG)) window.history.replaceState(null, "", pathname)
   }
