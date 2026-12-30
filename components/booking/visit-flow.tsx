@@ -37,6 +37,7 @@ import {
   previousStep,
   type BookingStep,
 } from "@/lib/booking-steps"
+import { isRealDate } from "@/lib/dates"
 import type { DetailsInput } from "@/lib/schemas/visit-details.schema"
 import { formatSlot, toPeople } from "@/lib/slots"
 import {
@@ -57,14 +58,15 @@ function toTimeChoice(
   const { today, firstMonth, lastMonth } = bookingMonths(businessTimezone)
   const month = date?.slice(0, 7) ?? ""
   const canBook =
-    /^\d{4}-\d{2}-\d{2}$/.test(date ?? "") &&
-    date! >= today &&
+    date !== undefined &&
+    isRealDate(date) &&
+    date >= today &&
     month <= lastMonth
   return {
     people: "1",
     viewerTimezone: "",
     month: canBook ? month : firstMonth,
-    date: canBook ? date! : "",
+    date: canBook ? date : "",
     slot: null,
   }
 }
@@ -215,20 +217,19 @@ export function VisitFlow({
 
   // The send lives above the modal, so its outcome may already be known when
   // this opens. Unknown outcomes stay on the review, to be sent again.
-  const sendMove = send.error ? nextMove(send.error, "submit") : undefined
-  const isHeld = sendMove === "retry-same" || sendMove === "wait"
   const settleSend = useEffectEvent(() => {
-    if (!send.error || isHeld) return
+    if (!send.error || send.advice.length > 0) return
     send.clear()
     handleFailure(send.error, "submit")
   })
   useEffect(() => settleSend(), [send.error])
 
-  const isUnsure = Boolean(send.attempt?.isUnsure)
-  const isBusy = send.isWaiting || sendMove === "wait"
+  const { isUnsure, advice } = send
+  const canCall = advice.includes("call")
   const sendMessage = [
-    isBusy && forms.errors.busy,
-    isUnsure && copy.review.unsure,
+    (send.isWaiting || advice.includes("wait")) && forms.errors.busy,
+    advice.includes("send-again") && copy.review.unsure,
+    canCall && copy.review.stillUnsure,
   ]
     .filter(Boolean)
     .join(" ")
@@ -365,7 +366,7 @@ export function VisitFlow({
         <ReviewStep
           review={review}
           site={site}
-          notice={sendMessage ? { message: sendMessage } : notice}
+          notice={sendMessage ? { message: sendMessage, canCall } : notice}
           isChecking={check.isPending}
           onChange={goBack}
           onRestart={() => {

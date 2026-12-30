@@ -61,9 +61,8 @@ export function ReviewStep({
   onChange: () => void
   onRestart: () => void
 }) {
-  const { attempt, isPending, isWaiting, send } = useSend()
+  const { isUnsure, isPending, isWaiting, send } = useSend()
   const [isRestarting, setIsRestarting] = useState(false)
-  const isUnsure = attempt?.isUnsure ?? false
   const sendLabel = isUnsure ? copy.sendAgain : bookingModal.submit
   return (
     <>

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { booking, contactTopics, forms } from "@/content"
 import { useEnquiryForm } from "@/hooks/use-enquiry-form"
 import { contactFormSchema } from "@/lib/schemas/enquiry.schema"
+import { useSendEnquiryMutation } from "@/queries/enquiries/use-enquiry-mutations"
 
 const { fields } = forms
 const general = contactTopics[0]
@@ -45,7 +46,8 @@ function ContactFormRound({
         [forms.enquiry.phone, phone],
         [forms.enquiry.city, city],
       ],
-    })
+    }),
+    useSendEnquiryMutation()
   )
   if (isSent) {
     return <SentPanel {...contactPage.form.sent} onReset={onReset} />

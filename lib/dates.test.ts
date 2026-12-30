@@ -10,6 +10,7 @@ import {
   formatMonth,
   formatTime,
   formatVisit,
+  isRealDate,
   monthDays,
   todayIn,
   zoneLabel,
@@ -53,4 +54,11 @@ test("says how long a visit takes", () => {
   assert.equal(formatDuration(45), "45 minutes")
   assert.equal(formatDuration(60), "1 hour")
   assert.equal(formatDuration(150), "2 hours 30 minutes")
+})
+
+test("spots dates that don't exist", () => {
+  assert.equal(isRealDate("2028-02-29"), true)
+  for (const date of ["", "2026-13-01", "2026-02-30", "2026-1-1", "soon"]) {
+    assert.equal(isRealDate(date), false, date)
+  }
 })

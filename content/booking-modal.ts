@@ -44,6 +44,8 @@ export const bookingModal = {
     changed: "Something changed. Check it once more before you send.",
     unsure:
       "We couldn't tell if your request arrived. Send it again and we'll make sure it's only booked once.",
+    stillUnsure:
+      "We still can't tell if your first request is booked. Call us and we'll check for you.",
     retry: "That didn't work. Try again.",
     callUs: "We can't take this online. Call us and we'll book it.",
     sendAgain: "Send again",

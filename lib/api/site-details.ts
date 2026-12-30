@@ -7,6 +7,8 @@ type OwnService = {
   name: string
   /** Matches the backend's name in lower case, with hyphens as spaces. */
   apiName?: RegExp
+  /** Wins when a name fits several services, so a mixed one stays offline. */
+  isMatchedFirst?: boolean
   isBookable: boolean
 }
 
@@ -50,8 +52,11 @@ function toPhone(display: string): Phone {
   return { display, href: `tel:+${digits.length === 10 ? "1" : ""}${digits}` }
 }
 
+// `URL.parse` would be shorter, but Safari 17 and older don't have it.
 const toHttpsUrl = (url: string | undefined) =>
-  url && URL.parse(url)?.protocol === "https:" ? url : undefined
+  url && URL.canParse(url) && new URL(url).protocol === "https:"
+    ? url
+    : undefined
 
 function listNames(names: string[]) {
   return names.length > 1
@@ -73,7 +78,9 @@ function toSiteServices(
   return services.map((service) => {
     const name = service.service_name.trim()
     const plainName = name.toLowerCase().replace(/[-\s]+/g, " ")
-    const match = own.find(({ apiName }) => apiName?.test(plainName))
+    const matches = own.filter(({ apiName }) => apiName?.test(plainName))
+    const match =
+      matches.find(({ isMatchedFirst }) => isMatchedFirst) ?? matches[0]
     return {
       id: service.id,
       name: match?.name ?? toDisplayName(name),

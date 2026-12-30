@@ -1,5 +1,6 @@
 "use client"
 
+import { useUrgentSend } from "@/components/booking/booking-context"
 import {
   PanelBody,
   PanelFooter,
@@ -46,7 +47,8 @@ export function UrgentForm({
         [forms.enquiry.phone, phone],
         [forms.enquiry.city, city],
       ],
-    })
+    }),
+    useUrgentSend()
   )
   if (isSent) {
     return (
@@ -59,7 +61,8 @@ export function UrgentForm({
         parts={parts}
         title={title}
         description={description}
-        onBack={onBack}
+        // Leaving mid-send would hide the outcome and invite a second one.
+        onBack={isPending ? undefined : onBack}
       />
       <form noValidate onSubmit={onSubmit} aria-label={copy.urgent.title}>
         <PanelBody className="relative flex flex-col gap-6">

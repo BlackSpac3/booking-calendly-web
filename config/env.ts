@@ -10,9 +10,27 @@ export function resolveEnv({ vercelEnv, stagingUrl, liveUrl }: EnvVars): {
   if (vercelEnv !== "production") {
     return { name: "staging", apiBaseUrl: stagingUrl ?? "" }
   }
-  // Stops the build, so the live site can never fall back to staging.
+  // Stops the build, so the live site can't fall back to staging.
   if (!liveUrl) throw new Error("NEXT_PUBLIC_API_URL_LIVE is not set")
   return { name: "live", apiBaseUrl: liveUrl }
+}
+
+/**
+ * Stops a Vercel build that wasn't told whether it's live. Without this the
+ * live site would quietly send its bookings to staging.
+ */
+export function checkHostEnv({
+  isVercel,
+  vercelEnv,
+}: {
+  isVercel: boolean
+  vercelEnv?: string
+}) {
+  if (isVercel && !vercelEnv) {
+    throw new Error(
+      "NEXT_PUBLIC_VERCEL_ENV is not set. Turn on system environment variables in the Vercel project."
+    )
+  }
 }
 
 export const env = resolveEnv({

@@ -3,11 +3,11 @@
 import { useState } from "react"
 
 import { useCooldown } from "@/hooks/use-cooldown"
-import { nextMove } from "@/lib/api/next-move"
 import type {
   BookingInput,
   ReviewData,
 } from "@/lib/api/routes/bookings/booking-routes.types"
+import { readSend } from "@/lib/booking-send"
 import { toBookingInput } from "@/lib/visit-details"
 import { useCreateBookingMutation } from "@/queries/bookings/use-booking-mutations"
 
@@ -43,9 +43,9 @@ export function useBookingSend() {
     setAttempt(next)
     mutate(next.input, {
       onError: (failure) => {
-        const move = nextMove(failure, "submit")
-        if (move === "wait") startWaiting()
-        if (move === "retry-same") setAttempt({ ...next, isUnsure: true })
+        const { isUnsure, advice } = readSend(failure, next.isUnsure)
+        if (advice.includes("wait")) startWaiting()
+        setAttempt({ ...next, isUnsure })
       },
     })
   }
@@ -55,5 +55,16 @@ export function useBookingSend() {
     reset()
   }
 
-  return { attempt, receipt, error, isPending, isWaiting, send, clear }
+  const { isUnsure, advice } = readSend(error, attempt?.isUnsure ?? false)
+  return {
+    attempt,
+    receipt,
+    error,
+    isUnsure,
+    advice,
+    isPending,
+    isWaiting,
+    send,
+    clear,
+  }
 }

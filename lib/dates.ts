@@ -16,6 +16,12 @@ const toDate = (iso: string) => new Date(`${iso}T00:00:00Z`)
 /** "2026-12-21" */
 export const toIsoDate = (date: Date) => date.toISOString().slice(0, 10)
 
+/** Whether text such as a link's "2026-12-21" is a date that exists. */
+export function isRealDate(text: string) {
+  const date = toDate(text)
+  return !Number.isNaN(date.getTime()) && toIsoDate(date) === text
+}
+
 /** "2026-12-21" to "Mon, Dec 21" */
 export const formatDate = (iso: string) => dateLabel.format(toDate(iso))
 

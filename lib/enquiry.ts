@@ -50,19 +50,26 @@ export function enquiryProblems(enquiry: Enquiry): Record<string, Problem> {
   )
 }
 
-/** The API's messages, by our own field names. */
-export function toOurFields(fields: Record<string, string>) {
+/**
+ * The API's messages by our own field names, and any that no field on the form
+ * can show. The message field is on every form.
+ */
+export function toOurFields(fields: Record<string, string>, shown: string[]) {
   const names: Record<string, string> = {
     CustomerFullName: ourFields.customer_full_name,
     Email: ourFields.email,
     Service: ourFields.service,
     Message: ourFields.message,
   }
-  return Object.fromEntries(
-    Object.entries(fields)
-      .filter(([field]) => field in names)
-      .map(([field, message]) => [names[field], message])
-  )
+  const byField: Record<string, string> = {}
+  const other: string[] = []
+  for (const [field, message] of Object.entries(fields)) {
+    const name = names[field]
+    if (name === ourFields.message || shown.includes(name)) {
+      byField[name] = message
+    } else other.push(message)
+  }
+  return { byField, other }
 }
 
 /** Checks a filled-in form. Gives the enquiry to send, or what to fix. */

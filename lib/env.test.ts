@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { resolveEnv } from "../config/env.ts"
+import { checkHostEnv, resolveEnv } from "../config/env.ts"
 
 const stagingUrl = "http://staging.test"
 const liveUrl = "https://live.test"
@@ -28,4 +28,13 @@ test("a live build without the live address throws", () => {
 
 test("a missing staging address gives an empty base", () => {
   assert.equal(resolveEnv({}).apiBaseUrl, "")
+})
+
+test("a Vercel build that can't tell live from preview throws", () => {
+  assert.throws(
+    () => checkHostEnv({ isVercel: true }),
+    /NEXT_PUBLIC_VERCEL_ENV/
+  )
+  checkHostEnv({ isVercel: true, vercelEnv: "preview" })
+  checkHostEnv({ isVercel: false })
 })

@@ -14,6 +14,8 @@ type ModalProps = {
   /** Gets focus back on close. */
   opener?: HTMLElement
   onClose: () => void
+  /** After the closing animation, so what's on screen doesn't change during it. */
+  onClosed?: () => void
 }
 
 /** A dialog on wide screens, a drawer from the bottom on phones. */
@@ -32,9 +34,14 @@ function SizedModal({ isWide, ...props }: ModalProps & { isWide: boolean }) {
   return useDialog ? <BookingDialog {...props} /> : <BookingDrawer {...props} />
 }
 
-function BookingDialog({ isOpen, request, opener, onClose }: ModalProps) {
+function BookingDialog(props: ModalProps) {
+  const { isOpen, request, opener, onClose, onClosed } = props
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      onOpenChangeComplete={(open) => !open && onClosed?.()}
+    >
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Dialog.Popup
@@ -51,9 +58,14 @@ function BookingDialog({ isOpen, request, opener, onClose }: ModalProps) {
   )
 }
 
-function BookingDrawer({ isOpen, request, opener, onClose }: ModalProps) {
+function BookingDrawer(props: ModalProps) {
+  const { isOpen, request, opener, onClose, onClosed } = props
   return (
-    <Drawer.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Drawer.Root
+      open={isOpen}
+      onOpenChange={(open) => !open && onClose()}
+      onOpenChangeComplete={(open) => !open && onClosed?.()}
+    >
       <Drawer.VirtualKeyboardProvider>
         <Drawer.Portal>
           <Drawer.Backdrop className="fixed inset-0 z-50 bg-black opacity-[calc(0.6*(1-var(--drawer-swipe-progress)))] transition-opacity duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0" />

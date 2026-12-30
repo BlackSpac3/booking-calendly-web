@@ -88,17 +88,23 @@ test("checks the email and its length", () => {
   assert.equal(problem(`${"a".repeat(139)}@example.com`), "email")
 })
 
-test("maps the API's validation keys", () => {
-  assert.deepEqual(
-    toOurFields({
-      CustomerFullName: "a",
-      Email: "b",
-      Service: "c",
-      Message: "d",
-      Other: "e",
-    }),
-    { firstName: "a", email: "b", topic: "c", message: "d" }
-  )
+test("puts the API's messages beside fields on the form, and keeps the rest", () => {
+  const fields = {
+    CustomerFullName: "a",
+    Email: "b",
+    Service: "c",
+    Message: "d",
+    Other: "e",
+  }
+  assert.deepEqual(toOurFields(fields, ["firstName", "email", "topic"]), {
+    byField: { firstName: "a", email: "b", topic: "c", message: "d" },
+    other: ["e"],
+  })
+  // The urgent form has no topic to put a message beside.
+  assert.deepEqual(toOurFields({ Service: "c" }, ["firstName", "email"]), {
+    byField: {},
+    other: ["c"],
+  })
 })
 
 test("says what's missing on each form before building an enquiry", () => {

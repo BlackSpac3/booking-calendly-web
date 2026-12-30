@@ -12,7 +12,6 @@ type ApiErrorDetails = {
   status?: number
   statusCode?: string
   errors?: Record<string, string>
-  cause?: unknown
 }
 
 export class ApiError extends Error {
@@ -24,9 +23,9 @@ export class ApiError extends Error {
 
   constructor(
     kind: ApiErrorKind,
-    { status, statusCode, errors = {}, cause }: ApiErrorDetails = {}
+    { status, statusCode, errors = {} }: ApiErrorDetails = {}
   ) {
-    super(`API error: ${kind}${status ? ` (${status})` : ""}`, { cause })
+    super(`API error: ${kind}${status ? ` (${status})` : ""}`)
     this.name = "ApiError"
     this.kind = kind
     this.status = status

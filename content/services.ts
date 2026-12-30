@@ -25,6 +25,8 @@ export type Service = {
   isBookable: boolean
   /** Finds this service in the backend's list, by its name in lower case without hyphens. */
   apiName?: RegExp
+  /** Wins when a name fits several services, so a mixed one stays offline. */
+  isMatchedFirst?: boolean
   /** The service's page: what it is, who it's for, what to have ready and what to know. */
   details: {
     intro: string
@@ -171,7 +173,8 @@ export const services: Service[] = [
       "Tell us what you need signed. We confirm how it can be done in BC before we book anything.",
     action: "Ask about a document",
     isBookable: false,
-    apiName: /affidavit|commissioner/,
+    apiName: /affidavit|commission|declaration|oath|notari[sz]/,
+    isMatchedFirst: true,
     details: {
       intro:
         "Tell us what the document is and who it's for. We confirm how it can be signed in BC before anything is booked.",

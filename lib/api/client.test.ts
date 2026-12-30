@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { after, test } from "node:test"
+import { inspect } from "node:util"
 
 import { getFieldErrors, isApiError } from "./api-error.ts"
 import { request } from "./client.ts"
@@ -77,5 +78,17 @@ test("a cancelled request rethrows, not as an ApiError", async () => {
   await assert.rejects(
     request(route, { signal: AbortSignal.abort() }),
     (error) => error === cause
+  )
+})
+
+test("a lost connection's error carries nothing that was sent", async () => {
+  setTransport(() =>
+    Promise.reject(
+      Object.assign(new Error("lost"), { config: { data: "secret-key" } })
+    )
+  )
+  await assert.rejects(
+    request({ method: "POST", url: "/public/bookings" }),
+    (error) => !inspect(error, { depth: 9 }).includes("secret-key")
   )
 })

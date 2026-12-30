@@ -40,7 +40,8 @@ export async function request<T>(
   } catch (cause) {
     // A cancelled request isn't a failure to report.
     if (signal?.aborted) throw cause
-    throw new ApiError("network", { cause })
+    // Leaves `cause` out: it holds what was sent, which mustn't reach a log.
+    throw new ApiError("network")
   }
 
   const { status, body } = answer

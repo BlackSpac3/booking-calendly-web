@@ -3,7 +3,7 @@
 import { IconCalendarOff } from "@tabler/icons-react"
 import { useState } from "react"
 
-import { useSend } from "@/components/booking/booking-context"
+import { useSend, useUrgentSend } from "@/components/booking/booking-context"
 import {
   PanelBody,
   PanelHeader,
@@ -30,7 +30,11 @@ export function BookingPanel({
   parts: ModalParts
   onClose: () => void
 }) {
-  const [isUrgent, setIsUrgent] = useState(request.isUrgent)
+  const urgentSend = useUrgentSend()
+  // An urgent request still on its way comes first, so nobody sends it twice.
+  const [isUrgent, setIsUrgent] = useState(
+    request.isUrgent || !urgentSend.isIdle
+  )
   const latest = useSiteConfigQuery({ refetchOnMount: "always" })
   // Booking starts from fresh settings and keeps them until it's closed, so a
   // later refresh never moves someone off the page they're filling in.

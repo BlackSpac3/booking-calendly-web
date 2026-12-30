@@ -13,7 +13,7 @@ const own: OwnDetails = {
     {
       id: "fingerprinting",
       name: "Fingerprinting",
-      apiName: /^fingerprint/,
+      apiName: /fingerprint/,
       isBookable: true,
     },
     {
@@ -25,7 +25,8 @@ const own: OwnDetails = {
     {
       id: "documents",
       name: "Affidavits and declarations",
-      apiName: /affidavit|commissioner/,
+      apiName: /affidavit|commission|declaration|oath|notari[sz]/,
+      isMatchedFirst: true,
       isBookable: false,
     },
   ],
@@ -148,6 +149,8 @@ test("keeps a service off booking when the site says no", () => {
   for (const name of [
     "commissioner-for-taking-affidavits",
     "Affidavits at home",
+    "statutory-declarations",
+    "Fingerprinting and commissioning of documents",
   ]) {
     const details = toSiteDetails(config({ services: [service(2, name)] }), own)
     assert.equal(details.services[0].name, "Affidavits and declarations")
@@ -175,4 +178,18 @@ test("copes with empty lists sent as null", () => {
   assert.deepEqual(details.cities, [])
   assert.deepEqual(details.services, [])
   assert.equal(details.cityList, own.areaText)
+})
+
+test("works in browsers without URL.parse", () => {
+  const { parse } = URL
+  try {
+    Reflect.deleteProperty(URL, "parse")
+    const { otherServicesUrl } = toSiteDetails(
+      config({ other_services_url: "https://example.com/a" }),
+      own
+    )
+    assert.equal(otherServicesUrl, "https://example.com/a")
+  } finally {
+    URL.parse = parse
+  }
 })
