@@ -6,7 +6,6 @@ export const routes = {
   contact: "/contact",
   /** Not a page: links to it open the booking modal (see `SiteLink`). */
   book: "/book",
-  admin: "/admin",
 }
 
 /** Booking with a service already chosen. */

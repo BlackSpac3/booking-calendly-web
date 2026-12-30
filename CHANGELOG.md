@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Added
 
+- Bookings go to the real backend (F-005): live cities, services and open times, a review before sending, and a reference once the time is held.
+- Several services in one visit, the number of people, the visit address, and times in the customer's own timezone.
+- If no answer comes back after sending, the site keeps the request and offers to send it again without booking twice, even after the window is closed.
+- Contact and urgent forms send real messages.
+- Phone, email, address and cities on every page come from the backend. The About page can be switched off there too.
+- `npm run fake-api` and `npm run dev:fake`, to work without the backend.
 - New service: background checks and clearances, bookable online and in the contact form's topics (F-004).
 - A page for each service at `/services/<name>`, plus one for corporate and group appointments, all in the sitemap. The structured data links each service to its page.
 - Service pages list what to have ready and how to book.
@@ -14,6 +20,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Changed
 
+- The home page's weekly schedule is now a simple list of cities that opens the calendar, because the backend has no weekly days.
+- "Not sure yet" in the booking window is now a link to the contact form.
 - Light is now the default look, in off-white, black, gold and beige. Dark is still in the header switch.
 - The home page opens with what Doorzy does and where, a "Book an appointment" button, the phone number and the services. New section order, and "How to book" has four steps.
 - Booking starts with the service, then city, day and time, and details. The last step shows the price, travel fee and visit length once they're filled in, and says that it's a request until we confirm.
@@ -25,6 +33,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Removed
 
+- The mock database, its emails and the `/admin` page. The backend has its own dashboard.
 - The scrolling strip, the pulsing glow behind the hero artwork, the drifting of its labels, and the arches behind inner page headers.
 - "Licensed" from the security guards copy, until the licence number is confirmed.
 

@@ -2,10 +2,10 @@
 
 Every word on the site lives in one of two places, so copy changes in one spot and shows everywhere it is used.
 
-| Where                    | What goes there                                                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `content/*.ts`           | Shared across pages: business details, contact, routes and navigation, services, cities and days, booking status, FAQ, button labels. |
-| `app/<route>/content.ts` | Copy used only on that page: headings, intros, section text.                                                                          |
+| Where                    | What goes there                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `content/*.ts`           | Shared across pages: business details, contact, routes and navigation, services, booking and form messages, FAQ, button labels. |
+| `app/<route>/content.ts` | Copy used only on that page: headings, intros, section text.                                                                    |
 
 Components never hold copy. They import it from these files.
 
@@ -21,10 +21,6 @@ Links built from a placeholder (an email or phone link) are shown as plain text 
 
 Items marked `TODO(client)` need a decision or legal check, not just a value.
 
-## Mock mode
+## What comes from the backend instead
 
-Forms, emails and the admin page run on a mock store (`lib/mock-db.ts`), saved to `.mock-data/db.json` on this computer. Nothing is really sent: the emails appear in the outbox on `/admin`.
-
-- `/admin` controls the Book now switch and its message, closed dates, each city's days and hours, and the request inbox.
-- The admin page is hidden in production builds. Build with `ENABLE_MOCK_ADMIN=true` to show it.
-- To go live, swap the functions in `lib/mock-db.ts` for a real database and email service, and put `/admin` behind a sign-in.
+The phone number, email, address, cities, bookable services, open times and whether booking is open come from the backend's own dashboard. The values here are used until it answers, and when it can't be reached. See "Data" in the [main README](../README.md).

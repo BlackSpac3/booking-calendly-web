@@ -3,8 +3,7 @@ import { pageStates } from "@/content"
 
 /**
  * While a page streams in: the mark fades in after a beat (so quick loads
- * don't flash) and breathes. Little is fetched today; this matters once a
- * real backend replaces the mock store.
+ * don't flash) and breathes.
  */
 export default function Loading() {
   return (
