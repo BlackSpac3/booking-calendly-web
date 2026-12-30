@@ -1,7 +1,7 @@
 "use client"
 
 import { IconArrowRight } from "@tabler/icons-react"
-import { useEffect, useEffectEvent, useId } from "react"
+import { useEffect, useEffectEvent, useId, useRef } from "react"
 
 import { MonthCalendar } from "@/components/booking/month-calendar"
 import { PanelBody, PanelFooter } from "@/components/booking/panel-parts"
@@ -129,6 +129,16 @@ export function TimeStep({
 
   const changeMonth = (next: string) => onChange({ month: next })
 
+  // "See January" and "Try again" disappear once they've worked. Focus then
+  // goes to the month they brought up.
+  const monthRef = useRef<HTMLParagraphElement>(null)
+  const isLeavingButton = useRef(false)
+  useEffect(() => {
+    if (!isLeavingButton.current || !monthRef.current) return
+    isLeavingButton.current = false
+    monthRef.current.focus()
+  }, [month, failure])
+
   return (
     <>
       <PanelBody className="flex flex-col gap-6 motion-safe:animate-rise">
@@ -167,7 +177,13 @@ export function TimeStep({
           <div className="flex flex-col items-start gap-4 border-t pt-6">
             <p role="alert">{copy.times.failed}</p>
             <div className="flex flex-wrap gap-3">
-              <Button size="lg" onClick={() => void search.refetch()}>
+              <Button
+                size="lg"
+                onClick={() => {
+                  isLeavingButton.current = true
+                  void search.refetch()
+                }}
+              >
                 {copy.failed.retry}
               </Button>
               <PhoneButton variant="outline" size="lg" />
@@ -176,6 +192,7 @@ export function TimeStep({
         ) : (
           <div className="grid gap-6 border-t pt-6 md:grid-cols-[1.15fr_1fr] md:gap-8">
             <MonthCalendar
+              monthRef={monthRef}
               month={month}
               firstMonth={firstMonth}
               lastMonth={lastMonth}
@@ -207,7 +224,10 @@ export function TimeStep({
                   {month < lastMonth ? (
                     <Button
                       variant="outline"
-                      onClick={() => changeMonth(addMonths(month, 1))}
+                      onClick={() => {
+                        isLeavingButton.current = true
+                        changeMonth(addMonths(month, 1))
+                      }}
                     >
                       {copy.times.seeMonth(formatMonth(addMonths(month, 1)))}
                     </Button>
