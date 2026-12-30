@@ -81,6 +81,7 @@ export const bookingModal = {
     more: "One more person",
     invalid: "Enter a whole number, such as 2.",
     needed: "Fix the number of people to see the open days.",
+    refused: "We arrange this group size with you directly. Call us to book.",
   },
   timezone: {
     label: "Show times in",

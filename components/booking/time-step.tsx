@@ -192,7 +192,12 @@ export function TimeStep({
               <p aria-hidden className="font-medium md:pt-2">
                 {copy.times.title}
               </p>
-              {peopleError ? (
+              {refused.people ? (
+                <div className="flex flex-col items-start gap-4">
+                  <Hint>{copy.people.refused}</Hint>
+                  <PhoneButton variant="outline" />
+                </div>
+              ) : people === null ? (
                 <Hint>{copy.people.needed}</Hint>
               ) : search.isPending ? (
                 <Hint>{copy.times.loading}</Hint>
