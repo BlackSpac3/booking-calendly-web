@@ -1,9 +1,11 @@
-import { cityList } from "@/content/service-areas"
-
 export type Question = { id: string; question: string; answer: string }
 
+type FaqItem = Omit<Question, "answer"> & {
+  answer: string | ((cityList: string) => string)
+}
+
 /** Every common question. Pages choose which to show by id. */
-export const faq: Question[] = [
+export const faq: FaqItem[] = [
   {
     id: "appointment",
     question: "Do I need an appointment?",
@@ -13,13 +15,14 @@ export const faq: Question[] = [
   {
     id: "where",
     question: "Do you come to me? Where?",
-    answer: `Yes, every appointment is at your door. We cover ${cityList}.`,
+    answer: (cityList) =>
+      `Yes, every appointment is at your door. We cover ${cityList}.`,
   },
   {
     id: "days",
     question: "Which days are you in my city?",
     answer:
-      'Each city has its own days. Langley\'s stay the same every week and the others rotate. Pick your city under "When are we in your city?" to see its next dates.',
+      "It depends on the week. Choose Book now, pick your service and city, and you'll see every open day.",
   },
   {
     id: "travel-fee",
@@ -77,5 +80,12 @@ export const faq: Question[] = [
 ]
 
 /** The questions with these ids, in the order given. */
-export const pickQuestions = (ids: string[]) =>
-  ids.flatMap((id) => faq.filter((item) => item.id === id))
+export const pickQuestions = (ids: string[], cityList: string): Question[] =>
+  ids.flatMap((id) =>
+    faq
+      .filter((item) => item.id === id)
+      .map(({ answer, ...item }) => ({
+        ...item,
+        answer: typeof answer === "string" ? answer : answer(cityList),
+      }))
+  )

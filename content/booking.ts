@@ -1,23 +1,17 @@
-/**
- * The on/off switch for bookings, and every message the booking flow shows.
- * Later `isOpen` and `pausedMessage` come from the admin.
- */
+/** How booking works, and the messages it shows. */
 export const booking = {
-  isOpen: true,
-  openMessage: "Now booking home and office visits",
+  /** How far ahead people can look for a time, in days. */
+  windowDays: 90,
   pausedMessage:
-    "Bookings are paused from [Start date] to [End date]. Urgent requests are still answered.",
-  closedError:
-    "Bookings are paused right now. Send an urgent request or call us instead.",
-  timeError: "That time was just taken. Go back and pick another.",
+    "Online booking is paused right now. Urgent requests are still answered.",
+  timeError: "That time was just taken. Pick another.",
   /** Shown beside every form. TODO(client): confirm once the privacy policy is written. */
   privacyNote:
     "We use your details only to arrange this visit. [How long we keep them, and who sees them].",
-  confirmNote: "We confirm every request personally.",
   /** Sent once a request is in. */
   received: {
-    title: "Request received",
-    body: "We've received your booking request. We'll contact you to confirm. It isn't booked until then.",
+    title: "Request received, pending confirmation",
+    body: "We've held this time for you. We'll contact you to confirm.",
   },
   urgentReceived: {
     title: "Urgent request received",

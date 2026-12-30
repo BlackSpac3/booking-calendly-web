@@ -1,18 +1,13 @@
-import {
-  IconBolt,
-  IconCalendarCheck,
-  IconCheck,
-  IconPhone,
-} from "@tabler/icons-react"
+import { IconBolt, IconCalendarCheck, IconCheck } from "@tabler/icons-react"
 
 import { home } from "@/app/(home)/content"
 import { OpenDoor } from "@/components/brand/open-door"
 import { RidgeField } from "@/components/brand/ridge-field"
-import { Availability } from "@/components/sections/availability"
+import { PausedNotice } from "@/components/sections/paused-notice"
 import { ButtonLink } from "@/components/site/button-link"
+import { PhoneButton } from "@/components/site/live-details"
 import { SiteLink } from "@/components/site/site-link"
-import { actions, bookUrgent, contact, routes } from "@/content"
-import { getLiveBooking } from "@/lib/live-booking"
+import { actions, bookUrgent, routes } from "@/content"
 
 const chips = [
   { badge: "verified", Icon: IconCheck, className: "top-[8%] -left-8" },
@@ -24,20 +19,15 @@ const chips = [
 ] as const
 
 /** What Doorzy does, where, and how to book. */
-export async function Hero() {
+export function Hero() {
   const { hero } = home
-  const live = await getLiveBooking()
   return (
     // Pulled up by the header's height, so the ridge field runs behind it.
     <section className="relative isolate -mt-18 overflow-hidden pt-18">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-16 pb-24 lg:grid-cols-[1fr_auto] lg:gap-16 lg:px-8 lg:pt-24 lg:pb-32">
         <div className="flex flex-col items-start motion-safe:animate-rise">
           {/* While bookings are on, the buttons say enough. */}
-          {!live.isOpen && (
-            <div className="mb-6">
-              <Availability />
-            </div>
-          )}
+          <PausedNotice className="mb-6" />
           <h1 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.03em] text-balance">
             {hero.title}
           </h1>
@@ -48,10 +38,7 @@ export async function Hero() {
             <ButtonLink href={routes.book} size="xl">
               {actions.bookAppointment}
             </ButtonLink>
-            <ButtonLink href={contact.phone.href} variant="outline" size="xl">
-              <IconPhone aria-hidden className="size-4.5 text-brand" />
-              {contact.phone.display}
-            </ButtonLink>
+            <PhoneButton label="number" variant="outline" size="xl" />
           </div>
           <SiteLink
             href={bookUrgent}

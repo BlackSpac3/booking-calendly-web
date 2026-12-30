@@ -19,6 +19,8 @@ export function SelectField({
   placeholder,
   emptyLabel,
   defaultValue,
+  value,
+  onChange,
   error,
   isOptional,
 }: {
@@ -30,6 +32,9 @@ export function SelectField({
   /** Adds a first row that means "no choice", so a choice can be undone. */
   emptyLabel?: string
   defaultValue?: string
+  /** With `onChange`, for a select that acts as soon as it's changed. */
+  value?: string
+  onChange?: (value: string) => void
   error?: string
   isOptional?: boolean
 }) {
@@ -48,7 +53,16 @@ export function SelectField({
           </span>
         )}
       </FieldLabel>
-      <Select name={name} items={items} defaultValue={defaultValue || null}>
+      <Select
+        name={name}
+        items={items}
+        {...(onChange
+          ? {
+              value: value || null,
+              onValueChange: (next: string | null) => onChange(next ?? ""),
+            }
+          : { defaultValue: defaultValue || null })}
+      >
         <SelectTrigger
           id={id}
           aria-invalid={error ? true : undefined}

@@ -3,11 +3,11 @@ export const bookingModal = {
   steps: {
     service: {
       title: "What do you need?",
-      description: "Pick a service. Not sure? We'll help you work it out.",
+      description: "Pick one service, or a few for the same visit.",
     },
     city: {
       title: "Where should we come?",
-      description: "Each city has its own days. Pick yours to see them.",
+      description: "Pick your city to see its open days.",
     },
     time: {
       title: "Pick a day and time",
@@ -18,22 +18,55 @@ export const bookingModal = {
       description:
         "This is a request. We'll contact you to confirm the visit before it's booked.",
     },
+    review: {
+      title: "Check your request",
+      description: "The time isn't held until you send this.",
+    },
   },
   progress: (step: number, total: number) => `Step ${step} of ${total}`,
   back: "Back",
   next: "Continue",
   change: "Change",
+  review: {
+    submit: "Review request",
+    checking: "Checking…",
+    /** What each line of the review is. */
+    lines: {
+      services: "Services",
+      when: "When",
+      viewerTime: "Your time",
+      duration: "How long",
+      address: "Address",
+      people: "People",
+    },
+    /** "Mon, Jan 7 at 9:00 a.m., Vancouver time" */
+    time: (time: string, zone: string) => `${time}, ${zone}`,
+    changed: "Something changed. Check it once more before you send.",
+    unsure:
+      "We couldn't tell if your request arrived. Send it again and we'll make sure it's only booked once.",
+    stillUnsure:
+      "We still can't tell if your first request is booked. Call us and we'll check for you.",
+    retry: "That didn't work. Try again.",
+    callUs: "We can't take this online. Call us and we'll book it.",
+    sendAgain: "Send again",
+    restart: {
+      ask: "Start a new request",
+      warning: "Your first request may already be booked.",
+      confirm: "Start a new one",
+      cancel: "Keep this one",
+    },
+  },
+  reference: "Your reference",
   submit: "Send request",
   done: "Done",
-  notSure: {
-    title: "Not sure yet",
-    detail: "Tell us who asked for it in your notes",
-  },
+  notSure: "Not sure which one? Ask us",
+  noServices:
+    "Nothing can be booked online right now. Call or message us and we'll arrange it.",
+  contact: "Send us a message",
   arranged: "Arranged with you directly",
-  /** The last step shows each of these once it's known, and says what isn't. */
-  price: (price: string) => `Price: ${price}`,
+  /** The details step shows each of these once it's known, and says what isn't. */
+  price: (service: string, price: string) => `${service}: ${price}`,
   travelFee: (fee: string) => `Travel fee: ${fee}`,
-  duration: (length: string) => `Takes ${length} per person`,
   costLater: "We confirm the price and any travel fee before your visit.",
   priceLater: "We confirm the price before your visit.",
   travelFeeLater: "We confirm any travel fee before your visit.",
@@ -44,11 +77,31 @@ export const bookingModal = {
     previous: "Previous month",
     next: "Next month",
   },
+  people: {
+    label: "How many people?",
+    fewer: "One fewer person",
+    more: "One more person",
+    invalid: "Enter a whole number, such as 2.",
+    needed: "Fix the number of people to see the open days.",
+    refused: "We arrange this group size with you directly. Call us to book.",
+  },
+  timezone: {
+    label: "Show times in",
+    /** "Vancouver time (visit time)" */
+    visitTime: (zone: string) => `${zone} (visit time)`,
+    refused: "Pick another timezone.",
+    /** Above the times, when they're shown in two timezones. */
+    both: (visit: string, viewer: string) =>
+      `Visit times are ${visit}. Your times are ${viewer}.`,
+  },
   times: {
     title: "Available times",
     pickDay: "Pick a highlighted day to see its times.",
+    loading: "Loading open days",
+    failed: "We couldn't load the times.",
+    noDays: (month: string) => `No open days in ${month}.`,
+    seeMonth: (month: string) => `See ${month}`,
   },
-  noDays: "No days are open here right now. Call us and we'll find one.",
   urgent: {
     title: "Urgent request",
     intro:
@@ -56,9 +109,9 @@ export const bookingModal = {
     submit: "Send urgent request",
   },
   paused: { title: "Bookings are paused" },
-  loading: { title: "Book a visit", label: "Loading open days" },
+  loading: { title: "Book a visit", label: "Loading" },
   failed: {
-    title: "We couldn't load the calendar",
+    title: "We couldn't load booking",
     description: "Check your connection and try again, or call us to book.",
     retry: "Try again",
   },

@@ -5,7 +5,8 @@ import { contactPage as page } from "@/app/contact/content"
 import { ContactForm } from "@/components/forms/contact-form"
 import { PageHeader } from "@/components/sections/page-header"
 import { ButtonLink } from "@/components/site/button-link"
-import { actions, cityList, contact, isPlaceholder, routes } from "@/content"
+import { ContactDetails, PhoneButton } from "@/components/site/live-details"
+import { actions, routes } from "@/content"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
@@ -19,32 +20,13 @@ export default async function ContactPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const { topic } = await searchParams
-  const details = [
-    {
-      label: page.details.phoneLabel,
-      value: contact.phone.display,
-      href: contact.phone.href,
-    },
-    {
-      label: page.details.emailLabel,
-      value: contact.email,
-      href: isPlaceholder(contact.email)
-        ? undefined
-        : `mailto:${contact.email}`,
-    },
-    { label: page.details.hoursLabel, value: contact.hours },
-    { label: page.details.locationLabel, value: contact.location },
-    { label: page.details.areaLabel, value: cityList },
-  ]
   return (
     <main>
       <PageHeader
         title={page.header.title}
         description={page.header.description}
       >
-        <ButtonLink href={contact.phone.href} size="xl" className="mt-4">
-          {actions.callNumber}
-        </ButtonLink>
+        <PhoneButton size="xl" className="mt-4" />
       </PageHeader>
       <div className="mx-auto grid max-w-272 items-start gap-4 px-5 pt-10 pb-24 sm:pt-12 lg:grid-cols-[1fr_1.5fr] lg:px-8 lg:pt-16 lg:pb-32">
         <aside className="flex flex-col gap-4">
@@ -58,27 +40,10 @@ export default async function ContactPage({
             >
               {page.details.title}
             </h2>
-            <dl className="flex flex-col gap-5">
-              {details.map((item) => (
-                <div key={item.label} className="flex flex-col gap-1">
-                  <dt className="text-sm text-muted-foreground">
-                    {item.label}
-                  </dt>
-                  <dd className="leading-relaxed">
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="font-medium text-brand underline-offset-4 hover:underline"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      item.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <ContactDetails
+              labels={page.details}
+              className="flex flex-col gap-5"
+            />
           </section>
           <section
             aria-labelledby="ready-title"

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next"
 import { routes, servicePage, servicePages } from "@/content"
 import { absoluteUrl } from "@/lib/site-url"
 
-/** The public pages. `/admin` stays out. */
+/** Every public page. */
 const pages = [
   { path: routes.home, priority: 1 },
   { path: routes.services, priority: 0.9 },

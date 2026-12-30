@@ -11,6 +11,8 @@ export const site = {
   /** The city we name first when saying where we go. */
   mainCity: "Langley",
   region: "Fraser Valley",
+  /** Where we go, until the backend's list of cities loads. */
+  areaText: "Langley and the Fraser Valley",
   province: "British Columbia",
   foundedYear: "[Year founded]",
   url: "[Website address]",
@@ -23,7 +25,10 @@ export const site = {
       : `${name} | Mobile fingerprinting and background checks in Langley`,
 }
 
-/** How to reach Doorzy. Shown in the header, footer and on the Contact page. */
+/**
+ * How to reach Doorzy. The phone and email are only used until the backend's
+ * own load: components read them through `useSiteDetails`.
+ */
 export const contact = {
   person: {
     name: "[Contact Person]",
@@ -47,9 +52,11 @@ export const actions = {
   bookAppointment: "Book an appointment",
   urgent: "Request urgent",
   call: "Call",
-  callNumber: `Call ${contact.phone.display}`,
+  callNumber: (number: string) => `Call ${number}`,
   menu: "Menu",
   mainNav: "Main",
+  /** Doorzy Corp's own site, for everything we don't do here. */
+  otherServices: "Other services",
   close: "Close",
   homeLink: `${site.name} home`,
   /** Screen readers hear this after a link to another site. */

@@ -1,6 +1,6 @@
 "use client"
 
-import { requestUrgent } from "@/app/actions/booking"
+import { useUrgentSend } from "@/components/booking/booking-context"
 import {
   PanelBody,
   PanelFooter,
@@ -9,11 +9,12 @@ import {
   type ModalParts,
 } from "@/components/booking/panel-parts"
 import { FormNotices } from "@/components/forms/form-notices"
-import { SelectField } from "@/components/forms/select-field"
+import { CityField } from "@/components/forms/city-field"
 import { TextField } from "@/components/forms/text-field"
-import { useFormAction } from "@/components/forms/use-form-action"
 import { Button } from "@/components/ui/button"
-import { booking, bookingModal as copy, cities, forms } from "@/content"
+import { booking, bookingModal as copy, forms } from "@/content"
+import { useEnquiryForm } from "@/hooks/use-enquiry-form"
+import { urgentFormSchema } from "@/lib/schemas/enquiry.schema"
 
 const { fields } = forms
 
@@ -35,9 +36,21 @@ export function UrgentForm({
   onBack?: () => void
   onClose: () => void
 }) {
-  const { state, onSubmit, isPending } = useFormAction(requestUrgent)
-  const errors = state.errors ?? {}
-  if (state.status === "sent") {
+  const { onSubmit, isPending, isSent, errors, formError } = useEnquiryForm(
+    urgentFormSchema,
+    ({ deadline, need, phone, city, ...values }) => ({
+      ...values,
+      service: forms.enquiry.urgentService,
+      message: need || forms.enquiry.urgentService,
+      extras: [
+        [forms.enquiry.neededBy, deadline],
+        [forms.enquiry.phone, phone],
+        [forms.enquiry.city, city],
+      ],
+    }),
+    useUrgentSend()
+  )
+  if (isSent) {
     return (
       <Received parts={parts} {...booking.urgentReceived} onClose={onClose} />
     )
@@ -48,12 +61,13 @@ export function UrgentForm({
         parts={parts}
         title={title}
         description={description}
-        onBack={onBack}
+        // Leaving mid-send would hide the outcome and invite a second one.
+        onBack={isPending ? undefined : onBack}
       />
       <form noValidate onSubmit={onSubmit} aria-label={copy.urgent.title}>
         <PanelBody className="relative flex flex-col gap-6">
           {notice}
-          <FormNotices state={state} />
+          <FormNotices error={formError} />
           <div className="grid gap-6 sm:grid-cols-2">
             <TextField
               name="firstName"
@@ -81,21 +95,20 @@ export function UrgentForm({
               autoComplete="email"
               error={errors.email}
             />
-            <SelectField
-              name="city"
-              label={fields.city}
-              placeholder={fields.cityPlaceholder}
-              defaultValue={city && cities.includes(city) ? city : ""}
-              error={errors.city}
-              options={cities.map((item) => ({ value: item, label: item }))}
-            />
+            <CityField defaultValue={city} error={errors.city} />
             <TextField
               name="deadline"
               label={fields.deadline}
               error={errors.deadline}
             />
           </div>
-          <TextField name="need" label={fields.need} isMultiline isOptional />
+          <TextField
+            name="need"
+            label={fields.need}
+            error={errors.message}
+            isMultiline
+            isOptional
+          />
           <p className="text-sm text-muted-foreground">{booking.privacyNote}</p>
         </PanelBody>
         <PanelFooter className="justify-end">

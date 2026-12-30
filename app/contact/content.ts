@@ -17,6 +17,7 @@ export const contactPage = {
     hoursLabel: "Hours",
     areaLabel: "Where we go",
     locationLabel: "Where we are",
+    addressLabel: "Address",
   },
   form: {
     title: "Send a message",

@@ -18,8 +18,12 @@ export const home = {
   },
   areas: {
     title: "When are we in your city?",
-    description:
-      "We visit each city on set days. Pick yours to see when we're next there.",
+    description: "Pick your city to see its open days and times.",
+    cityLabel: "Your city",
+    seeDays: (city: string) => `See open days in ${city}`,
+    elsewhere: "Somewhere else? Ask us",
+    /** Shown when the list of cities isn't available. */
+    noCities: "Call or message us, and we'll tell you when we're nearby.",
   },
   services: {
     title: "Our services",
@@ -36,7 +40,7 @@ export const home = {
       },
       {
         title: "Select your city",
-        description: "Each city has its own days, and we come to your address.",
+        description: "Pick where you are, and we come to your address.",
       },
       {
         title: "Choose a date and time",
@@ -46,7 +50,7 @@ export const home = {
       {
         title: "Send your request",
         description:
-          "Leave your name, phone and email. A person confirms the visit, price and travel fee.",
+          "Leave your details and check them. A person confirms the visit, price and travel fee.",
       },
     ],
   },
@@ -61,7 +65,7 @@ export const home = {
       {
         title: "Based in BC",
         description:
-          "Every city we serve has its own set days, so you know when we're nearby.",
+          "We plan our days city by city, so you can see when we're nearby.",
       },
       {
         title: "One visit, several needs",

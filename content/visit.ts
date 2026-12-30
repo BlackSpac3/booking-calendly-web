@@ -1,4 +1,4 @@
-/** How long a visit takes per person. The booking summary shows it once it's filled in. */
+/** How long a visit takes per person. Booking shows the backend's own length. */
 const visitLength = "[Visit length]"
 
 /** What to know before a visit. Shown on the home page and once a booking request is in. */

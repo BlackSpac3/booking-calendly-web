@@ -1,19 +1,34 @@
 "use client"
 
-import {
-  IconAlertCircle,
-  IconCircleCheck,
-  IconInfoCircle,
-} from "@tabler/icons-react"
+import { IconAlertCircle, IconCircleCheck } from "@tabler/icons-react"
 import { motion } from "motion/react"
+import type { ReactNode } from "react"
 
 import { EASE_ENTER } from "@/components/motion/reveal"
 import { Button } from "@/components/ui/button"
-import { forms, routes } from "@/content"
-import { HONEYPOT, type FormState } from "@/lib/forms"
+import { forms } from "@/content"
+import { bringIntoView } from "@/lib/bring-into-view"
+import { HONEYPOT } from "@/lib/spam"
 
-/** The hidden spam trap, plus the error summary when something is missing. */
-export function FormNotices({ state }: { state: FormState }) {
+/** Something went wrong. Scrolls into view, and screen readers say it. */
+export function ErrorNote({ children }: { children: ReactNode }) {
+  return (
+    <motion.p
+      ref={bringIntoView}
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: EASE_ENTER }}
+      role="alert"
+      className="flex scroll-my-28 gap-2 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive"
+    >
+      <IconAlertCircle aria-hidden className="size-5 shrink-0" />
+      {children}
+    </motion.p>
+  )
+}
+
+/** The hidden spam trap, plus what went wrong with the last try. */
+export function FormNotices({ error }: { error?: string }) {
   return (
     <>
       <div aria-hidden className="absolute -left-[9999px]">
@@ -22,37 +37,12 @@ export function FormNotices({ state }: { state: FormState }) {
           <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      {process.env.NODE_ENV === "development" && (
-        <p className="flex gap-2 rounded-2xl border border-dashed p-4 text-sm text-muted-foreground">
-          <IconInfoCircle aria-hidden className="size-5 shrink-0" />
-          <span>
-            {forms.mockNote}{" "}
-            <a
-              href={routes.admin}
-              className="font-medium text-foreground underline underline-offset-4"
-            >
-              {forms.mockAdminLink}
-            </a>
-          </span>
-        </p>
-      )}
-      {state.status === "error" && (
-        <motion.p
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25, ease: EASE_ENTER }}
-          role="alert"
-          className="flex gap-2 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive"
-        >
-          <IconAlertCircle aria-hidden className="size-5 shrink-0" />
-          {state.errors?.form ?? forms.errors.summary}
-        </motion.p>
-      )}
+      {error && <ErrorNote>{error}</ErrorNote>}
     </>
   )
 }
 
-/** Replaces a form once it's sent. */
+/** Replaces a form once it's sent. Scrolls into view, as the form was taller. */
 export function SentPanel({
   title,
   body,
@@ -64,11 +54,12 @@ export function SentPanel({
 }) {
   return (
     <motion.div
+      ref={bringIntoView}
       initial={{ opacity: 0, scale: 0.97, y: 8 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.4, ease: EASE_ENTER }}
       role="status"
-      className="flex flex-col items-start gap-4 rounded-3xl surface p-8 sm:p-10"
+      className="flex scroll-my-28 flex-col items-start gap-4 rounded-3xl surface p-8 sm:p-10"
     >
       <motion.span
         className="grid size-12 place-items-center rounded-full panel-gold"

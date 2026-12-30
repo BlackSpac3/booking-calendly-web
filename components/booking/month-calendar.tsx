@@ -1,7 +1,7 @@
 "use client"
 
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react"
-import { useId, useState } from "react"
+import { useId } from "react"
 
 import { Button } from "@/components/ui/button"
 import { bookingModal } from "@/content"
@@ -11,7 +11,7 @@ import {
   formatFullDate,
   formatMonth,
   monthDays,
-} from "@/lib/schedule"
+} from "@/lib/dates"
 
 const copy = bookingModal.calendar
 const cellClass =
@@ -22,19 +22,25 @@ const cellClass =
  * them; every other day is muted text that can't be reached.
  */
 export function MonthCalendar({
+  month,
+  firstMonth,
+  lastMonth,
+  onMonthChange,
   dates,
   value,
   onChange,
 }: {
-  /** Open days as YYYY-MM-DD, in order. Never empty. */
+  /** All three as YYYY-MM. */
+  month: string
+  firstMonth: string
+  lastMonth: string
+  onMonthChange: (month: string) => void
+  /** The month's open days as YYYY-MM-DD. Empty while they load. */
   dates: string[]
   value: string
   onChange: (date: string) => void
 }) {
   const id = useId()
-  const [month, setMonth] = useState((value || dates[0]).slice(0, 7))
-  const first = dates[0].slice(0, 7)
-  const last = dates[dates.length - 1].slice(0, 7)
   const { offset, days } = monthDays(month)
   return (
     <fieldset className="flex min-w-0 flex-col gap-3">
@@ -44,8 +50,8 @@ export function MonthCalendar({
           variant="ghost"
           size="icon"
           aria-label={copy.previous}
-          disabled={month <= first}
-          onClick={() => setMonth(addMonths(month, -1))}
+          disabled={month <= firstMonth}
+          onClick={() => onMonthChange(addMonths(month, -1))}
         >
           <IconChevronLeft className="size-5" />
         </Button>
@@ -56,8 +62,8 @@ export function MonthCalendar({
           variant="ghost"
           size="icon"
           aria-label={copy.next}
-          disabled={month >= last}
-          onClick={() => setMonth(addMonths(month, 1))}
+          disabled={month >= lastMonth}
+          onClick={() => onMonthChange(addMonths(month, 1))}
         >
           <IconChevronRight className="size-5" />
         </Button>

@@ -1,18 +1,19 @@
 /** Labels, hints and messages shared by every form. */
 export const forms = {
   fields: {
+    legalName: "Full legal name",
+    legalNameHint: "As it appears on your ID",
+    preferredName: "Name we should use",
+    visitAddress: "Visit address",
+    visitAddressHint: "Unit, street and city",
     firstName: "First name",
     lastName: "Last name",
     phone: "Phone",
     email: "Email",
     city: "City",
     cityPlaceholder: "Choose a city",
-    service: "Service",
-    partySize: "Number of people",
-    address: "Address or area",
-    date: "Day and time",
     notes: "Anything we should know?",
-    notesHint: "Your address, how many people, who asked for the check.",
+    notesHint: "Who asked for the check, parking, or which door to use.",
     deadline: "What's your deadline?",
     need: "What do you need?",
     message: "Message",
@@ -23,15 +24,22 @@ export const forms = {
   errors: {
     required: "Fill this in.",
     email: "Enter an email address like name@example.com.",
-    phone: "Enter a phone number with at least 10 digits.",
-    summary: "Some details are missing. Check the fields marked below.",
+    phone: "Enter a phone number like 604 555 0101.",
+    tooLong: "This is too long. Shorten it a little.",
+    summary: "Some details need fixing. Check the fields marked below.",
+    busy: "Too many tries just now. Wait a minute, then send again.",
+    unsure:
+      "We couldn't tell if that was sent. You can send it again, or call us.",
   },
   sending: "Sending…",
-  /** Shown in development only, while forms use the mock store. */
-  mockNote:
-    "Mock mode: requests are saved on this computer and the emails appear on the admin page. Nothing is really sent.",
-  mockAdminLink: "Open admin",
   sendAnother: "Send another",
+  /** How answers are labelled in the emails Doorzy gets. */
+  enquiry: {
+    urgentService: "Urgent request",
+    neededBy: "Needed by",
+    phone: "Phone",
+    city: "City",
+  },
 }
 
 /** Topics on the contact form. Service ids come from `services`. */

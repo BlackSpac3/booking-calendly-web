@@ -1,44 +1,35 @@
 "use client"
 
-import {
-  IconArrowRight,
-  IconCalendarEvent,
-  IconPhone,
-} from "@tabler/icons-react"
-import { useId, useState } from "react"
+import { useEffect, useEffectEvent, useState } from "react"
 
-import { requestVisit } from "@/app/actions/booking"
-import { MonthCalendar } from "@/components/booking/month-calendar"
+import { useSend } from "@/components/booking/booking-context"
+import { DetailsStep } from "@/components/booking/details-step"
 import {
   PanelBody,
   PanelChoice,
-  PanelFooter,
   PanelHeader,
   panelLinkClass,
-  Received,
   type ModalParts,
+  type Notice,
 } from "@/components/booking/panel-parts"
+import { ReviewStep } from "@/components/booking/review-step"
 import { ServiceStep } from "@/components/booking/service-step"
-import { FormNotices } from "@/components/forms/form-notices"
-import { TextField } from "@/components/forms/text-field"
-import { useFormAction } from "@/components/forms/use-form-action"
-import { Swap } from "@/components/motion/swap"
-import { ButtonLink } from "@/components/site/button-link"
-import { SiteLink } from "@/components/site/site-link"
-import { Button } from "@/components/ui/button"
 import {
-  actions,
-  booking,
-  bookingModal as copy,
-  contact,
-  findService,
-  forms,
-  isPlaceholder,
-  pricing,
-  routes,
-  serviceAreas,
-  visit as visitInfo,
-} from "@/content"
+  TimeStep,
+  bookingMonths,
+  type TimeChoice,
+  type TimeProblem,
+} from "@/components/booking/time-step"
+import { SiteLink } from "@/components/site/site-link"
+import { bookingModal as copy, forms, routes } from "@/content"
+import { useCooldown } from "@/hooks/use-cooldown"
+import { getFieldErrors } from "@/lib/api/api-error"
+import { nextMove } from "@/lib/api/next-move"
+import type {
+  ReviewData,
+  VisitDetails,
+} from "@/lib/api/routes/bookings/booking-routes.types"
+import type { SiteDetails } from "@/lib/api/site-details"
 import type { BookingRequest } from "@/lib/booking-request"
 import {
   BOOKING_STEPS,
@@ -46,115 +37,247 @@ import {
   previousStep,
   type BookingStep,
 } from "@/lib/booking-steps"
-import { initialFormState } from "@/lib/forms"
+import { isRealDate } from "@/lib/dates"
+import type { DetailsInput } from "@/lib/schemas/visit-details.schema"
+import { formatSlot, toPeople } from "@/lib/slots"
 import {
-  findArea,
-  formatDate,
-  formatTime,
-  formatVisit,
-  listDays,
-  slotKey,
-  type CityAvailability,
-} from "@/lib/schedule"
+  detailProblems,
+  splitFieldErrors,
+  toDetailsInput,
+  toReviewInput,
+  type DetailsField,
+} from "@/lib/visit-details"
+import { useReviewBookingMutation } from "@/queries/bookings/use-booking-mutations"
+import { useForgetAvailability } from "@/queries/bookings/use-booking-queries"
 
-const { fields } = forms
-
-/** What the visit costs and how long it takes: the facts we have, then what we'll confirm. */
-function visitFacts(price: string | undefined) {
-  const { travelFee } = pricing
-  const { perPerson } = visitInfo.length
-  const hasPrice = price !== undefined && !isPlaceholder(price)
-  const hasTravelFee = !isPlaceholder(travelFee)
-  return [
-    hasPrice && copy.price(price),
-    hasTravelFee && copy.travelFee(travelFee),
-    !isPlaceholder(perPerson) && copy.duration(perPerson),
-    !hasPrice && !hasTravelFee && copy.costLater,
-    !hasPrice && hasTravelFee && copy.priceLater,
-    hasPrice && !hasTravelFee && copy.travelFeeLater,
-  ].filter((fact) => fact !== false)
+/** Opens on a linked day's month if it can be booked, or on this month. */
+function toTimeChoice(
+  date: string | undefined,
+  businessTimezone: string
+): TimeChoice {
+  const { today, firstMonth, lastMonth } = bookingMonths(businessTimezone)
+  const month = date?.slice(0, 7) ?? ""
+  const canBook =
+    date !== undefined &&
+    isRealDate(date) &&
+    date >= today &&
+    month <= lastMonth
+  return {
+    people: "1",
+    viewerTimezone: "",
+    month: canBook ? month : firstMonth,
+    date: canBook ? date : "",
+    slot: null,
+  }
 }
 
-/** Service, city, day and time, then details. Going back keeps what was filled in. */
+/** The time picked for a request that's being looked at again. */
+const sentTimeChoice = ({ details, slot }: ReviewData): TimeChoice => ({
+  people: String(details.people),
+  viewerTimezone: details.viewer_timezone ?? "",
+  month: slot.service_start.slice(0, 7),
+  date: slot.service_start.slice(0, 10),
+  slot,
+})
+
+type DetailErrors = Partial<Record<DetailsField, string>>
+
+/**
+ * Services, city, day and time, details, then a last look. Going back keeps
+ * what was filled in. Opens on the last look when a request is on its way or
+ * may have arrived.
+ */
 export function VisitFlow({
   parts,
-  cities,
+  site,
+  businessTimezone,
   request,
-  onReload,
   onUrgent,
+  onPaused,
+  onRestart,
   onClose,
 }: {
   parts: ModalParts
-  cities: CityAvailability[]
+  site: SiteDetails
+  businessTimezone: string
   request: BookingRequest
-  onReload: () => void
   onUrgent: () => void
+  onPaused: () => void
+  /** Forgets everything here and starts over. */
+  onRestart: () => void
   onClose: () => void
 }) {
-  const id = useId()
-  const [city, setCity] = useState(findArea(request.city, cities)?.city ?? "")
-  // null until one is picked, "" for "not sure". A link's service only counts
-  // if it can be booked online.
-  const [service, setService] = useState<string | null>(() => {
-    const linked = findService(request.service)
-    return linked?.isBookable ? linked.id : null
-  })
-  const [step, setStep] = useState<BookingStep>(
-    firstStep({ service: service !== null, city: Boolean(city) })
+  const send = useSend()
+  const sent = send.attempt?.review
+  const [serviceIds, setServiceIds] = useState(
+    () =>
+      sent?.details.service_ids ??
+      site.services
+        .filter(({ siteId, canBook }) => canBook && siteId === request.service)
+        .map(({ id }) => id)
   )
-  const [pickedDate, setPickedDate] = useState(request.date ?? "")
-  const [pickedTime, setPickedTime] = useState("")
-  const [sentSlot, setSentSlot] = useState("")
-  const { state, onSubmit, isPending } = useFormAction(requestVisit)
-  const errors = state.errors ?? {}
+  const [cityId, setCityId] = useState(
+    sent?.details.city_id ??
+      site.cities.find(({ name }) => name === request.city)?.id
+  )
+  const [time, setTime] = useState(() =>
+    sent ? sentTimeChoice(sent) : toTimeChoice(request.date, businessTimezone)
+  )
+  const [problem, setProblem] = useState<TimeProblem>()
+  const [review, setReview] = useState(sent ?? null)
+  const [step, setStep] = useState<BookingStep>(
+    sent
+      ? "review"
+      : firstStep({
+          service: serviceIds.length > 0,
+          city: cityId !== undefined,
+        })
+  )
+  const [defaults] = useState(() => sent && toDetailsInput(sent.details))
+  const [errors, setErrors] = useState<DetailErrors>({})
+  const [notice, setNotice] = useState<Notice>()
+  const [isWaiting, startWaiting] = useCooldown()
+  const check = useReviewBookingMutation()
+  const forgetAvailability = useForgetAvailability()
 
-  // Checked against the latest open days, which can change while this is open.
-  const area = findArea(city, cities)
-  const day = area?.days.find((item) => item.date === pickedDate)
-  const date = day?.date ?? ""
-  const time = day?.times.includes(pickedTime) ? pickedTime : ""
-  const visit = date && time ? formatVisit(date, time) : ""
+  const city = site.cities.find(({ id }) => id === cityId)
+  const services = site.services.filter(({ id }) => serviceIds.includes(id))
 
-  const chosen = findService(service ?? undefined)
-  const summary = [chosen?.name, visit, city].filter(Boolean).join(", ")
-
-  const pickService = (next: string) => {
-    setService(next)
-    setStep(firstStep({ service: true, city: Boolean(city) }))
+  const changeTime = (changes: Partial<TimeChoice>) => {
+    setTime((current) => ({ ...current, ...changes }))
+    setProblem(undefined)
   }
-  const pickCity = (next: string) => {
-    if (next !== city) {
-      setCity(next)
-      setPickedDate("")
-      setPickedTime("")
+  const reportProblem = (next: TimeProblem) => {
+    changeTime(
+      next === "slot-taken"
+        ? { slot: null }
+        : { slot: null, viewerTimezone: "" }
+    )
+    setProblem(next)
+  }
+  const pickServices = (next: number[]) => {
+    setServiceIds(next)
+    changeTime({ slot: null })
+  }
+  const pickCity = (next: number) => {
+    if (next !== cityId) {
+      setCityId(next)
+      changeTime({ slot: null, date: "" })
     }
     setStep("time")
   }
-  const pickDate = (next: string) => {
-    setPickedDate(next)
-    setPickedTime("")
-  }
-  const back = previousStep(step)
-  const goBack = () => {
-    // The day may be full by now, so show the latest ones.
-    if (step === "details" && errors.time) onReload()
-    if (back) setStep(back)
+
+  const showDetails = (nextNotice?: Notice, nextErrors: DetailErrors = {}) => {
+    setReview(null)
+    setNotice(nextNotice)
+    setErrors(nextErrors)
+    setStep("details")
   }
 
-  if (state.status === "sent") {
-    return (
-      <Received
-        parts={parts}
-        {...booking.received}
-        summary={summary}
-        onClose={onClose}
-      />
+  const startReview = (details: VisitDetails) =>
+    check.mutate(details, {
+      onSuccess: (next) => {
+        setReview(next)
+        setErrors({})
+        setStep("review")
+      },
+      onError: (error) => handleFailure(error, "review"),
+    })
+
+  /** Does what the failure calls for. The API guide's section 07. */
+  const handleFailure = (error: unknown, stage: "review" | "submit") => {
+    const move = nextMove(error, stage)
+    if (move === "closed") return onPaused()
+    if (move === "pick-time") {
+      forgetAvailability()
+      showDetails()
+      reportProblem("slot-taken")
+      return setStep("time")
+    }
+    if (move === "review-again" && stage === "submit" && review) {
+      setNotice({ message: copy.review.changed })
+      return startReview(review.details)
+    }
+    if (move === "fix-fields") {
+      const { byField, other } = splitFieldErrors(getFieldErrors(error))
+      const hasMarked = Object.keys(byField).length > 0
+      const message = [hasMarked && forms.errors.summary, ...other]
+        .filter(Boolean)
+        .join(" ")
+      return showDetails({ message: message || copy.review.retry }, byField)
+    }
+    if (move === "call-us") {
+      return showDetails({ message: copy.review.callUs, canCall: true })
+    }
+    if (move === "wait") startWaiting()
+    showDetails({
+      message: move === "wait" ? forms.errors.busy : copy.review.retry,
+    })
+  }
+
+  // The send lives above the modal, so its outcome may already be known when
+  // this opens. Unknown outcomes stay on the review, to be sent again.
+  const settleSend = useEffectEvent(() => {
+    if (!send.error || send.advice.length > 0) return
+    send.clear()
+    handleFailure(send.error, "submit")
+  })
+  useEffect(() => settleSend(), [send.error])
+
+  const { isUnsure, advice } = send
+  const canCall = advice.includes("call")
+  const sendMessage = [
+    (send.isWaiting || advice.includes("wait")) && forms.errors.busy,
+    advice.includes("send-again") && copy.review.unsure,
+    canCall && copy.review.stillUnsure,
+  ]
+    .filter(Boolean)
+    .join(" ")
+
+  const submitDetails = (input: DetailsInput) => {
+    if (!city || !time.slot) return
+    const problems = Object.entries(detailProblems(input))
+    if (problems.length > 0) {
+      setNotice({ message: forms.errors.summary })
+      setErrors(
+        Object.fromEntries(
+          problems.map(([field, name]) => [field, forms.errors[name]])
+        )
+      )
+      return
+    }
+    setNotice(undefined)
+    setErrors({})
+    startReview(
+      toReviewInput(input, {
+        cityId: city.id,
+        serviceIds,
+        people: toPeople(time.people) ?? 1,
+        startUtc: time.slot.start_utc,
+        viewerTimezone: time.viewerTimezone,
+      })
     )
   }
 
+  const back = previousStep(step)
+  const goBack = () => {
+    // An answer to a review that's been left behind mustn't move the screen.
+    check.reset()
+    if (step === "review") {
+      send.clear()
+      return showDetails()
+    }
+    setNotice(undefined)
+    if (back) setStep(back)
+  }
+  // Once sent, a request can only be sent again or left behind on purpose.
+  const isLocked = send.isPending || isUnsure
+
   const { title, description } = copy.steps[step]
-  // "That time was taken" stops applying once another time is picked.
-  const isStaleError = errors.time && sentSlot !== slotKey(date, time)
+  const intro =
+    typeof description === "function"
+      ? description(city?.name ?? "")
+      : description
 
   return (
     <>
@@ -162,19 +285,22 @@ export function VisitFlow({
         parts={parts}
         title={title}
         description={
-          typeof description === "function" ? description(city) : description
+          // "The time isn't held" may not be true any more.
+          isUnsure ? undefined : intro
         }
         progress={copy.progress(
           BOOKING_STEPS.indexOf(step) + 1,
           BOOKING_STEPS.length
         )}
-        onBack={back && goBack}
+        onBack={back && !isLocked ? goBack : undefined}
       />
 
       {step === "service" && (
         <ServiceStep
-          value={service}
-          onPick={pickService}
+          site={site}
+          value={serviceIds}
+          onChange={pickServices}
+          onNext={() => setStep(city ? "time" : "city")}
           onUrgent={onUrgent}
           onClose={onClose}
         />
@@ -183,13 +309,12 @@ export function VisitFlow({
       {step === "city" && (
         <PanelBody className="flex flex-col gap-5 motion-safe:animate-rise">
           <ul className="grid gap-3 sm:grid-cols-2">
-            {cities.map((item) => (
-              <li key={item.city}>
+            {site.cities.map((item) => (
+              <li key={item.id}>
                 <PanelChoice
-                  title={item.city}
-                  detail={listDays(item.weekdays)}
-                  isCurrent={item.city === city}
-                  onClick={() => pickCity(item.city)}
+                  title={item.name}
+                  isCurrent={item.id === cityId}
+                  onClick={() => pickCity(item.id)}
                 />
               </li>
             ))}
@@ -204,163 +329,54 @@ export function VisitFlow({
         </PanelBody>
       )}
 
-      {step === "time" && area && area.days.length === 0 && (
-        <PanelBody className="flex flex-col items-start gap-5">
-          <p className="text-muted-foreground">{copy.noDays}</p>
-          <ButtonLink href={contact.phone.href} variant="outline" size="lg">
-            <IconPhone className="size-4" />
-            {actions.callNumber}
-          </ButtonLink>
-        </PanelBody>
+      {step === "time" && city && (
+        <TimeStep
+          cityId={city.id}
+          serviceIds={serviceIds}
+          businessTimezone={businessTimezone}
+          value={time}
+          problem={problem}
+          onChange={changeTime}
+          onProblem={reportProblem}
+          onPaused={onPaused}
+          onNext={() => setStep("details")}
+        />
       )}
 
-      {step === "time" && area && area.days.length > 0 && (
-        <>
-          <PanelBody className="grid gap-6 motion-safe:animate-rise md:grid-cols-[1.15fr_1fr] md:gap-8">
-            <MonthCalendar
-              key={city}
-              dates={area.days.map((item) => item.date)}
-              value={date}
-              onChange={pickDate}
-            />
-            <fieldset
-              aria-live="polite"
-              className="min-w-0 border-t pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-8"
-            >
-              <legend className="sr-only">{copy.times.title}</legend>
-              <p aria-hidden className="font-medium md:pt-2">
-                {copy.times.title}
-              </p>
-              <Swap swapKey={date} className="flex flex-col gap-4 pt-1">
-                <p className="text-sm text-muted-foreground">
-                  {day ? formatDate(day.date) : copy.times.pickDay}
-                </p>
-                {day && (
-                  <div className="grid grid-cols-3 gap-2 md:grid-cols-2">
-                    {day.times.map((item) => (
-                      <label
-                        key={item}
-                        className="relative cursor-pointer rounded-xl border px-2 py-2.5 text-center text-sm font-medium whitespace-nowrap transition-colors duration-150 hover:border-foreground/30 has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-popover"
-                      >
-                        <input
-                          type="radio"
-                          name={`${id}time`}
-                          value={item}
-                          checked={item === time}
-                          onChange={() => setPickedTime(item)}
-                          className="sr-only"
-                        />
-                        {formatTime(item)}
-                      </label>
-                    ))}
-                  </div>
-                )}
-              </Swap>
-            </fieldset>
-            {serviceAreas.isSample && (
-              <p className="text-sm text-muted-foreground md:col-span-2">
-                {serviceAreas.sampleNote}
-              </p>
-            )}
-          </PanelBody>
-          <PanelFooter>
-            <p aria-live="polite" className="text-sm font-medium">
-              {visit}
-            </p>
-            <Button
-              size="lg"
-              disabled={!visit}
-              onClick={() => setStep("details")}
-              className="shrink-0"
-            >
-              {copy.next}
-              <IconArrowRight data-icon="inline-end" className="size-4" />
-            </Button>
-          </PanelFooter>
-        </>
-      )}
+      <DetailsStep
+        isHidden={step !== "details"}
+        summary={[
+          ...services.map(({ name }) => name),
+          time.slot && formatSlot(time.slot, "service"),
+          city?.name,
+        ]
+          .filter(Boolean)
+          .join(", ")}
+        services={services}
+        defaults={defaults}
+        errors={errors}
+        notice={notice}
+        isChecking={check.isPending}
+        isWaiting={isWaiting}
+        onChangeTime={goBack}
+        onSubmit={submitDetails}
+      />
 
-      {/* Stays in the page on other steps, so typed details survive going back. */}
-      <form
-        hidden={step !== "details"}
-        noValidate
-        aria-label={copy.steps.details.title}
-        onSubmit={(event) => {
-          setSentSlot(slotKey(date, time))
-          onSubmit(event)
-        }}
-        className="motion-safe:animate-rise"
-      >
-        <input type="hidden" name="service" value={service ?? ""} />
-        <input type="hidden" name="city" value={city} />
-        <input type="hidden" name="date" value={date} />
-        <input type="hidden" name="time" value={time} />
-        <PanelBody className="relative flex flex-col gap-6">
-          <div className="flex items-center justify-between gap-4 rounded-2xl bg-tint px-4 py-3 ring-1 ring-tint-border">
-            <div className="flex items-center gap-3 text-sm">
-              <IconCalendarEvent
-                aria-hidden
-                className="size-5 shrink-0 text-brand"
-              />
-              <div className="flex flex-col gap-0.5">
-                <p className="font-medium">{summary}</p>
-                {visitFacts(chosen?.price).map((fact) => (
-                  <p key={fact} className="text-muted-foreground">
-                    {fact}
-                  </p>
-                ))}
-              </div>
-            </div>
-            <Button variant="link" className="h-auto px-0" onClick={goBack}>
-              {copy.change}
-            </Button>
-          </div>
-          <FormNotices state={isStaleError ? initialFormState : state} />
-          <div className="grid gap-6 sm:grid-cols-2">
-            <TextField
-              name="firstName"
-              label={fields.firstName}
-              autoComplete="given-name"
-              error={errors.firstName}
-            />
-            <TextField
-              name="lastName"
-              label={fields.lastName}
-              autoComplete="family-name"
-              error={errors.lastName}
-            />
-            <TextField
-              name="phone"
-              type="tel"
-              label={fields.phone}
-              autoComplete="tel"
-              error={errors.phone}
-            />
-            <TextField
-              name="email"
-              type="email"
-              label={fields.email}
-              autoComplete="email"
-              error={errors.email}
-            />
-          </div>
-          <TextField
-            name="notes"
-            label={fields.notes}
-            hint={fields.notesHint}
-            isMultiline
-            isOptional
-          />
-          <p className="text-sm text-muted-foreground">
-            {booking.payment} {booking.privacyNote}
-          </p>
-        </PanelBody>
-        <PanelFooter className="justify-end">
-          <Button type="submit" size="lg" disabled={isPending}>
-            {isPending ? forms.sending : copy.submit}
-          </Button>
-        </PanelFooter>
-      </form>
+      {step === "review" && review && (
+        <ReviewStep
+          review={review}
+          site={site}
+          notice={sendMessage ? { message: sendMessage, canCall } : notice}
+          isChecking={check.isPending}
+          onChange={goBack}
+          onRestart={() => {
+            send.clear()
+            // The first request may hold a time now.
+            forgetAvailability()
+            onRestart()
+          }}
+        />
+      )}
     </>
   )
 }

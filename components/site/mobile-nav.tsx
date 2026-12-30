@@ -13,11 +13,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { actions, mainNav, otherServices, routes } from "@/content"
+import { actions, routes } from "@/content"
+import { useMainNav, useSiteDetails } from "@/hooks/use-site-details"
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false)
   const close = () => setIsOpen(false)
+  const mainNav = useMainNav()
+  const { otherServicesUrl } = useSiteDetails()
   return (
     // "trap-focus" skips the page scroll lock, which would cancel the jump to
     // a section when a menu link is tapped.
@@ -51,16 +54,18 @@ export function MobileNav() {
               {item.label}
             </ButtonLink>
           ))}
-          <ButtonLink
-            href={otherServices.href}
-            variant="ghost"
-            onClick={close}
-            className="h-16 justify-start rounded-none border-b-border px-0 text-lg"
-          >
-            {otherServices.label}
-            <IconArrowUpRight aria-hidden className="size-4.5" />
-            <span className="sr-only">{actions.newTab}</span>
-          </ButtonLink>
+          {otherServicesUrl && (
+            <ButtonLink
+              href={otherServicesUrl}
+              variant="ghost"
+              onClick={close}
+              className="h-16 justify-start rounded-none border-b-border px-0 text-lg"
+            >
+              {actions.otherServices}
+              <IconArrowUpRight aria-hidden className="size-4.5" />
+              <span className="sr-only">{actions.newTab}</span>
+            </ButtonLink>
+          )}
         </nav>
         <div className="flex justify-center px-5 py-8">
           <ButtonLink

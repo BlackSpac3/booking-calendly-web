@@ -7,15 +7,15 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { ClosingCta } from "@/components/sections/closing-cta"
 import { FaqList } from "@/components/sections/faq-list"
 import { PageHeader } from "@/components/sections/page-header"
+import { BulletList } from "@/components/sections/bullet-list"
 import { ButtonLink } from "@/components/site/button-link"
-import { SiteLink } from "@/components/site/site-link"
 import {
-  cityList,
-  routes,
-  serviceAction,
-  servicePage,
-  servicePages,
-} from "@/content"
+  CityList,
+  ServiceButton,
+  ServiceSteps,
+} from "@/components/site/live-details"
+import { SiteLink } from "@/components/site/site-link"
+import { routes, servicePage, servicePages } from "@/content"
 import { pageMetadata } from "@/lib/metadata"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -43,12 +43,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const service = await getService(params)
   const lists = [
-    { title: copy.usesTitle, items: service.details.uses },
-    { title: copy.prepareTitle, items: service.details.prepare },
-    { title: copy.notesTitle, items: service.details.notes },
+    {
+      title: copy.usesTitle,
+      list: <BulletList items={service.details.uses} />,
+    },
+    {
+      title: copy.prepareTitle,
+      list: <BulletList items={service.details.prepare} />,
+    },
+    {
+      title: copy.notesTitle,
+      list: <BulletList items={service.details.notes} />,
+    },
     {
       title: copy.booking.title,
-      items: service.isBookable ? copy.booking.bookable : copy.booking.arranged,
+      list: (
+        <ServiceSteps
+          serviceId={service.id}
+          bookable={copy.booking.bookable}
+          arranged={copy.booking.arranged}
+        />
+      ),
     },
   ]
   return (
@@ -57,9 +72,7 @@ export default async function ServicePage({ params }: Props) {
         title={service.page.title}
         description={service.details.intro}
       >
-        <ButtonLink href={serviceAction(service)} size="xl" className="mt-4">
-          {service.action}
-        </ButtonLink>
+        <ServiceButton serviceId={service.id} size="xl" className="mt-4" />
         <p className="mt-4 text-muted-foreground">
           {copy.priceLabel}{" "}
           <span className="font-medium text-foreground">{service.price}</span>
@@ -75,24 +88,14 @@ export default async function ServicePage({ params }: Props) {
           {copy.back}
         </SiteLink>
         <RevealGroup className="grid gap-4 md:grid-cols-2">
-          {lists.map(({ title, items }) => (
+          {lists.map(({ title, list }) => (
             <RevealItem
               as="section"
               key={title}
               className="flex flex-col gap-5 rounded-3xl surface p-7 sm:p-9"
             >
               <h2 className="text-xl font-medium tracking-tight">{title}</h2>
-              <ul className="flex flex-col gap-3 leading-relaxed text-muted-foreground">
-                {items.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      aria-hidden
-                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              {list}
             </RevealItem>
           ))}
         </RevealGroup>
@@ -106,7 +109,7 @@ export default async function ServicePage({ params }: Props) {
               {copy.areas.title}
             </h2>
             <p className="max-w-[60ch] leading-relaxed text-muted-foreground">
-              {copy.areas.description(cityList)}
+              {copy.areas.description} <CityList />.
             </p>
           </div>
           <ButtonLink

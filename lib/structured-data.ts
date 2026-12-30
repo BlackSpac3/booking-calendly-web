@@ -1,11 +1,4 @@
-import {
-  cities,
-  contact,
-  isPlaceholder,
-  servicePage,
-  services,
-  site,
-} from "@/content"
+import { contact, isPlaceholder, servicePage, services, site } from "@/content"
 import { absoluteUrl, siteUrl } from "@/lib/site-url"
 
 /**
@@ -31,10 +24,11 @@ export function businessJsonLd() {
       addressRegion: site.base,
       addressCountry: "CA",
     },
-    // "Surrey and Cloverdale" is two places.
-    areaServed: cities
-      .flatMap((city) => city.split(" and "))
-      .map((city) => ({ "@type": "City", name: city })),
+    // Search engines read this before the backend's list of cities loads.
+    areaServed: [
+      { "@type": "City", name: site.mainCity },
+      { "@type": "AdministrativeArea", name: site.region },
+    ],
     parentOrganization: { "@type": "Organization", ...site.parentCompany },
     hasOfferCatalog: {
       "@type": "OfferCatalog",

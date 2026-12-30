@@ -1,4 +1,3 @@
-import { IconArrowUpRight } from "@tabler/icons-react"
 import type { Metadata } from "next"
 
 import { servicesPage as page } from "@/app/services/content"
@@ -8,15 +7,8 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { PageHeader } from "@/components/sections/page-header"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { ServiceCard } from "@/components/services/service-card"
-import { ButtonLink } from "@/components/site/button-link"
-import {
-  actions,
-  otherServices,
-  pricing,
-  routes,
-  servicePages,
-  services,
-} from "@/content"
+import { OtherServices } from "@/components/services/other-services"
+import { pricing, routes, servicePages, services } from "@/content"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
@@ -50,30 +42,7 @@ export default function ServicesPage() {
           ))}
         </RevealGroup>
 
-        <Reveal
-          as="section"
-          aria-labelledby="other-title"
-          className="flex flex-col items-start gap-6 rounded-3xl surface p-7 sm:p-10 md:flex-row md:items-center md:justify-between"
-        >
-          <div className="flex max-w-xl flex-col gap-2">
-            <h2 id="other-title" className="text-xl font-medium tracking-tight">
-              {page.other.title}
-            </h2>
-            <p className="leading-relaxed text-muted-foreground">
-              {page.other.description}
-            </p>
-          </div>
-          <ButtonLink
-            href={otherServices.href}
-            variant="outline"
-            size="lg"
-            className="shrink-0"
-          >
-            {otherServices.label}
-            <IconArrowUpRight aria-hidden className="size-4" />
-            <span className="sr-only">{actions.newTab}</span>
-          </ButtonLink>
-        </Reveal>
+        <OtherServices {...page.other} />
       </div>
 
       <section
