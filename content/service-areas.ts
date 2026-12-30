@@ -24,8 +24,6 @@ export const serviceAreas = {
   closedDays: ["12-25", "01-01"],
   /** Minutes kept for each visit. TODO(client): the real visit length. */
   slotMinutes: 60,
-  /** How far ahead people can book, in days. */
-  bookingWindowDays: 90,
   /** Starting values. The admin page edits a live copy. */
   areas: [
     { city: "Langley", weekdays: [1, 3], isFixed: true, ...sampleHours },

@@ -7,12 +7,31 @@ const encoder = new TextEncoder()
 /** Some of the API's limits count UTF-8 bytes, where "é" is two. */
 export const byteLength = (text: string) => encoder.encode(text).length
 
+/** Text on one line, without tabs and other characters nobody can see. */
+export const cleanLine = (text: string) =>
+  text.replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ").trim()
+
+/** Counts characters, so an emoji or an accented letter is one. */
+const isWithin = (maxLength: number) => (text: string) =>
+  [...text].length <= maxLength
+
+export const optionalLine = (maxLength = Infinity) =>
+  z.string().overwrite(cleanLine).refine(isWithin(maxLength), "tooLong")
+
+export const requiredLine = (maxLength = Infinity) =>
+  z
+    .string()
+    .overwrite(cleanLine)
+    .min(1, "required")
+    .refine(isWithin(maxLength), "tooLong")
+
+/** Text that can have several lines. */
 export const optionalText = () => z.string().trim()
 
 export const requiredText = () => z.string().trim().min(1, "required")
 
 export const requiredEmail = (maxBytes: number) =>
-  requiredText()
+  requiredLine()
     .regex(/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/, "email")
     .refine((email) => byteLength(email) <= maxBytes, "email")
 
@@ -27,10 +46,10 @@ const isPhone = (phone: string) => {
   )
 }
 
-export const requiredPhone = () => requiredText().refine(isPhone, "phone")
+export const requiredPhone = () => requiredLine().refine(isPhone, "phone")
 
 export const optionalPhone = () =>
-  optionalText().refine((phone) => !phone || isPhone(phone), "phone")
+  optionalLine().refine((phone) => !phone || isPhone(phone), "phone")
 
 /** The first problem with each field, by field name. */
 export function toProblems<TField extends string = string>(

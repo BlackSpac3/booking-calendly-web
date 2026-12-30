@@ -1,5 +1,7 @@
-/** Every message the booking flow shows. */
+/** How booking works, and the messages it shows. */
 export const booking = {
+  /** How far ahead people can look for a time, in days. */
+  windowDays: 90,
   isOpen: true,
   pausedMessage:
     "Online booking is paused right now. Urgent requests are still answered.",

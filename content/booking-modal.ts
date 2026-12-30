@@ -18,6 +18,10 @@ export const bookingModal = {
       description:
         "This is a request. We'll contact you to confirm the visit before it's booked.",
     },
+    review: {
+      title: "Check your request",
+      description: "The time isn't held until you send this.",
+    },
   },
   progress: (step: number, total: number) => `Step ${step} of ${total}`,
   back: "Back",

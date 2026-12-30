@@ -1,5 +1,11 @@
 /** The booking modal's screens, in order. */
-export const BOOKING_STEPS = ["service", "city", "time", "details"] as const
+export const BOOKING_STEPS = [
+  "service",
+  "city",
+  "time",
+  "details",
+  "review",
+] as const
 export type BookingStep = (typeof BOOKING_STEPS)[number]
 
 /** The first step whose answer isn't known yet. */

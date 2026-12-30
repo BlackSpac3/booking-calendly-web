@@ -11,6 +11,7 @@ test("starts at the first unanswered step", () => {
 })
 
 test("goes back one step at a time", () => {
+  assert.equal(previousStep("review"), "details")
   assert.equal(previousStep("details"), "time")
   assert.equal(previousStep("time"), "city")
   assert.equal(previousStep("city"), "service")

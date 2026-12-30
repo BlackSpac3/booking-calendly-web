@@ -3,9 +3,11 @@ import { z } from "zod"
 import type { Enquiry } from "../api/routes/enquiries/enquiry-routes.types.ts"
 import {
   byteLength,
+  optionalLine,
   optionalPhone,
   optionalText,
   requiredEmail,
+  requiredLine,
   requiredPhone,
   requiredText,
 } from "./rules.ts"
@@ -23,22 +25,22 @@ export const enquirySchema: z.ZodType<Enquiry> = z.object({
 
 /** The contact form. Its lengths are checked on the finished enquiry. */
 export const contactFormSchema = z.object({
-  firstName: requiredText(),
-  lastName: optionalText(),
+  firstName: requiredLine(),
+  lastName: optionalLine(),
   email: requiredEmail(150),
   phone: optionalPhone(),
-  topic: optionalText(),
-  city: optionalText(),
+  topic: optionalLine(),
+  city: optionalLine(),
   message: requiredText(),
 })
 
 /** The urgent request form. */
 export const urgentFormSchema = z.object({
-  firstName: requiredText(),
-  lastName: requiredText(),
+  firstName: requiredLine(),
+  lastName: requiredLine(),
   email: requiredEmail(150),
   phone: requiredPhone(),
-  city: requiredText(),
-  deadline: requiredText(),
+  city: requiredLine(),
+  deadline: requiredLine(),
   need: optionalText(),
 })
