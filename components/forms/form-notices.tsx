@@ -42,7 +42,7 @@ export function FormNotices({ error }: { error?: string }) {
   )
 }
 
-/** Replaces a form once it's sent. */
+/** Replaces a form once it's sent. Scrolls into view, as the form was taller. */
 export function SentPanel({
   title,
   body,
@@ -54,11 +54,12 @@ export function SentPanel({
 }) {
   return (
     <motion.div
+      ref={bringIntoView}
       initial={{ opacity: 0, scale: 0.97, y: 8 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.4, ease: EASE_ENTER }}
       role="status"
-      className="flex flex-col items-start gap-4 rounded-3xl surface p-8 sm:p-10"
+      className="flex scroll-my-28 flex-col items-start gap-4 rounded-3xl surface p-8 sm:p-10"
     >
       <motion.span
         className="grid size-12 place-items-center rounded-full panel-gold"
