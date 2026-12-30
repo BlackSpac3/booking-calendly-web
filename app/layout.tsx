@@ -6,6 +6,7 @@ import { BookingProvider } from "@/components/booking/booking-provider"
 import { MobileCta } from "@/components/site/mobile-cta"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
+import { QueryProvider } from "@/components/query-provider"
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { seo, site } from "@/content"
@@ -56,12 +57,14 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <MotionProvider>
-            <BookingProvider>
-              <SiteHeader />
-              {children}
-              <SiteFooter />
-              <MobileCta />
-            </BookingProvider>
+            <QueryProvider>
+              <BookingProvider>
+                <SiteHeader />
+                {children}
+                <SiteFooter />
+                <MobileCta />
+              </BookingProvider>
+            </QueryProvider>
           </MotionProvider>
         </ThemeProvider>
       </body>
