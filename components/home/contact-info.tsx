@@ -1,35 +1,12 @@
 import { home } from "@/app/(home)/content"
 import { Reveal } from "@/components/motion/reveal"
 import { ButtonLink } from "@/components/site/button-link"
-import { actions, cityList, contact, isPlaceholder, routes } from "@/content"
-
-const linkClass = "text-brand underline-offset-4 hover:underline"
+import { ContactDetails } from "@/components/site/live-details"
+import { actions, routes } from "@/content"
 
 /** The end of the home page: every way to reach Doorzy, and booking once more. */
 export function ContactInfo() {
   const { contact: copy } = home
-  const details = [
-    {
-      label: copy.phoneLabel,
-      value: (
-        <a href={contact.phone.href} className={linkClass}>
-          {contact.phone.display}
-        </a>
-      ),
-    },
-    {
-      label: copy.emailLabel,
-      value: isPlaceholder(contact.email) ? (
-        contact.email
-      ) : (
-        <a href={`mailto:${contact.email}`} className={linkClass}>
-          {contact.email}
-        </a>
-      ),
-    },
-    { label: copy.hoursLabel, value: contact.hours },
-    { label: copy.areaLabel, value: cityList },
-  ]
   return (
     <section
       aria-labelledby="contact-title"
@@ -55,14 +32,10 @@ export function ContactInfo() {
             </ButtonLink>
           </div>
         </div>
-        <dl className="grid content-start gap-x-8 gap-y-6 sm:grid-cols-2">
-          {details.map(({ label, value }) => (
-            <div key={label} className="flex flex-col gap-1">
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="font-medium">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <ContactDetails
+          labels={copy}
+          className="grid content-start gap-x-8 gap-y-6 sm:grid-cols-2"
+        />
       </Reveal>
     </section>
   )

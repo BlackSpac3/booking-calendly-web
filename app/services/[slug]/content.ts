@@ -20,7 +20,8 @@ export const servicePageCopy = {
   },
   areas: {
     title: "Where we go",
-    description: (cities: string) => `We come to you in ${cities}.`,
+    /** Followed by the list of cities. */
+    description: "We come to you in",
     link: "See the days for your city",
   },
   questionsTitle: "Common questions",

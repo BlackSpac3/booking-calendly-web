@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"lib/**/*.test.ts\" \"queries/**/*.test.ts\"",
     "fake-api": "node scripts/fake-api.ts",
-    "dev:fake": "node --env-file=.env.fake node_modules/next/dist/bin/next dev"
+    "dev:fake": "node scripts/next-fake.ts dev",
+    "build:fake": "node scripts/next-fake.ts build"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

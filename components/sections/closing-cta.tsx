@@ -1,9 +1,8 @@
-import { IconPhone } from "@tabler/icons-react"
-
 import { GridBackdrop } from "@/components/brand/grid-backdrop"
 import { Reveal } from "@/components/motion/reveal"
 import { ButtonLink } from "@/components/site/button-link"
-import { actions, contact, routes } from "@/content"
+import { PhoneButton } from "@/components/site/live-details"
+import { actions, routes } from "@/content"
 
 const tiles: [number, number][] = [
   [-8, 1],
@@ -52,15 +51,11 @@ export function ClosingCta({
           >
             {actions.book}
           </ButtonLink>
-          <ButtonLink
-            href={contact.phone.href}
+          <PhoneButton
             variant="ghost"
             size="xl"
             className="text-panel-foreground hover:bg-panel-chip"
-          >
-            <IconPhone className="size-4.5" />
-            {actions.callNumber}
-          </ButtonLink>
+          />
         </div>
       </Reveal>
     </section>

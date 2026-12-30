@@ -12,7 +12,7 @@
  *   Timeout  the booking is saved, but the first send never gets an answer
  *
  * An enquiry whose message contains "fail" isn't sent. `FAKE_CLOSED=1` starts
- * with online booking paused.
+ * with online booking paused, and `FAKE_ABOUT=hidden` with About switched off.
  */
 import { randomBytes } from "node:crypto"
 import { createServer, type IncomingMessage, type Server } from "node:http"
@@ -385,7 +385,7 @@ export function createFakeApi(): Server {
     const route = `${method} ${url.pathname}`
     if (route === "GET /public/config") {
       return success("Public configuration", {
-        about_visible: true,
+        about_visible: process.env.FAKE_ABOUT !== "hidden",
         business_address: "12 Sample Street",
         business_email: "hello@example.com",
         business_phone: "+1 604 555 0110",

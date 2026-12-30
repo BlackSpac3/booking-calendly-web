@@ -1,12 +1,9 @@
 import { home } from "@/app/(home)/content"
 import { Reveal } from "@/components/motion/reveal"
-import { SchedulePicker } from "@/components/sections/schedule-picker"
+import { CityPicker } from "@/components/home/city-picker"
 import { SectionHeading } from "@/components/sections/section-heading"
-import { serviceAreas } from "@/content"
-import { getLiveBooking } from "@/lib/live-booking"
 
-export async function ServiceAreas() {
-  const live = await getLiveBooking()
+export function ServiceAreas() {
   return (
     <section
       id="areas"
@@ -17,12 +14,7 @@ export async function ServiceAreas() {
         {home.areas.title}
       </SectionHeading>
       <Reveal variant="scale" delay={0.08} className="mx-auto mt-12 max-w-272">
-        <SchedulePicker cities={live.cities} />
-        {serviceAreas.isSample && (
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            {serviceAreas.sampleNote}
-          </p>
-        )}
+        <CityPicker />
       </Reveal>
     </section>
   )

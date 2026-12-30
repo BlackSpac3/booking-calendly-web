@@ -1,12 +1,13 @@
 "use client"
 
-import { IconPhone, IconRefresh } from "@tabler/icons-react"
+import { IconRefresh } from "@tabler/icons-react"
 import { useEffect } from "react"
 
 import { PageHeader } from "@/components/sections/page-header"
 import { ButtonLink } from "@/components/site/button-link"
+import { PhoneButton } from "@/components/site/live-details"
 import { Button } from "@/components/ui/button"
-import { actions, contact, pageStates, routes } from "@/content"
+import { pageStates, routes } from "@/content"
 
 const page = pageStates.error
 
@@ -33,10 +34,7 @@ export default function ErrorPage({
           <ButtonLink href={routes.home} variant="outline" size="xl">
             {page.home}
           </ButtonLink>
-          <ButtonLink href={contact.phone.href} variant="ghost" size="xl">
-            <IconPhone className="size-4.5" />
-            {actions.callNumber}
-          </ButtonLink>
+          <PhoneButton variant="ghost" size="xl" />
         </div>
       </PageHeader>
       <div className="pb-24 lg:pb-32" />

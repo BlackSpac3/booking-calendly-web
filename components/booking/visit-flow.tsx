@@ -1,10 +1,6 @@
 "use client"
 
-import {
-  IconArrowRight,
-  IconCalendarEvent,
-  IconPhone,
-} from "@tabler/icons-react"
+import { IconArrowRight, IconCalendarEvent } from "@tabler/icons-react"
 import { useId, useState } from "react"
 
 import { requestVisit } from "@/app/actions/booking"
@@ -23,14 +19,12 @@ import { FormNotices } from "@/components/forms/form-notices"
 import { TextField } from "@/components/forms/text-field"
 import { useFormAction } from "@/components/forms/use-form-action"
 import { Swap } from "@/components/motion/swap"
-import { ButtonLink } from "@/components/site/button-link"
+import { PhoneButton } from "@/components/site/live-details"
 import { SiteLink } from "@/components/site/site-link"
 import { Button } from "@/components/ui/button"
 import {
-  actions,
   booking,
   bookingModal as copy,
-  contact,
   findService,
   forms,
   isPlaceholder,
@@ -207,10 +201,7 @@ export function VisitFlow({
       {step === "time" && area && area.days.length === 0 && (
         <PanelBody className="flex flex-col items-start gap-5">
           <p className="text-muted-foreground">{copy.noDays}</p>
-          <ButtonLink href={contact.phone.href} variant="outline" size="lg">
-            <IconPhone className="size-4" />
-            {actions.callNumber}
-          </ButtonLink>
+          <PhoneButton variant="outline" size="lg" />
         </PanelBody>
       )}
 

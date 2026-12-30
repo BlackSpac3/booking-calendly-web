@@ -1,12 +1,8 @@
-/**
- * The on/off switch for bookings, and every message the booking flow shows.
- * Later `isOpen` and `pausedMessage` come from the admin.
- */
+/** Every message the booking flow shows. */
 export const booking = {
   isOpen: true,
-  openMessage: "Now booking home and office visits",
   pausedMessage:
-    "Bookings are paused from [Start date] to [End date]. Urgent requests are still answered.",
+    "Online booking is paused right now. Urgent requests are still answered.",
   closedError:
     "Bookings are paused right now. Send an urgent request or call us instead.",
   timeError: "That time was just taken. Go back and pick another.",

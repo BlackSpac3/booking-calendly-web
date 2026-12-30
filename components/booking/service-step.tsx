@@ -8,7 +8,7 @@ import {
 import { SiteLink } from "@/components/site/site-link"
 import {
   bookingModal as copy,
-  serviceAction,
+  contactAbout,
   servicePages,
   services,
 } from "@/content"
@@ -56,7 +56,7 @@ export function ServiceStep({
           {arranged.map((service) => (
             <li key={service.id}>
               <SiteLink
-                href={serviceAction(service)}
+                href={contactAbout(service.id)}
                 onClick={onClose}
                 className={panelLinkClass}
               >

@@ -1,6 +1,6 @@
 "use client"
 
-import { IconCalendarOff, IconPhone } from "@tabler/icons-react"
+import { IconCalendarOff } from "@tabler/icons-react"
 import { useState } from "react"
 
 import {
@@ -10,9 +10,9 @@ import {
 } from "@/components/booking/panel-parts"
 import { UrgentForm } from "@/components/booking/urgent-form"
 import { VisitFlow } from "@/components/booking/visit-flow"
-import { ButtonLink } from "@/components/site/button-link"
+import { PhoneButton } from "@/components/site/live-details"
 import { Button } from "@/components/ui/button"
-import { actions, bookingModal as copy, contact } from "@/content"
+import { bookingModal as copy } from "@/content"
 import { useAvailability } from "@/hooks/use-availability"
 import type { BookingRequest } from "@/lib/booking-request"
 
@@ -52,10 +52,7 @@ export function BookingPanel({
           <Button size="lg" onClick={reload}>
             {copy.failed.retry}
           </Button>
-          <ButtonLink href={contact.phone.href} variant="outline" size="lg">
-            <IconPhone className="size-4" />
-            {actions.callNumber}
-          </ButtonLink>
+          <PhoneButton variant="outline" size="lg" />
         </PanelBody>
       </>
     )

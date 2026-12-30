@@ -8,7 +8,6 @@ import {
   type Icon,
 } from "@tabler/icons-react"
 
-import { bookService, contactAbout } from "@/content/routes"
 import { visit } from "@/content/visit"
 
 export type Service = {
@@ -22,8 +21,10 @@ export type Service = {
   summary: string
   /** Short label for the service's main button. */
   action: string
-  /** Booked through the booking modal, or arranged through the Contact page. */
+  /** May be booked online, if the backend allows it too. Otherwise it's arranged through the Contact page. */
   isBookable: boolean
+  /** Finds this service in the backend's list, by its name in lower case without hyphens. */
+  apiName?: RegExp
   /** The service's page: what it is, who it's for, what to have ready and what to know. */
   details: {
     intro: string
@@ -57,6 +58,7 @@ export const services: Service[] = [
       "Prints taken at your home, office or job site. Tell us who asked for them and we'll confirm what your request needs.",
     action: "Book fingerprinting",
     isBookable: true,
+    apiName: /fingerprint/,
     details: {
       intro:
         "We take your fingerprints wherever suits you and send them where they need to go. Tell us which organization asked for them, and we'll confirm the right type of check before we come.",
@@ -95,6 +97,7 @@ export const services: Service[] = [
       "Criminal record checks and police certificates for work, immigration and licensing. We help you work out which one you need.",
     action: "Book a background check",
     isBookable: true,
+    apiName: /background check/,
     details: {
       intro:
         "Employers, immigration offices and licensing bodies often ask for a criminal record check or a police certificate. Tell us who's asking. We'll confirm the right check, and take your fingerprints at your door if it needs them.",
@@ -130,6 +133,7 @@ export const services: Service[] = [
       "In-person checks of government photo ID for lawyers, notaries and realtors, wherever your client is.",
     action: "Book an ID check",
     isBookable: true,
+    apiName: /identity verification/,
     details: {
       intro:
         "We meet your client, check their government photo ID in person and send you the record. Each firm we work for signs an agent agreement first.",
@@ -167,6 +171,7 @@ export const services: Service[] = [
       "Tell us what you need signed. We confirm how it can be done in BC before we book anything.",
     action: "Ask about a document",
     isBookable: false,
+    apiName: /affidavit|commissioner/,
     details: {
       intro:
         "Tell us what the document is and who it's for. We confirm how it can be signed in BC before anything is booked.",
@@ -199,6 +204,7 @@ export const services: Service[] = [
       "Guards for events, job sites and retail. Send us the dates, hours and location for a quote.",
     action: "Request a quote",
     isBookable: false,
+    apiName: /security/,
     details: {
       intro:
         "Guards for a night, a weekend or a whole project. Send the dates, hours and location, and we'll quote.",
@@ -258,9 +264,8 @@ export const serviceCard = {
   quote: "Request a quote",
 }
 
-/** Where a service's main button goes. */
-export const serviceAction = (service: Service) =>
-  service.isBookable ? bookService(service.id) : contactAbout(service.id)
+/** The button for a service that can't be booked online right now. */
+export const askAboutService = "Ask about this service"
 
 export const findService = (id: string | undefined) =>
   services.find((service) => service.id === id)
