@@ -1,4 +1,5 @@
 import { contact, mainNav, routes, services, site } from "@/content"
+import { useIsHydrated } from "@/hooks/use-is-hydrated"
 import type { PublicConfig } from "@/lib/api/routes/site/site-routes.types"
 import { toSiteDetails, type SiteDetails } from "@/lib/api/site-details"
 import { useSiteConfigQuery } from "@/queries/site/use-site-queries"
@@ -20,7 +21,11 @@ export const readSiteDetails = (config: PublicConfig | null) =>
  * if they can't, the site's own details show.
  */
 export function useSiteDetails(): SiteDetails {
-  return readSiteDetails(useSiteConfigQuery().data ?? null)
+  const { data } = useSiteConfigQuery()
+  // The backend can answer before the whole page has hydrated, and those
+  // parts must first render what the server did.
+  const isHydrated = useIsHydrated()
+  return readSiteDetails((isHydrated && data) || null)
 }
 
 /** The main menu, without About while the backend hides it. */
