@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { useSend } from "@/components/booking/booking-context"
 import {
@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { bookingModal, forms } from "@/content"
 import type { ReviewData } from "@/lib/api/routes/bookings/booking-routes.types"
 import type { SiteDetails } from "@/lib/api/site-details"
-import { bringIntoView } from "@/lib/bring-into-view"
+import { moveFocusTo } from "@/lib/bring-into-view"
 import { formatDuration } from "@/lib/dates"
 import { visitTimes } from "@/lib/visit-times"
 
@@ -63,6 +63,7 @@ export function ReviewStep({
 }) {
   const { isUnsure, isPending, isWaiting, send } = useSend()
   const [isRestarting, setIsRestarting] = useState(false)
+  const restartRef = useRef<HTMLButtonElement>(null)
   const sendLabel = isUnsure ? copy.sendAgain : bookingModal.submit
   return (
     <>
@@ -83,16 +84,23 @@ export function ReviewStep({
         </dl>
         {isRestarting && !isPending && (
           <div
-            ref={bringIntoView}
+            ref={moveFocusTo}
+            tabIndex={-1}
             role="alert"
-            className="flex scroll-my-28 flex-col items-start gap-3"
+            className="flex scroll-my-28 flex-col items-start gap-3 outline-none"
           >
             <p>{copy.restart.warning}</p>
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" onClick={onRestart}>
                 {copy.restart.confirm}
               </Button>
-              <Button variant="ghost" onClick={() => setIsRestarting(false)}>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setIsRestarting(false)
+                  restartRef.current?.focus()
+                }}
+              >
                 {copy.restart.cancel}
               </Button>
             </div>
@@ -102,6 +110,7 @@ export function ReviewStep({
       <PanelFooter>
         {isUnsure ? (
           <Button
+            ref={restartRef}
             variant="link"
             className="px-0"
             disabled={isPending || isRestarting}

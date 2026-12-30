@@ -29,6 +29,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - Clearer names: "Identity verification" (was "ID verification") and "Security guard services" (was "Security guards").
 - The hero artwork is smaller, with two labels instead of four, fainter background arches and a slower, softer scan.
 - Greyed-out weekdays in the city picker are easier to read.
+- Booking works by keyboard from start to finish: focus no longer jumps away when a button switches off or disappears, and the outline on buttons is clear.
 - New share image and page descriptions to match.
 
 ### Removed

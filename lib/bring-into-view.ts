@@ -6,3 +6,9 @@ export function bringIntoView(element: HTMLElement | null) {
     behavior: isCalm ? "auto" : "smooth",
   })
 }
+
+/** The same, when it replaces the button that was just pressed. */
+export function moveFocusTo(element: HTMLElement | null) {
+  bringIntoView(element)
+  element?.focus({ preventScroll: true })
+}

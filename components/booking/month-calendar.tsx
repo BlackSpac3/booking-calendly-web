@@ -29,6 +29,7 @@ export function MonthCalendar({
   dates,
   value,
   onChange,
+  monthRef,
 }: {
   /** All three as YYYY-MM. */
   month: string
@@ -39,6 +40,8 @@ export function MonthCalendar({
   dates: string[]
   value: string
   onChange: (date: string) => void
+  /** The month's name, to move focus to. */
+  monthRef: React.Ref<HTMLParagraphElement>
 }) {
   const id = useId()
   const { offset, days } = monthDays(month)
@@ -55,7 +58,12 @@ export function MonthCalendar({
         >
           <IconChevronLeft className="size-5" />
         </Button>
-        <p aria-live="polite" className="font-medium">
+        <p
+          ref={monthRef}
+          tabIndex={-1}
+          aria-live="polite"
+          className="font-medium outline-none"
+        >
           {formatMonth(month)}
         </p>
         <Button
