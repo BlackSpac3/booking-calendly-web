@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef } from "react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { actions, booking, bookingModal as copy, visit } from "@/content"
 import { cn } from "@/lib/utils"
 
@@ -92,12 +93,10 @@ export const panelLinkClass =
 /** One answer in a list where picking it moves on to the next screen. */
 export function PanelChoice({
   title,
-  detail,
   isCurrent,
   onClick,
 }: {
   title: string
-  detail: string
   isCurrent: boolean
   onClick: () => void
 }) {
@@ -108,15 +107,41 @@ export function PanelChoice({
       aria-current={isCurrent || undefined}
       className="group/choice flex h-full w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors outline-none hover:border-foreground/30 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-current:border-tint-border aria-current:bg-tint"
     >
-      <span className="flex flex-col gap-0.5">
-        <span className="font-medium">{title}</span>
-        <span className="text-sm text-muted-foreground">{detail}</span>
-      </span>
+      <span className="font-medium">{title}</span>
       <IconChevronRight
         aria-hidden
         className="size-4.5 shrink-0 text-muted-foreground transition-transform group-hover/choice:translate-x-0.5"
       />
     </button>
+  )
+}
+
+/** One answer in a list where several can be picked. */
+export function PanelCheck({
+  title,
+  detail,
+  isChecked,
+  onChange,
+}: {
+  title: string
+  detail?: string
+  isChecked: boolean
+  onChange: (isChecked: boolean) => void
+}) {
+  return (
+    <label className="flex h-full cursor-pointer items-center gap-3.5 rounded-2xl border px-4 py-3.5 transition-colors hover:border-foreground/30 hover:bg-muted has-checked:border-tint-border has-checked:bg-tint has-focus-visible:ring-2 has-focus-visible:ring-ring">
+      <Checkbox
+        checked={isChecked}
+        onCheckedChange={onChange}
+        className="rounded-sm focus-visible:ring-0"
+      />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="font-medium">{title}</span>
+        {detail && (
+          <span className="text-sm text-muted-foreground">{detail}</span>
+        )}
+      </span>
+    </label>
   )
 }
 

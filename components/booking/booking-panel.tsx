@@ -12,9 +12,11 @@ import { UrgentForm } from "@/components/booking/urgent-form"
 import { VisitFlow } from "@/components/booking/visit-flow"
 import { PhoneButton } from "@/components/site/live-details"
 import { Button } from "@/components/ui/button"
-import { bookingModal as copy } from "@/content"
-import { useAvailability } from "@/hooks/use-availability"
+import { booking, bookingModal as copy } from "@/content"
+import { readSiteDetails } from "@/hooks/use-site-details"
+import type { PublicConfig } from "@/lib/api/routes/site/site-routes.types"
 import type { BookingRequest } from "@/lib/booking-request"
+import { useSiteConfigQuery } from "@/queries/site/use-site-queries"
 
 /** Everything inside the modal. Starts fresh each time the modal opens. */
 export function BookingPanel({
@@ -27,7 +29,14 @@ export function BookingPanel({
   onClose: () => void
 }) {
   const [isUrgent, setIsUrgent] = useState(request.isUrgent)
-  const { data, hasFailed, reload } = useAvailability()
+  const latest = useSiteConfigQuery({ refetchOnMount: "always" })
+  // Booking starts from fresh settings and keeps them until it's closed, so a
+  // later refresh never moves someone off the page they're filling in.
+  const [config, setConfig] = useState<PublicConfig | null>(null)
+  const [isClosed, setIsClosed] = useState(false)
+  if (!config && latest.isFetchedAfterMount && latest.isSuccess) {
+    setConfig(latest.data)
+  }
   const urgentForm = { parts, city: request.city, onClose }
 
   if (isUrgent) {
@@ -40,7 +49,7 @@ export function BookingPanel({
       />
     )
   }
-  if (!data && hasFailed) {
+  if (!config && latest.isFetchedAfterMount && latest.isError) {
     return (
       <>
         <PanelHeader
@@ -49,7 +58,11 @@ export function BookingPanel({
           description={copy.failed.description}
         />
         <PanelBody className="flex flex-wrap gap-3">
-          <Button size="lg" onClick={reload}>
+          <Button
+            size="lg"
+            onClick={() => void latest.refetch()}
+            disabled={latest.isFetching}
+          >
             {copy.failed.retry}
           </Button>
           <PhoneButton variant="outline" size="lg" />
@@ -57,7 +70,7 @@ export function BookingPanel({
       </>
     )
   }
-  if (!data) {
+  if (!config) {
     return (
       <>
         <PanelHeader parts={parts} title={copy.loading.title} />
@@ -77,7 +90,8 @@ export function BookingPanel({
       </>
     )
   }
-  if (!data.isOpen) {
+  const site = readSiteDetails(config)
+  if (site.isPaused || isClosed) {
     return (
       <UrgentForm
         {...urgentForm}
@@ -91,7 +105,7 @@ export function BookingPanel({
               aria-hidden
               className="mt-0.5 size-4 shrink-0 text-brand"
             />
-            {data.pausedMessage}
+            {booking.pausedMessage}
           </p>
         }
       />
@@ -100,10 +114,11 @@ export function BookingPanel({
   return (
     <VisitFlow
       parts={parts}
-      cities={data.cities}
+      site={site}
+      businessTimezone={config.business_timezone}
       request={request}
-      onReload={reload}
       onUrgent={() => setIsUrgent(true)}
+      onPaused={() => setIsClosed(true)}
       onClose={onClose}
     />
   )

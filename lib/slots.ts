@@ -1,4 +1,5 @@
 import type {
+  AvailabilityData,
   AvailabilityParams,
   Slot,
 } from "./api/routes/bookings/booking-routes.types.ts"
@@ -72,4 +73,22 @@ export function slotLabels(slots: Slot[], side: Side): Record<string, string> {
 export function formatSlot(slot: Slot, side: Side) {
   const { date, time } = readStart(slot, side)
   return formatVisit(date, time)
+}
+
+/** "3" to 3, or null when it isn't a whole number the API accepts. */
+export function toPeople(text: string) {
+  const people = /^\s*\d+\s*$/.test(text) ? Number(text) : 0
+  return people >= 1 && people <= 65_535 ? people : null
+}
+
+/** Whether a chosen time is still in the latest search of a month. */
+export function isStillOpen(
+  slot: Slot,
+  days: AvailabilityData["days"],
+  month: string
+) {
+  if (!slot.service_start.startsWith(month)) return true
+  return days.some(({ slots }) =>
+    slots.some(({ start_utc }) => start_utc === slot.start_utc)
+  )
 }

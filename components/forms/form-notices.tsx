@@ -2,11 +2,28 @@
 
 import { IconAlertCircle, IconCircleCheck } from "@tabler/icons-react"
 import { motion } from "motion/react"
+import type { ReactNode } from "react"
 
 import { EASE_ENTER } from "@/components/motion/reveal"
 import { Button } from "@/components/ui/button"
 import { forms } from "@/content"
 import { HONEYPOT } from "@/lib/spam"
+
+/** Something went wrong, said out loud by screen readers. */
+export function ErrorNote({ children }: { children: ReactNode }) {
+  return (
+    <motion.p
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: EASE_ENTER }}
+      role="alert"
+      className="flex gap-2 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive"
+    >
+      <IconAlertCircle aria-hidden className="size-5 shrink-0" />
+      {children}
+    </motion.p>
+  )
+}
 
 /** The hidden spam trap, plus what went wrong with the last try. */
 export function FormNotices({ error }: { error?: string }) {
@@ -18,18 +35,7 @@ export function FormNotices({ error }: { error?: string }) {
           <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      {error && (
-        <motion.p
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25, ease: EASE_ENTER }}
-          role="alert"
-          className="flex gap-2 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive"
-        >
-          <IconAlertCircle aria-hidden className="size-5 shrink-0" />
-          {error}
-        </motion.p>
-      )}
+      {error && <ErrorNote>{error}</ErrorNote>}
     </>
   )
 }

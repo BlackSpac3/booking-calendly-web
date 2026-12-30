@@ -2,7 +2,13 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import type { Slot } from "./api/routes/bookings/booking-routes.types.ts"
-import { formatSlot, slotLabels, toAvailabilityParams } from "./slots.ts"
+import {
+  formatSlot,
+  isStillOpen,
+  slotLabels,
+  toAvailabilityParams,
+  toPeople,
+} from "./slots.ts"
 
 const input = {
   cityId: 2,
@@ -82,4 +88,22 @@ test("describes one slot in full", () => {
   )
   assert.equal(formatSlot(one, "service"), "Mon, Jan 7 at 9:30 p.m.")
   assert.equal(formatSlot(one, "viewer"), "Tue, Jan 8 at 12:30 a.m.")
+})
+
+test("reads the number of people, from 1 to 65535", () => {
+  assert.equal(toPeople(" 3 "), 3)
+  assert.equal(toPeople("65535"), 65_535)
+  for (const text of ["", "0", "65536", "-1", "1.5", "1e3", "two"]) {
+    assert.equal(toPeople(text), null, text)
+  }
+})
+
+test("notices when the chosen time has gone from its month", () => {
+  const chosen = slot("a", "2030-01-07T09:00:00-08:00")
+  const day = (slots: Slot[]) => [{ service_date: "2030-01-07", slots }]
+  assert.equal(isStillOpen(chosen, day([chosen]), "2030-01"), true)
+  assert.equal(isStillOpen(chosen, day([]), "2030-01"), false)
+  assert.equal(isStillOpen(chosen, [], "2030-01"), false)
+  // Looking at another month says nothing about it.
+  assert.equal(isStillOpen(chosen, [], "2030-02"), true)
 })

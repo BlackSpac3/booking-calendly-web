@@ -7,7 +7,7 @@ export const booking = {
     "Online booking is paused right now. Urgent requests are still answered.",
   closedError:
     "Bookings are paused right now. Send an urgent request or call us instead.",
-  timeError: "That time was just taken. Go back and pick another.",
+  timeError: "That time was just taken. Pick another.",
   /** Shown beside every form. TODO(client): confirm once the privacy policy is written. */
   privacyNote:
     "We use your details only to arrange this visit. [How long we keep them, and who sees them].",
